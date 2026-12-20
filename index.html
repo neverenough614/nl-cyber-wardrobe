@@ -4,25 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>N·L // CYBER WARDROBE · 专属全息造型舱</title>
+<title>N · L — Styling Observatory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=DM+Mono:wght@300;400&family=Noto+Serif+SC:wght@300;400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=DM+Mono:wght@300;400&family=Noto+Serif+SC:wght@300;400&display=swap"></noscript>
 <style>
   :root {
-    --bg-deep: #06080f;
-    --bg-mid: #0c1020;
-    --panel: rgba(15, 20, 37, 0.88);
-    --panel-2: rgba(22, 29, 52, 0.78);
-    --cyan: #00f0ff;
-    --cyan-soft: rgba(0, 240, 255, 0.14);
-    --pink: #ff2a85;
-    --pink-soft: rgba(255, 42, 133, 0.16);
-    --amber: #ffb84d;
-    --emerald: #10b981;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --border: rgba(0, 240, 255, 0.24);
-    --radius: 14px;
-    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --obsidian: #05060c;
+    --ivory: #efe9dc;
+    --ink-read: rgba(239, 233, 220, 0.78);
+    --ink-mid: rgba(239, 233, 220, 0.56);
+    --ink-mute: rgba(239, 233, 220, 0.44);
+    --line: rgba(239, 233, 220, 0.14);
+    --line-strong: rgba(239, 233, 220, 0.34);
+    --vermilion: #ff4a26;
+    --cobalt: #3b6cff;
+    --font-serif: "Cormorant Garamond", "Noto Serif SC", "Zen Old Mincho", "Songti SC", "STSong", Georgia, serif;
+    --font-mono: "DM Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --font-body: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -30,943 +30,1087 @@
     margin: 0;
     padding: 0;
     min-height: 100%;
-    background: var(--bg-deep);
-    color: var(--text);
-    font-family: var(--font-sans);
-    line-height: 1.55;
+    background: var(--obsidian);
+    color: var(--ivory);
+    font-family: var(--font-body);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
   }
 
-  body {
-    background-image:
-      radial-gradient(circle at 10% 5%, rgba(0, 240, 255, 0.12), transparent 36%),
-      radial-gradient(circle at 90% 12%, rgba(255, 42, 133, 0.13), transparent 38%),
-      linear-gradient(180deg, #06080f 0%, #0a0e1c 100%);
-    background-attachment: fixed;
+  button, select {
+    font-family: inherit;
+    color: inherit;
+  }
+  button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
   }
 
-  /* Subtle cyber grid background */
-  .cyber-grid-bg {
+  /* ==================== AMBIENT & ARMILLARY LAYERS ==================== */
+  #ambient-backdrop {
     position: fixed;
     inset: 0;
-    background-image:
-      linear-gradient(rgba(0, 240, 255, 0.028) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 240, 255, 0.028) 1px, transparent 1px);
-    background-size: 32px 32px;
-    pointer-events: none;
     z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background: var(--obsidian);
+  }
+  #ambient-photo {
+    position: absolute;
+    inset: -4%;
+    width: 108%;
+    height: 108%;
+    object-fit: cover;
+    object-position: center 20%;
+    opacity: 0;
+    filter: grayscale(0.8) brightness(0.22) blur(28px);
+    transform: translateZ(0) scale(1.06);
+    transition: opacity 0.45s ease;
+  }
+  #ambient-photo.visible { opacity: 0.5; }
+  #ambient-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 44%, rgba(5, 6, 12, 0.14) 15%, rgba(5, 6, 12, 0.88) 78%, var(--obsidian) 100%);
   }
 
-  /* ================= LOCK GATE SCREEN ================= */
+  #observatory-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ==================== LOCK SCREEN (FLOATING, NO BOX) ==================== */
   #lock-screen {
     position: fixed;
     inset: 0;
-    z-index: 100;
+    z-index: 80;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    background:
-      radial-gradient(circle at 50% 22%, rgba(255, 42, 133, 0.18), transparent 48%),
-      radial-gradient(circle at 50% 78%, rgba(0, 240, 255, 0.14), transparent 50%),
-      rgba(6, 8, 15, 0.97);
-    backdrop-filter: blur(16px);
+    padding: 28px 24px;
+    background: rgba(5, 6, 12, 0.42);
+    transition: opacity 0.6s ease, visibility 0.6s ease;
   }
-  #lock-screen.hidden { display: none; }
+  #lock-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 
-  .gate-card {
-    width: 100%;
-    max-width: 390px;
-    background: rgba(13, 18, 34, 0.94);
-    border: 1px solid rgba(0, 240, 255, 0.38);
-    border-radius: 18px;
-    padding: 26px 22px 24px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 42, 133, 0.16);
-    text-align: center;
-    position: relative;
+  .gate-brand {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 34px;
+    letter-spacing: 0.08em;
+    color: var(--ivory);
+    margin: 0 0 10px;
   }
   .gate-kicker {
     font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    color: var(--cyan);
-    margin-bottom: 6px;
+    font-weight: 300;
+    font-size: 9.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 36px;
+    text-align: center;
   }
-  .gate-title {
-    font-size: 22px;
-    font-weight: 800;
-    margin: 0 0 6px;
-    background: linear-gradient(90deg, #ffffff, #7dd3fc, #ff7ab8);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .gate-desc {
-    font-size: 12.5px;
-    color: var(--muted);
-    margin-bottom: 18px;
-  }
+
   .pin-slots {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  .pin-slot {
-    width: 48px;
-    height: 54px;
-    border-radius: 10px;
-    background: rgba(0, 240, 255, 0.06);
-    border: 1px solid rgba(148, 163, 184, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--font-mono);
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--cyan);
-    transition: all 0.15s ease;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .pin-slot {
+    width: 36px;
+    height: 36px;
+    border-bottom: 1px solid var(--line-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: border-color 0.2s ease;
   }
   .pin-slot.filled {
-    border-color: var(--cyan);
-    background: rgba(0, 240, 255, 0.14);
-    box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+    border-bottom-color: var(--vermilion);
   }
+  .pin-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--vermilion);
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .pin-slot.filled .pin-dot {
+    opacity: 1;
+    transform: scale(1);
+  }
+
   .gate-msg {
     min-height: 20px;
-    font-size: 12px;
-    color: #ff6b9d;
-    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    color: var(--ink-mute);
+    margin-bottom: 30px;
+    text-align: center;
   }
-  .gate-msg.ok { color: #34d399; }
+  .gate-msg.err { color: var(--vermilion); }
+  .gate-msg.ok { color: var(--ivory); }
 
   .keypad {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 6px;
+    grid-template-columns: repeat(3, 76px);
+    gap: 6px 20px;
+    justify-content: center;
   }
   .key-btn {
-    height: 48px;
-    border-radius: 10px;
-    border: 1px solid rgba(0, 240, 255, 0.22);
-    background: rgba(255, 255, 255, 0.04);
-    color: #fff;
-    font-size: 18px;
-    font-weight: 600;
-    font-family: var(--font-mono);
-    cursor: pointer;
-    transition: all 0.12s ease;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: 26px;
+    color: var(--ivory);
+    opacity: 0.86;
+    transition: opacity 0.16s ease, color 0.16s ease, transform 0.12s ease;
   }
-  .key-btn:hover, .key-btn:active {
-    background: rgba(0, 240, 255, 0.2);
-    border-color: var(--cyan);
-    transform: translateY(-1px);
+  .key-btn:hover {
+    opacity: 1;
+    color: #ffffff;
+  }
+  .key-btn:active {
+    color: var(--vermilion);
+    transform: scale(0.92);
   }
   .key-btn.fn {
-    font-size: 13px;
-    font-family: var(--font-sans);
-    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
   }
+  .key-btn.fn:hover { color: var(--ivory); }
 
-  /* ================= MAIN APP CONTAINER ================= */
+  /* ==================== MAIN OBSERVATORY SHELL ==================== */
   #app-root {
     position: relative;
-    z-index: 1;
-    max-width: 1240px;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 16px 16px 64px;
+    padding: 0 36px 56px;
   }
   #app-root.hidden { display: none; }
 
-  /* Header HUD */
-  .top-hud {
+  @media (max-width: 979px) {
+    #app-root { padding: 0 20px 56px; }
+  }
+
+  /* Header */
+  .obs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 0 18px;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .brand-lockup {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .brand-en {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    color: var(--ivory);
+  }
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  .obs-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+  .obs-nav::-webkit-scrollbar { display: none; }
+  .nav-link {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    padding: 6px 0;
+    border-bottom: 1px solid transparent;
+    transition: color 0.18s ease, border-color 0.18s ease;
+    white-space: nowrap;
+  }
+  .nav-link:hover { color: var(--ivory); }
+  .nav-link.active {
+    color: var(--ivory);
+    border-bottom-color: var(--ivory);
+  }
+  .nav-link.lock-link {
+    color: rgba(255, 74, 38, 0.78);
+    margin-left: 6px;
+  }
+  .nav-link.lock-link:hover { color: var(--vermilion); }
+
+  /* ==================== TRUE-COLOR PLATE & REGISTRATION CROSSHAIRS ==================== */
+  .plate-frame {
+    position: relative;
+    display: block;
+  }
+  .plate-frame::before,
+  .plate-frame::after,
+  .plate-corners::before,
+  .plate-corners::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    border-color: rgba(239, 233, 220, 0.36);
+    border-style: solid;
+    border-width: 0;
+    z-index: 3;
+  }
+  .plate-frame::before { top: -6px; left: -6px; border-top-width: 1px; border-left-width: 1px; }
+  .plate-frame::after { top: -6px; right: -6px; border-top-width: 1px; border-right-width: 1px; }
+  .plate-corners::before { bottom: -6px; left: -6px; border-bottom-width: 1px; border-left-width: 1px; }
+  .plate-corners::after { bottom: -6px; right: -6px; border-bottom-width: 1px; border-right-width: 1px; }
+
+  .true-plate {
+    display: block;
+    width: 100%;
+    border-radius: 0;
+    filter: none !important;
+    object-fit: cover;
+    object-position: center top;
+    background: #0c0e18;
+  }
+
+  /* ==================== VIEW 1: OBSERVATORY MATCHER ==================== */
+  #view-matcher {
+    padding-top: 26px;
+    flex: 1;
+  }
+
+  .obs-stage {
+    display: grid;
+    grid-template-columns: minmax(250px, 318px) minmax(300px, 396px) minmax(290px, 370px);
+    gap: 36px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .col-identity { order: 1; min-width: 0; }
+  .col-plate { order: 2; min-width: 0; touch-action: pan-y; }
+  .col-notes { order: 3; min-width: 0; }
+
+  /* Column A: Identity & Scrubber */
+  .meta-line {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .meta-dot {
+    color: var(--vermilion);
+    font-size: 8px;
+    line-height: 1;
+  }
+  .en-subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    color: rgba(239, 233, 220, 0.62);
+    margin: 0 0 6px;
+  }
+  .hero-title {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(32px, 3.1vw, 42px);
+    line-height: 1.18;
+    letter-spacing: 0.02em;
+    color: var(--ivory);
+    margin: 0 0 22px;
+    text-wrap: balance;
+  }
+
+  /* bobosumi Tick Scrubber */
+  .scrubber-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .ticks {
+    display: flex;
+    align-items: center;
+  }
+  .tick-btn {
+    width: 14px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tick-bar {
+    display: block;
+    width: 1.5px;
+    height: 9px;
+    background: rgba(239, 233, 220, 0.32);
+    transition: height 0.2s ease, background-color 0.2s ease;
+  }
+  .tick-btn:hover .tick-bar {
+    background: var(--ivory);
+    height: 13px;
+  }
+  .tick-btn.active .tick-bar {
+    height: 19px;
+    background: var(--vermilion);
+  }
+  .scrubber-counter {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--ink-mid);
+  }
+  .scrubber-arrows {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+  .arr-btn {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-mid);
+    padding: 2px 4px;
+    transition: color 0.15s ease;
+  }
+  .arr-btn:hover { color: var(--ivory); }
+
+  /* Sharp Portrait Thumbnails Strip */
+  .thumb-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 0 6px;
+    scrollbar-width: none;
+    margin-bottom: 24px;
+  }
+  .thumb-strip::-webkit-scrollbar { display: none; }
+  .thumb-item {
+    flex-shrink: 0;
+    width: 44px;
+    padding-top: 3px;
+    border-top: 1px solid transparent;
+    opacity: 0.48;
+    transition: opacity 0.18s ease, border-color 0.18s ease;
+  }
+  .thumb-item:hover { opacity: 0.85; }
+  .thumb-item.active {
+    opacity: 1;
+    border-top-color: var(--vermilion);
+  }
+  .thumb-item img {
+    width: 44px;
+    height: 58px;
+  }
+
+  /* Frameless Hairline Outfit Dial */
+  .dial-group {
+    border-top: 1px solid var(--line);
+    padding-top: 4px;
+  }
+  .dial-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .dial-label {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .dial-options {
     display: flex;
     flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  .dial-opt {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-mute);
+    padding: 2px 0;
+    border-bottom: 1px solid transparent;
+    transition: color 0.16s ease, border-color 0.16s ease;
+    white-space: nowrap;
+  }
+  .dial-opt:hover { color: var(--ivory); }
+  .dial-opt.active {
+    color: var(--ivory);
+    border-bottom-color: var(--vermilion);
+  }
+
+  /* Column B: Gallery Portrait Plate */
+  .plate-wrap {
+    cursor: zoom-in;
+    position: relative;
+  }
+  .hero-plate-img {
+    aspect-ratio: 3 / 4;
+    max-height: 515px;
+    opacity: 1;
+    transition: opacity 0.28s ease;
+  }
+  .hero-plate-img.swapping { opacity: 0.15; }
+
+  .plate-caption-bar {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 14px 18px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    margin-bottom: 14px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  }
-  .hud-kicker {
+    flex-wrap: wrap;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-weight: 300;
+    font-size: 9.5px;
     letter-spacing: 0.14em;
-    color: var(--cyan);
+    color: var(--ink-mute);
   }
-  .hud-brand-title {
-    font-size: 21px;
-    font-weight: 800;
-    margin: 2px 0 0;
+  .plate-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: 14px;
   }
-  .neon-grad {
-    background: linear-gradient(90deg, #00f0ff, #ff4da6);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .hud-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .true-color-badge {
-    font-size: 11px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: rgba(16, 185, 129, 0.13);
-    border: 1px solid rgba(16, 185, 129, 0.45);
-    color: #a7f3d0;
+  .plate-act-btn {
     font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: var(--ink-mid);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+    transition: color 0.16s ease, border-color 0.16s ease;
   }
-  .lock-btn {
-    cursor: pointer;
-    font-size: 12px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: rgba(255, 42, 133, 0.14);
-    border: 1px solid rgba(255, 42, 133, 0.45);
-    color: #fbcfe8;
+  .plate-act-btn:hover {
+    color: var(--ivory);
+    border-bottom-color: var(--ivory);
   }
-  .lock-btn:hover { background: rgba(255, 42, 133, 0.28); }
-
-  /* Main Navigation Tabs */
-  .nav-tabs {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    margin-bottom: 16px;
-    scrollbar-width: none;
-  }
-  .nav-tabs::-webkit-scrollbar { display: none; }
-  .nav-tab {
-    cursor: pointer;
-    flex-shrink: 0;
-    padding: 10px 16px;
-    border-radius: 10px;
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    background: rgba(15, 20, 37, 0.75);
-    color: #cbd5e1;
-    font-size: 13.5px;
-    font-weight: 600;
-    transition: all 0.16s ease;
-  }
-  .nav-tab:hover {
-    border-color: rgba(0, 240, 255, 0.5);
-    color: #fff;
-  }
-  .nav-tab.active {
-    background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(255, 42, 133, 0.2));
-    border-color: var(--cyan);
-    color: #ffffff;
-    box-shadow: 0 0 16px rgba(0, 240, 255, 0.22);
+  .plate-act-btn.saved {
+    color: var(--vermilion);
+    border-bottom-color: var(--vermilion);
   }
 
-  /* Filter Matrix Panel */
-  .matrix-panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    margin-bottom: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
+  /* Mobile compact title (hidden on desktop) */
+  .mobile-hero-head { display: none; }
+
+  /* Column C: Frameless Atelier Notes (I / II / III) */
+  .note-block {
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
   }
-  .matrix-row {
+  .note-block:last-child { border-bottom: 1px solid var(--line); }
+  .note-kicker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .note-kicker {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .note-kicker .rom { color: var(--vermilion); }
+
+  .note-body {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.78;
+    color: var(--ink-read);
+  }
+  .note-body + .note-body { margin-top: 8px; }
+  .note-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--ink-mute);
+    margin-right: 6px;
+  }
+
+  .contour-rule {
+    border-left: 1px solid var(--vermilion);
+    padding-left: 14px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.78;
+    color: var(--ivory);
+  }
+  .spec-copy-row {
+    margin-top: 12px;
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-  }
-  @media (max-width: 680px) {
-    .matrix-row { flex-direction: column; gap: 6px; }
-  }
-  .matrix-label {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--cyan);
-    min-width: 96px;
-    padding-top: 6px;
-    flex-shrink: 0;
-  }
-  .chip-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-  .chip-btn {
-    cursor: pointer;
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(148, 163, 184, 0.26);
-    color: #cbd5e1;
-    transition: all 0.14s ease;
-  }
-  .chip-btn:hover {
-    border-color: rgba(0, 240, 255, 0.55);
-    color: #fff;
-  }
-  .chip-btn.active {
-    background: rgba(0, 240, 255, 0.19);
-    border-color: var(--cyan);
-    color: #fff;
-    font-weight: 600;
-    box-shadow: 0 0 12px rgba(0, 240, 255, 0.24);
-  }
-  .chip-btn.active-pink {
-    background: rgba(255, 42, 133, 0.22);
-    border-color: var(--pink);
-    color: #fff;
-    font-weight: 600;
-    box-shadow: 0 0 12px rgba(255, 42, 133, 0.26);
-  }
-  .chip-btn.active-amber {
-    background: rgba(255, 184, 77, 0.2);
-    border-color: var(--amber);
-    color: #fff;
-    font-weight: 600;
-  }
-
-  /* Main Matcher Split View */
-  .matcher-stage {
-    display: grid;
-    grid-template-columns: minmax(300px, 410px) 1fr;
-    gap: 18px;
-    align-items: start;
-  }
-  @media (max-width: 860px) {
-    .matcher-stage { grid-template-columns: 1fr; }
-  }
-
-  /* Left Holo Portrait Card */
-  .holo-card {
-    background: #0b101e;
-    border: 1px solid rgba(0, 240, 255, 0.36);
-    border-radius: var(--radius);
-    padding: 13px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-  }
-  .holo-meta-top {
-    display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 9px;
+    gap: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(239, 233, 220, 0.14);
+  }
+  .spec-text {
     font-size: 11.5px;
-    font-family: var(--font-mono);
-    color: var(--muted);
+    line-height: 1.65;
+    color: var(--ink-mute);
+    flex: 1;
   }
-  .src-pill {
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
-    font-family: var(--font-sans);
-  }
-  .src-pill.wish {
-    background: rgba(255, 42, 133, 0.24);
-    border: 1px solid #ff2a85;
-    color: #ffd6e8;
-  }
-  .src-pill.ai {
-    background: rgba(168, 85, 247, 0.24);
-    border: 1px solid #c084fc;
-    color: #f3e8ff;
-  }
-  .src-pill.real {
-    background: rgba(0, 240, 255, 0.16);
-    border: 1px solid #00f0ff;
-    color: #cffafe;
-  }
-
-  .hero-img-wrap {
-    position: relative;
-    width: 100%;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #121728;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    cursor: zoom-in;
-  }
-  .hero-img-wrap img {
-    display: block;
-    width: 100%;
-    height: 450px;
-    object-fit: cover;
-    object-position: center top;
-    filter: none !important; /* Strict true-color skin & lipstick protection */
-  }
-  @media (max-width: 520px) {
-    .hero-img-wrap img { height: 400px; }
-  }
-  .img-overlay-actions {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
-    right: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    pointer-events: none;
-  }
-  .overlay-btn {
-    pointer-events: auto;
-    cursor: pointer;
-    padding: 5px 11px;
-    border-radius: 999px;
-    font-size: 11.5px;
-    font-weight: 600;
-    background: rgba(8, 11, 20, 0.84);
-    border: 1px solid rgba(0, 240, 255, 0.45);
-    color: #f8fafc;
-    backdrop-filter: blur(6px);
-  }
-  .overlay-btn.fav-active {
-    background: rgba(255, 42, 133, 0.88);
-    border-color: #ff80b5;
-    color: #fff;
-  }
-
-  /* Candidate Carousel Strip under Hero */
-  .cand-section-label {
-    margin-top: 12px;
-    margin-bottom: 7px;
-    font-size: 12px;
-    color: #94a3b8;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .cand-strip {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-  }
-  .cand-thumb {
-    cursor: pointer;
+  .hairline-action {
     flex-shrink: 0;
-    width: 76px;
-    border-radius: 8px;
-    overflow: hidden;
-    background: #13192b;
-    border: 2px solid transparent;
-    opacity: 0.72;
-    transition: all 0.15s ease;
-  }
-  .cand-thumb:hover { opacity: 1; }
-  .cand-thumb.selected {
-    border-color: var(--cyan);
-    opacity: 1;
-    box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
-  }
-  .cand-thumb img {
-    width: 100%;
-    height: 86px;
-    object-fit: cover;
-    object-position: center top;
-    display: block;
-    filter: none !important;
-  }
-  .cand-thumb-name {
-    font-size: 10.5px;
-    padding: 3px 4px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 2px;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: #e2e8f0;
-    text-align: center;
+    transition: border-color 0.16s ease, color 0.16s ease;
+  }
+  .hairline-action:hover {
+    color: var(--vermilion);
+    border-bottom-color: var(--vermilion);
   }
 
-  /* Right HUD Styling Blueprint */
-  .blueprint-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
+  .makeup-serif {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: 23px;
+    line-height: 1.25;
+    color: var(--ivory);
+    margin: 0 0 12px;
+  }
+  .pigment-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 14px;
+    margin-bottom: 14px;
+  }
+  .pigment-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11.5px;
+    color: var(--ink-read);
+  }
+  .pigment-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    flex-shrink: 0;
+  }
+  .makeup-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--ink-read);
+  }
+  .palette-note {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(239, 233, 220, 0.14);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ink-mid);
+  }
+  .palette-note strong {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    color: var(--vermilion);
+    margin-right: 6px;
+  }
+
+  /* ==================== MOBILE PORTRAIT-FIRST LAYOUT ==================== */
+  @media (max-width: 979px) {
+    .obs-header { gap: 12px; padding: 16px 0 12px; }
+    .obs-nav { gap: 14px; }
+    .nav-link { font-size: 9.5px; letter-spacing: 0.08em; }
+    .nav-link.lock-link { margin-left: 2px; }
+    #view-matcher { padding-top: 18px; }
+    .obs-stage {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .col-plate { order: 1; }
+    .col-identity { order: 2; }
+    .col-notes { order: 3; }
+
+    .mobile-hero-head {
+      display: block;
+      margin-bottom: 14px;
+    }
+    .desktop-hero-head { display: none; }
+    .hero-title {
+      font-size: clamp(23px, 6.8vw, 28px);
+      margin-bottom: 10px;
+      text-wrap: balance;
+    }
+    .hero-plate-img {
+      aspect-ratio: 3 / 4;
+      max-height: 440px;
+    }
+    .dial-row {
+      padding: 8px 0;
+    }
+    .dial-options {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      gap: 14px;
+    }
+    .dial-options::-webkit-scrollbar { display: none; }
+  }
+
+  /* ==================== VIEW 2: WISHLIST ATELIER ==================== */
+  .section-intro {
+    padding: 30px 0 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .section-h1 {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(30px, 3.4vw, 44px);
+    line-height: 1.15;
+    margin: 6px 0 0;
+    color: var(--ivory);
+  }
+  .section-desc {
+    max-width: 480px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--ink-mid);
+    margin: 0;
+  }
+
+  .wish-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 44px 48px;
+    padding-top: 36px;
+  }
+  @media (max-width: 820px) {
+    .wish-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+  .wish-item {
     display: flex;
     flex-direction: column;
     gap: 14px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
   }
-  .bp-top {
+  .wish-head {
     display: flex;
+    align-items: baseline;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    padding-bottom: 12px;
+    gap: 14px;
   }
-  .bp-len-tag {
-    display: inline-block;
-    font-size: 11.5px;
-    padding: 2px 9px;
-    border-radius: 5px;
-    background: rgba(0, 240, 255, 0.12);
-    color: #67e8f9;
-    font-family: var(--font-mono);
-    margin-bottom: 6px;
+  .wish-num {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--vermilion);
   }
-  .bp-h2 {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 800;
-    color: #ffffff;
-  }
-  .bp-subtitle {
-    font-size: 13px;
-    color: #94a3b8;
-    margin-top: 3px;
-  }
-
-  .info-grid {
+  .wish-plates {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 11px;
-  }
-  @media (max-width: 640px) {
-    .info-grid { grid-template-columns: 1fr; }
-  }
-  .info-box {
-    background: var(--panel-2);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 10px;
-    padding: 12px 13px;
-  }
-  .info-box-h {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--cyan);
-    margin-bottom: 5px;
-  }
-  .info-box p {
-    margin: 0;
-    font-size: 13px;
-    color: #e2e8f0;
-  }
-
-  .secret-banner {
-    background: linear-gradient(90deg, rgba(255, 42, 133, 0.16), rgba(0, 240, 255, 0.08));
-    border-left: 3px solid var(--pink);
-    border-radius: 8px;
-    padding: 11px 14px;
-    font-size: 13px;
-    color: #fce7f3;
-  }
-  .secret-banner strong { color: #ff80b5; }
-
-  /* Tony Salon Prompt Copy Box */
-  .tony-box {
-    background: rgba(9, 13, 25, 0.9);
-    border: 1px dashed rgba(0, 240, 255, 0.4);
-    border-radius: 10px;
-    padding: 11px 13px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .tony-text {
-    font-size: 12.5px;
-    color: #cbd5e1;
-    flex: 1;
-    min-width: 220px;
-  }
-  .copy-btn {
-    cursor: pointer;
-    padding: 7px 13px;
-    border-radius: 8px;
-    border: 1px solid var(--cyan);
-    background: rgba(0, 240, 255, 0.15);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    flex-shrink: 0;
-  }
-  .copy-btn:hover { background: rgba(0, 240, 255, 0.28); }
-
-  /* True-Color Makeup Section */
-  .makeup-panel {
-    background: #101526;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-    padding: 13px 14px;
-  }
-  .makeup-title-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .makeup-name {
-    font-size: 14px;
-    font-weight: 700;
-    color: #fff;
-  }
-  .swatches-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 11px;
-  }
-  .swatch-chip {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(255, 255, 255, 0.04);
-    padding: 4px 10px 4px 6px;
-    border-radius: 999px;
-    font-size: 12px;
-    color: #f1f5f9;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  .swatch-circle {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.8);
-    flex-shrink: 0;
-  }
-  .makeup-steps-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    font-size: 12.5px;
-    color: #cbd5e1;
-  }
-  @media (max-width: 600px) {
-    .makeup-steps-grid { grid-template-columns: 1fr; }
-  }
-  .m-step strong { color: #7dd3fc; }
-
-  .tone-patch-bar {
-    background: rgba(255, 184, 77, 0.11);
-    border: 1px solid rgba(255, 184, 77, 0.38);
-    border-radius: 8px;
-    padding: 10px 13px;
-    font-size: 12.5px;
-    color: #fde68a;
-  }
-
-  /* ================= TAB 2: WISHLIST SPOTLIGHT ================= */
-  .wish-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 16px;
-  }
-  .wish-card {
-    background: var(--panel);
-    border: 1px solid rgba(255, 42, 133, 0.35);
-    border-radius: var(--radius);
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-  }
-  .wish-photos {
-    display: grid;
-    grid-template-columns: 1fr 112px;
-    gap: 10px;
+    grid-template-columns: 1fr 94px;
+    gap: 14px;
     align-items: end;
   }
   .wish-main-img {
-    width: 100%;
-    height: 310px;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 10px;
-    border: 1px solid rgba(0, 240, 255, 0.4);
+    aspect-ratio: 3 / 4;
     cursor: zoom-in;
-    filter: none !important;
   }
-  .wish-ref-box {
-    background: #0b0f1c;
-    border: 1px solid rgba(148, 163, 184, 0.3);
-    border-radius: 8px;
-    padding: 5px;
-    text-align: center;
-  }
-  .wish-ref-box img {
-    width: 100%;
-    height: 138px;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 5px;
-    display: block;
+  .wish-ref-img {
+    width: 94px;
+    height: 126px;
     cursor: zoom-in;
-    filter: none !important;
+    border: 1px solid var(--line);
   }
-  .wish-ref-cap {
-    font-size: 10.5px;
-    color: var(--muted);
-    margin-top: 4px;
+  .wish-ref-label {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    margin-top: 6px;
+    text-transform: uppercase;
   }
-
-  /* ================= TAB 3: A/B PK ARENA ================= */
-  .ab-presets {
+  .wish-title {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: 26px;
+    line-height: 1.2;
+    margin: 0;
+    color: var(--ivory);
+  }
+  .wish-en {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-mute);
+    margin: 2px 0 0;
+  }
+  .wish-foot-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-  .ab-custom-bar {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 14px;
-    margin-bottom: 14px;
-    display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    font-size: 13px;
-  }
-  .cyber-select {
-    background: #0d1324;
-    color: #fff;
-    border: 1px solid rgba(0, 240, 255, 0.4);
-    border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 13px;
-    max-width: 100%;
-  }
-  .ab-arena {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    justify-content: space-between;
     gap: 16px;
-  }
-  @media (max-width: 700px) {
-    .ab-arena { grid-template-columns: 1fr; }
-  }
-  .ab-col {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px;
-  }
-  .ab-col img {
-    width: 100%;
-    height: 390px;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 10px;
-    cursor: zoom-in;
-    filter: none !important;
+    padding-top: 8px;
   }
 
-  /* ================= TAB 4: FULL GALLERY ================= */
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  /* ==================== VIEW 3: EDITORIAL DIPTYCH ==================== */
+  .diptych-controls {
+    padding: 20px 0 16px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
     gap: 14px;
   }
-  .gal-card {
-    background: var(--panel);
-    border: 1px solid rgba(148, 163, 184, 0.24);
-    border-radius: 12px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.16s ease, border-color 0.16s ease;
+  .preset-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
   }
-  .gal-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--cyan);
+  .selector-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
   }
-  .gal-card img {
-    width: 100%;
-    height: 265px;
-    object-fit: cover;
-    object-position: center top;
-    display: block;
-    filter: none !important;
+  .hairline-select {
+    background: transparent;
+    color: var(--ivory);
+    border: none;
+    border-bottom: 1px solid var(--line-strong);
+    padding: 5px 18px 5px 0;
+    font-size: 12.5px;
+    outline: none;
+    max-width: 240px;
   }
-  .gal-body { padding: 10px 12px; }
-  .gal-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 3px; }
-  .gal-sub { font-size: 12px; color: var(--muted); }
+  .hairline-select option {
+    background: #0c1020;
+    color: var(--ivory);
+  }
 
-  /* Lightbox Modal */
+  .diptych-stage {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 32px;
+    padding-top: 32px;
+    align-items: start;
+  }
+  .diptych-axis {
+    width: 1px;
+    height: 100%;
+    min-height: 360px;
+    background: var(--line);
+  }
+  @media (max-width: 720px) {
+    .diptych-stage { grid-template-columns: 1fr; gap: 36px; }
+    .diptych-axis { display: none; }
+  }
+  .dip-plate-img {
+    aspect-ratio: 3 / 4;
+    max-height: 520px;
+    cursor: zoom-in;
+  }
+  .dip-title {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: 26px;
+    margin: 14px 0 4px;
+    color: var(--ivory);
+  }
+  .dip-meta {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    margin-bottom: 12px;
+  }
+
+  /* ==================== VIEW 4: ARCHIVE INDEX (WORKS STYLE) ==================== */
+  .archive-filter-bar {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+  }
+  .archive-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 34px 22px;
+    padding-top: 32px;
+  }
+  @media (max-width: 1020px) {
+    .archive-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .archive-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
+  }
+  .arch-item {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .arch-item img {
+    aspect-ratio: 3 / 4;
+    transition: opacity 0.22s ease;
+  }
+  .arch-item:hover img { opacity: 0.86; }
+  .arch-code {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--vermilion);
+  }
+  .arch-title {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: 19px;
+    line-height: 1.25;
+    color: var(--ivory);
+  }
+  .arch-en {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-mute);
+  }
+
+  /* ==================== LIGHTBOX & TOAST ==================== */
   #lightbox {
     position: fixed;
     inset: 0;
     z-index: 200;
-    background: rgba(4, 6, 12, 0.94);
+    background: rgba(5, 6, 12, 0.96);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 18px;
+    padding: 24px;
     cursor: zoom-out;
   }
   #lightbox.open { display: flex; }
   #lightbox img {
-    max-width: 96vw;
+    max-width: 94vw;
     max-height: 90vh;
-    border-radius: 12px;
-    border: 1px solid rgba(0, 240, 255, 0.45);
+    border-radius: 0;
     filter: none !important;
   }
-
-  /* Toast */
   #toast {
     position: fixed;
-    bottom: 24px;
+    bottom: 28px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 250;
-    background: rgba(0, 240, 255, 0.94);
-    color: #041019;
-    font-weight: 700;
-    font-size: 13px;
-    padding: 9px 18px;
-    border-radius: 999px;
-    box-shadow: 0 8px 24px rgba(0, 240, 255, 0.35);
+    background: rgba(5, 6, 12, 0.92);
+    border: 1px solid var(--line-strong);
+    color: var(--ivory);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    padding: 10px 20px;
     display: none;
+    white-space: nowrap;
   }
 </style>
 </head>
 <body>
-<div class="cyber-grid-bg"></div>
 
-<!-- ==================== PRIVACY LOCK SCREEN ==================== -->
+<div id="ambient-backdrop">
+  <img id="ambient-photo" src="" alt="" aria-hidden="true">
+  <div id="ambient-vignette"></div>
+</div>
+<canvas id="observatory-canvas" aria-hidden="true"></canvas>
+
+<!-- ==================== OBSERVATORY LOCK GATE ==================== -->
 <div id="lock-screen">
-  <div class="gate-card">
-    <div class="gate-kicker">N·L // PRIVATE HOLOGRAPHIC VAULT</div>
-    <h1 class="gate-title">专属全息造型舱</h1>
-    <div class="gate-desc">照片采用 AES-256 真加密保护，请输入你们的4位纪念日口令开启舱门</div>
-    <div class="pin-slots" id="pin-slots">
-      <div class="pin-slot"></div>
-      <div class="pin-slot"></div>
-      <div class="pin-slot"></div>
-      <div class="pin-slot"></div>
-    </div>
-    <div class="gate-msg" id="gate-msg">输入一次后本机微信将自动记住免重复输入</div>
-    <div class="keypad" id="keypad">
-      <button class="key-btn" data-k="1">1</button>
-      <button class="key-btn" data-k="2">2</button>
-      <button class="key-btn" data-k="3">3</button>
-      <button class="key-btn" data-k="4">4</button>
-      <button class="key-btn" data-k="5">5</button>
-      <button class="key-btn" data-k="6">6</button>
-      <button class="key-btn" data-k="7">7</button>
-      <button class="key-btn" data-k="8">8</button>
-      <button class="key-btn" data-k="9">9</button>
-      <button class="key-btn fn" data-k="clear">清空</button>
-      <button class="key-btn" data-k="0">0</button>
-      <button class="key-btn fn" data-k="back">⌫ 退格</button>
-    </div>
+  <h1 class="gate-brand">N · L</h1>
+  <div class="gate-kicker">PRIVATE STYLING OBSERVATORY · ENTER ARCHIVE KEY</div>
+  <div class="pin-slots" id="pin-slots">
+    <div class="pin-slot"><span class="pin-dot"></span></div>
+    <div class="pin-slot"><span class="pin-dot"></span></div>
+    <div class="pin-slot"><span class="pin-dot"></span></div>
+    <div class="pin-slot"><span class="pin-dot"></span></div>
+  </div>
+  <div class="gate-msg" id="gate-msg">AES-256 VAULT · REMEMBERED ONCE UNLOCKED</div>
+  <div class="keypad" id="keypad">
+    <button class="key-btn" data-k="1">1</button>
+    <button class="key-btn" data-k="2">2</button>
+    <button class="key-btn" data-k="3">3</button>
+    <button class="key-btn" data-k="4">4</button>
+    <button class="key-btn" data-k="5">5</button>
+    <button class="key-btn" data-k="6">6</button>
+    <button class="key-btn" data-k="7">7</button>
+    <button class="key-btn" data-k="8">8</button>
+    <button class="key-btn" data-k="9">9</button>
+    <button class="key-btn fn" data-k="clear">CLEAR</button>
+    <button class="key-btn" data-k="0">0</button>
+    <button class="key-btn fn" data-k="back">←</button>
   </div>
 </div>
 
-<!-- ==================== MAIN WARDROBE APP ==================== -->
+<!-- ==================== MAIN APP ==================== -->
 <div id="app-root" class="hidden">
-  <header class="top-hud">
-    <div>
-      <div class="hud-kicker" id="hud-kicker">N·L // PERSONAL STYLING ENGINE v2.0</div>
-      <div class="hud-brand-title">
-        <span id="hud-owner-title">N·L 专属造型舱</span>
-        <span class="neon-grad">CYBER WARDROBE</span>
-      </div>
+  <header class="obs-header">
+    <div class="brand-lockup">
+      <div class="brand-en" id="hud-owner-en">N · L</div>
+      <div class="brand-sub" id="hud-kicker">STYLING OBSERVATORY</div>
     </div>
-    <div class="hud-right">
-      <span class="true-color-badge">● 原色无滤镜妆面保护</span>
-      <button class="lock-btn" id="btn-relock" title="锁定隐私舱门">🔒 锁舱</button>
-    </div>
+    <nav class="obs-nav" id="main-tabs">
+      <button class="nav-link active" data-tab="matcher">01 配妆台</button>
+      <button class="nav-link" data-tab="wishlist">02 心愿单</button>
+      <button class="nav-link" data-tab="abpk">03 双联对比</button>
+      <button class="nav-link" data-tab="gallery">04 全图鉴 (<span id="total-count">20</span>)</button>
+      <button class="nav-link lock-link" id="btn-relock">LOCK</button>
+    </nav>
   </header>
 
-  <nav class="nav-tabs" id="main-tabs">
-    <button class="nav-tab active" data-tab="matcher">⚡ 选衣智能配妆舱</button>
-    <button class="nav-tab" data-tab="wishlist">💖 老婆心愿试发舱 (4)</button>
-    <button class="nav-tab" data-tab="abpk">⚖️ 同衣不同发型 PK 台</button>
-    <button class="nav-tab" data-tab="gallery">🧬 全造型基因库 (<span id="total-count">20</span>)</button>
-  </nav>
-
-  <!-- VIEW 1: SMART MATCHER -->
+  <!-- VIEW 1: OBSERVATORY MATCHER -->
   <section id="view-matcher">
-    <div class="matrix-panel">
-      <div class="matrix-row">
-        <div class="matrix-label">01 发型范围</div>
-        <div class="chip-list" id="chips-scope"></div>
-      </div>
-      <div class="matrix-row">
-        <div class="matrix-label">02 穿搭场合</div>
-        <div class="chip-list" id="chips-occasion"></div>
-      </div>
-      <div class="matrix-row">
-        <div class="matrix-label">03 衣服领口</div>
-        <div class="chip-list" id="chips-neckline"></div>
-      </div>
-      <div class="matrix-row">
-        <div class="matrix-label">04 衣服色系</div>
-        <div class="chip-list" id="chips-tone"></div>
-      </div>
-    </div>
-
-    <div class="matcher-stage">
-      <div class="holo-card" id="hero-card"></div>
-      <div class="blueprint-card" id="blueprint-card"></div>
+    <div class="obs-stage">
+      <div class="col-identity" id="col-identity"></div>
+      <div class="col-plate" id="col-plate"></div>
+      <div class="col-notes" id="col-notes"></div>
     </div>
   </section>
 
-  <!-- VIEW 2: WIFE WISHLIST -->
+  <!-- VIEW 2: WISHLIST ATELIER -->
   <section id="view-wishlist" style="display:none;">
-    <div class="matrix-panel" style="border-color:rgba(255,42,133,0.38);">
-      <div style="font-size:14px;color:#fce7f3;">
-        <strong>💖 专属钦点心愿造型专场：</strong>把收藏的 3 款小红书心动短发/锁骨发直接换到了本人脸上（附原参考图对比 + 给理发师看的修剪口令），加上穿粉色立领马甲镜前自拍的随性鲨鱼夹盘发！点击任意卡片可看完整妆发拆解或放大。
+    <div class="section-intro">
+      <div>
+        <div class="note-kicker"><span class="rom">02</span> · CURATED WISHLIST</div>
+        <h1 class="section-h1">心愿单上脸实测</h1>
       </div>
+      <p class="section-desc">收录亲自挑选的 3 款小红书心动短发/锁骨发上脸模拟（附原参考图对比与理发师修剪指令），以及镜前实拍的烟粉立领马甲鲨鱼夹盘发。</p>
     </div>
     <div class="wish-grid" id="wish-grid"></div>
   </section>
 
-  <!-- VIEW 3: A/B PK ARENA -->
+  <!-- VIEW 3: EDITORIAL DIPTYCH -->
   <section id="view-abpk" style="display:none;">
-    <div class="ab-presets" id="ab-presets"></div>
-    <div class="ab-custom-bar">
-      <span style="color:var(--cyan);font-weight:700;">自由同屏对比：</span>
-      <select class="cyber-select" id="ab-sel-left"></select>
-      <span style="color:var(--pink);font-weight:800;">VS</span>
-      <select class="cyber-select" id="ab-sel-right"></select>
+    <div class="diptych-controls">
+      <div class="note-kicker"><span class="rom">03</span> · EDITORIAL DIPTYCH</div>
+      <div class="preset-strip" id="ab-presets"></div>
+      <div class="selector-strip">
+        <span class="dial-label">PLATE A</span>
+        <select class="hairline-select" id="ab-sel-left"></select>
+        <span class="dial-label" style="color:var(--vermilion);">VS</span>
+        <span class="dial-label">PLATE B</span>
+        <select class="hairline-select" id="ab-sel-right"></select>
+      </div>
     </div>
-    <div class="ab-arena" id="ab-arena"></div>
+    <div class="diptych-stage" id="ab-arena"></div>
   </section>
 
-  <!-- VIEW 4: FULL GALLERY -->
+  <!-- VIEW 4: ARCHIVE INDEX -->
   <section id="view-gallery" style="display:none;">
-    <div class="matrix-panel">
-      <div class="chip-list" id="gal-filter-bar"></div>
+    <div class="section-intro">
+      <div>
+        <div class="note-kicker"><span class="rom">04</span> · COMPLETE ARCHIVE</div>
+        <h1 class="section-h1">全造型基因图鉴</h1>
+      </div>
+      <p class="section-desc">按真实档案影像、心愿上脸试发与预演造型统一编目，点击任意图幅即可在观测台展开完整妆发处方。</p>
     </div>
-    <div class="gallery-grid" id="gallery-grid"></div>
+    <div class="archive-filter-bar" id="gal-filter-bar"></div>
+    <div class="archive-grid" id="gallery-grid"></div>
   </section>
 </div>
 
-<!-- Lightbox & Toast -->
-<div id="lightbox"><img id="lightbox-img" src="" alt="高清预览"></div>
+<div id="lightbox"><img id="lightbox-img" src="" alt="原色高清图幅"></div>
 <div id="toast"></div>
 
 <script>window.__WARDROBE_MODE__ = "encrypted";</script>
 <script>
 (function() {
-  const MODE = window.__WARDROBE_MODE__ || "encrypted"; // "encrypted" | "local"
+  const MODE = window.__WARDROBE_MODE__ || "encrypted";
   const STORAGE_MCK = "nl_cyber_wardrobe_mck_v2";
   const STORAGE_FAV = "nl_cyber_wardrobe_favs_v2";
 
   let DB = null;
-  const IMG_URLS = {}; // filename -> blobUrl or relative path
+  const IMG_URLS = {};
   let favSet = new Set(JSON.parse(localStorage.getItem(STORAGE_FAV) || "[]"));
 
   const state = {
@@ -983,6 +1127,129 @@
     galFilter: "all"
   };
 
+  /* ==================== ARMILLARY OBSERVATORY CANVAS ==================== */
+  const armillary = {
+    yaw: 0.25,
+    pitch: 0.34,
+    targetYaw: 0.25,
+    targetPitch: 0.34,
+    velYaw: 0,
+    ripple: 0,
+    dragging: false,
+    dragStartX: 0,
+    dragBaseYaw: 0
+  };
+
+  function pulseArmillary(yawDelta, pitchTarget, rippleStrength) {
+    armillary.targetYaw += yawDelta;
+    if (typeof pitchTarget === "number") armillary.targetPitch = pitchTarget;
+    armillary.ripple = Math.min(1.4, armillary.ripple + (rippleStrength || 0.65));
+  }
+
+  function startObservatoryCanvas() {
+    const canvas = document.getElementById("observatory-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0, dpr = 1;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    function drawChromaticEllipse(cx, cy, rx, ry, rot, ticks, phase, dashed) {
+      const passes = [
+        { dx: -1.4, dy: 0.35, color: "rgba(59, 108, 255, 0.34)" },
+        { dx: 0, dy: 0, color: "rgba(239, 233, 220, 0.21)" },
+        { dx: 1.4, dy: -0.35, color: "rgba(255, 74, 38, 0.34)" }
+      ];
+      passes.forEach(p => {
+        ctx.save();
+        ctx.translate(cx + p.dx, cy + p.dy);
+        ctx.rotate(rot);
+        ctx.beginPath();
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 0.75;
+        if (dashed) ctx.setLineDash([4, 8]);
+        else ctx.setLineDash([]);
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        if (ticks > 0) {
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          for (let i = 0; i < ticks; i++) {
+            const a = (i / ticks) * Math.PI * 2 + phase;
+            const len = (i % 6 === 0) ? 10 : 4.5;
+            const x1 = Math.cos(a) * rx;
+            const y1 = Math.sin(a) * ry;
+            const x2 = Math.cos(a) * (rx + len);
+            const y2 = Math.sin(a) * (ry + len);
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+          }
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = 0.65;
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+    }
+
+    let t = 0;
+    function frame() {
+      t += 0.0045;
+      armillary.yaw += (armillary.targetYaw - armillary.yaw) * 0.055 + 0.0007;
+      armillary.pitch += (armillary.targetPitch - armillary.pitch) * 0.05;
+      armillary.ripple *= 0.94;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const cy = h * 0.48;
+      const baseR = Math.min(w, h) * (w < 760 ? 0.44 : 0.39) + armillary.ripple * 18;
+
+      // Subtle full-width rangefinder hairlines
+      ctx.save();
+      ctx.strokeStyle = "rgba(239, 233, 220, 0.065)";
+      ctx.lineWidth = 0.7;
+      [0.24, 0.48, 0.78].forEach((frac, i) => {
+        const y = h * frac + Math.sin(t + i * 1.4) * 3;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      });
+      // Vertical meridian tick
+      ctx.strokeStyle = "rgba(255, 74, 38, 0.14)";
+      ctx.beginPath();
+      ctx.moveTo(cx, 0);
+      ctx.lineTo(cx, h * 0.14);
+      ctx.moveTo(cx, h * 0.86);
+      ctx.lineTo(cx, h);
+      ctx.stroke();
+      ctx.restore();
+
+      // 4 Concentric Armillary Rings with 3-pass chromatic aberration
+      drawChromaticEllipse(cx, cy, baseR * 1.24, baseR * (0.38 + Math.abs(Math.sin(armillary.pitch)) * 0.46), armillary.yaw * 0.55 - 0.18, 48, t * 0.4, false);
+      drawChromaticEllipse(cx, cy, baseR * 0.98, baseR * (0.58 + Math.cos(armillary.pitch) * 0.28), -armillary.yaw * 0.35 + 0.42, 36, -t * 0.5, true);
+      drawChromaticEllipse(cx, cy, baseR * 0.74, baseR * (0.44 + Math.sin(armillary.yaw * 0.6) * 0.18), armillary.yaw * 0.8 + 0.95, 24, t * 0.6, false);
+      drawChromaticEllipse(cx, cy, baseR * 1.46, baseR * (0.25 + Math.abs(Math.cos(armillary.pitch * 1.3)) * 0.24), -0.14 + armillary.yaw * 0.22, 0, 0, true);
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ==================== HELPERS ==================== */
   function showToast(msg) {
     const t = document.getElementById("toast");
     t.textContent = msg;
@@ -1013,7 +1280,7 @@
     return btoa(s);
   }
 
-  // ================= CRYPTO VAULT UNLOCK =================
+  /* ==================== CRYPTO VAULT UNLOCK ==================== */
   async function unwrapMasterKey(passcode, lockMeta) {
     const enc = new TextEncoder();
     const baseKey = await crypto.subtle.importKey(
@@ -1039,11 +1306,9 @@
           b64ToBytes(slot.wrapped_mck)
         );
         return new Uint8Array(rawMck);
-      } catch (_) {
-        // try next slot
-      }
+      } catch (_) {}
     }
-    throw new Error("口令不正确");
+    throw new Error("INVALID_KEY");
   }
 
   async function importMck(rawBytes) {
@@ -1052,7 +1317,7 @@
 
   async function fetchAndDecrypt(url, ivB64, mckKey) {
     const resp = await fetch(url);
-    if (!resp.ok) throw new Error("资源加载失败: " + url);
+    if (!resp.ok) throw new Error("FETCH_FAILED");
     const cipherBuf = await resp.arrayBuffer();
     return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(ivB64) }, mckKey, cipherBuf);
   }
@@ -1061,13 +1326,10 @@
     const mckKey = await importMck(rawMckBytes);
     const dbPlain = await fetchAndDecrypt("vault/" + lockMeta.db.file, lockMeta.db.iv, mckKey);
     DB = JSON.parse(new TextDecoder().decode(dbPlain));
-
-    // Decrypt all images in parallel using manifest inside encrypted DB
     const entries = Object.entries(DB.images_manifest || {});
     await Promise.all(entries.map(async ([origName, info]) => {
       const imgBuf = await fetchAndDecrypt("vault/" + info.file, info.iv, mckKey);
-      const blob = new Blob([imgBuf], { type: "image/jpeg" });
-      IMG_URLS[origName] = URL.createObjectURL(blob);
+      IMG_URLS[origName] = URL.createObjectURL(new Blob([imgBuf], { type: "image/jpeg" }));
     }));
   }
 
@@ -1076,57 +1338,56 @@
     return IMG_URLS[name] || ("portraits/" + name);
   }
 
-  // ================= SCORING & MATCHING =================
+  function updateAmbient(name) {
+    const el = document.getElementById("ambient-photo");
+    if (!el || !name) return;
+    const src = imgSrc(name);
+    if (el.src !== src) {
+      el.classList.remove("visible");
+      setTimeout(() => {
+        el.src = src;
+        el.classList.add("visible");
+      }, 120);
+    } else {
+      el.classList.add("visible");
+    }
+  }
+
+  /* ==================== MATCHING & SCORING ==================== */
   function scoreLook(look) {
     let s = look.priority_boost || 10;
-    if (state.scope !== "all" && !look.scopes.includes(state.scope)) {
-      s -= 100;
-    }
-    if (state.occasion !== "any") {
-      s += look.occasions.includes(state.occasion) ? 35 : -12;
-    }
-    if (state.neckline !== "any") {
-      s += look.necklines.includes(state.neckline) ? 48 : -18;
-    }
-    if (look.best_tones && look.best_tones.includes(state.tone)) {
-      s += 10;
-    }
+    if (state.scope !== "all" && !look.scopes.includes(state.scope)) s -= 100;
+    if (state.occasion !== "any") s += look.occasions.includes(state.occasion) ? 35 : -12;
+    if (state.neckline !== "any") s += look.necklines.includes(state.neckline) ? 48 : -18;
+    if (look.best_tones && look.best_tones.includes(state.tone)) s += 10;
     return s;
   }
 
   function getRankedLooks() {
     const scored = DB.looks.map(l => ({ look: l, score: scoreLook(l) }));
     scored.sort((a, b) => b.score - a.score);
-    // Filter by scope strictly if a scope is selected
     const inScope = state.scope === "all"
       ? scored
       : scored.filter(x => x.look.scopes.includes(state.scope));
-    const list = inScope.length > 0 ? inScope : scored;
-    return list;
-  }
-
-  // ================= RENDERERS =================
-  function pillClass(srcType) {
-    if (srcType === "ai_wish" || srcType === "real_wish") return "wish";
-    if (srcType === "ai") return "ai";
-    return "real";
+    return inScope.length > 0 ? inScope : scored;
   }
 
   function toggleFav(id) {
     if (favSet.has(id)) {
       favSet.delete(id);
-      showToast("已移出心仪清单");
+      showToast("REMOVED · 已移出心仪清单");
     } else {
       favSet.add(id);
-      showToast("❤️ 已加入心仪造型清单！");
+      showToast("SAVED · 已加入心仪清单");
     }
     localStorage.setItem(STORAGE_FAV, JSON.stringify([...favSet]));
-    renderAll();
+    renderMatcher();
+    if (state.tab === "gallery") renderGallery();
   }
 
-  function copyTony(text) {
+  function copySpec(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast("📋 已复制口令！可直接发给理发师/化妆师 ✨"));
+      navigator.clipboard.writeText(text).then(() => showToast("COPIED · 修剪口令已复制"));
     } else {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -1134,75 +1395,172 @@
       ta.select();
       document.execCommand("copy");
       ta.remove();
-      showToast("📋 已复制口令！");
+      showToast("COPIED · 修剪口令已复制");
     }
   }
 
-  function renderChips() {
-    const mk = (elId, items, curVal, activeCls, onPick) => {
-      const box = document.getElementById(elId);
-      box.innerHTML = "";
-      items.forEach(it => {
-        const b = document.createElement("button");
-        b.className = "chip-btn" + (curVal === it.id ? (" " + activeCls) : "");
-        b.textContent = it.label;
-        b.onclick = () => onPick(it.id);
-        box.appendChild(b);
-      });
-    };
+  function pad2(n) { return String(n).padStart(2, "0"); }
 
-    mk("chips-scope", DB.categories.hair_scopes, state.scope, "active-pink", id => {
-      state.scope = id; state.selectedId = null; state.showSubPhoto = false; renderMatcher(); renderChips();
-    });
-    mk("chips-occasion", DB.categories.occasions, state.occasion, "active", id => {
-      state.occasion = id; state.selectedId = null; state.showSubPhoto = false; renderMatcher(); renderChips();
-    });
-    mk("chips-neckline", DB.categories.necklines, state.neckline, "active", id => {
-      state.neckline = id; state.selectedId = null; state.showSubPhoto = false; renderMatcher(); renderChips();
-    });
-    mk("chips-tone", DB.categories.color_tones, state.tone, "active-amber", id => {
-      state.tone = id; renderMatcher(); renderChips();
-    });
+  /* ==================== RENDER: VIEW 1 MATCHER ==================== */
+  function buildDialRow(label, items, activeId, onPick) {
+    return { label, items, activeId, onPick };
   }
 
   function renderMatcher() {
     const ranked = getRankedLooks();
-    if (!state.selectedId || !ranked.some(r => r.look.id === state.selectedId)) {
-      state.selectedId = ranked[0].look.id;
+    const pool = ranked.slice(0, Math.min(ranked.length, 7));
+    if (!state.selectedId || !pool.some(r => r.look.id === state.selectedId)) {
+      state.selectedId = pool[0].look.id;
       state.showSubPhoto = false;
     }
-    const activeEntry = ranked.find(r => r.look.id === state.selectedId) || ranked[0];
-    const look = activeEntry.look;
+    const activeIdx = pool.findIndex(r => r.look.id === state.selectedId);
+    const look = pool[activeIdx].look;
     const subImgName = look.alt_image || look.ref_image || null;
-    const subLabel = look.alt_image ? "切换另一角度实拍" : (look.ref_image ? "对比原心愿参考图" : "");
-    const backLabel = "切回造型主图";
+    const subLabel = look.alt_image ? "ALT VIEW · 换角度" : (look.ref_image ? "COMPARE REF · 原图" : "");
     const shownImg = (state.showSubPhoto && subImgName) ? imgSrc(subImgName) : imgSrc(look.image);
     const isFav = favSet.has(look.id);
 
-    // Hero Left Card
-    const heroEl = document.getElementById("hero-card");
-    heroEl.innerHTML = `
-      <div class="holo-meta-top">
-        <span>MATCH RANK // #${ranked.findIndex(r => r.look.id === look.id) + 1} 推荐</span>
-        <span class="src-pill ${pillClass(look.source_type)}">${look.source_badge}</span>
+    updateAmbient(look.image);
+
+    const neckIdx = DB.categories.necklines.findIndex(n => n.id === state.neckline);
+    pulseArmillary((activeIdx - 2) * 0.08, 0.28 + Math.max(0, neckIdx) * 0.09, 0.16);
+
+    function stepLook(delta) {
+      const next = (activeIdx + delta + pool.length) % pool.length;
+      state.selectedId = pool[next].look.id;
+      state.showSubPhoto = false;
+      pulseArmillary(delta * 0.42, undefined, 0.72);
+      renderMatcher();
+    }
+
+    // Column A: Identity, Tick Scrubber, Thumbnails & Frameless Outfit Dial
+    const colId = document.getElementById("col-identity");
+    colId.innerHTML = `
+      <div class="desktop-hero-head">
+        <div class="meta-line">
+          <span class="meta-dot">●</span>
+          <span>${pad2(activeIdx + 1)} / ${pad2(pool.length)} — ${look.source_badge}</span>
+        </div>
+        <div class="en-subtitle">${look.en_title || ""}</div>
+        <h1 class="hero-title">${look.title}</h1>
       </div>
-      <div class="hero-img-wrap" id="hero-zoom-box">
-        <img src="${shownImg}" alt="${look.title}">
-        <div class="img-overlay-actions">
-          ${subImgName ? `<button class="overlay-btn" id="btn-toggle-sub">🔄 ${state.showSubPhoto ? backLabel : subLabel}</button>` : `<span></span>`}
-          <button class="overlay-btn ${isFav ? "fav-active" : ""}" id="btn-fav-hero">${isFav ? "❤️ 已收藏" : "🤍 收藏候选"}</button>
+
+      <div class="scrubber-row">
+        <div class="ticks" id="tick-bar">
+          ${pool.map((r, i) => `
+            <button class="tick-btn ${i === activeIdx ? "active" : ""}" data-idx="${i}" aria-label="${r.look.title}">
+              <span class="tick-bar"></span>
+            </button>
+          `).join("")}
+        </div>
+        <span class="scrubber-counter">${pad2(activeIdx + 1)} / ${pad2(pool.length)}</span>
+        <div class="scrubber-arrows">
+          <button class="arr-btn" id="btn-prev" aria-label="Previous look">←</button>
+          <button class="arr-btn" id="btn-next" aria-label="Next look">→</button>
         </div>
       </div>
-      <div class="cand-section-label">
-        <span>👇 点选切换同衣服下的其他发型样子（共 ${Math.min(ranked.length, 7)} 款候选）</span>
+
+      <div class="thumb-strip" id="thumb-strip">
+        ${pool.map((r, i) => `
+          <button class="thumb-item ${i === activeIdx ? "active" : ""}" data-idx="${i}" title="${r.look.title}">
+            <img class="true-plate" src="${imgSrc(r.look.image)}" alt="${r.look.title}">
+          </button>
+        `).join("")}
       </div>
-      <div class="cand-strip" id="cand-strip"></div>
+
+      <div class="dial-group" id="dial-group"></div>
     `;
 
-    document.getElementById("hero-zoom-box").addEventListener("click", (e) => {
-      if (e.target.closest("button")) return;
-      openLightbox(shownImg);
+    colId.querySelectorAll("[data-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.getAttribute("data-idx"));
+        state.selectedId = pool[i].look.id;
+        state.showSubPhoto = false;
+        pulseArmillary((i - activeIdx) * 0.35, undefined, 0.55);
+        renderMatcher();
+      });
     });
+    document.getElementById("btn-prev").onclick = () => stepLook(-1);
+    document.getElementById("btn-next").onclick = () => stepLook(1);
+
+    const dialGroup = document.getElementById("dial-group");
+    const rows = [
+      buildDialRow("SILHOUETTE · 衣领", DB.categories.necklines, state.neckline, id => { state.neckline = id; state.selectedId = null; state.showSubPhoto = false; pulseArmillary(0.55, undefined, 0.8); renderMatcher(); }),
+      buildDialRow("SCOPE · 范围", DB.categories.hair_scopes, state.scope, id => { state.scope = id; state.selectedId = null; state.showSubPhoto = false; pulseArmillary(-0.5, undefined, 0.7); renderMatcher(); }),
+      buildDialRow("OCCASION · 场合", DB.categories.occasions, state.occasion, id => { state.occasion = id; state.selectedId = null; state.showSubPhoto = false; pulseArmillary(0.32, undefined, 0.5); renderMatcher(); }),
+      buildDialRow("PALETTE · 衣色", DB.categories.color_tones, state.tone, id => { state.tone = id; pulseArmillary(0.18, undefined, 0.35); renderMatcher(); })
+    ];
+    rows.forEach(rw => {
+      const rEl = document.createElement("div");
+      rEl.className = "dial-row";
+      rEl.innerHTML = `<div class="dial-label">${rw.label}</div><div class="dial-options"></div>`;
+      const optBox = rEl.querySelector(".dial-options");
+      rw.items.forEach(it => {
+        const b = document.createElement("button");
+        b.className = "dial-opt" + (rw.activeId === it.id ? " active" : "");
+        b.textContent = it.label;
+        b.onclick = () => rw.onPick(it.id);
+        optBox.appendChild(b);
+      });
+      dialGroup.appendChild(rEl);
+    });
+
+    // Column B: Portrait Plate (shows compact header on mobile for portrait-first above-the-fold)
+    const colPlate = document.getElementById("col-plate");
+    colPlate.innerHTML = `
+      <div class="mobile-hero-head">
+        <div class="meta-line">
+          <span class="meta-dot">●</span>
+          <span>${pad2(activeIdx + 1)} / ${pad2(pool.length)} — ${look.source_badge}</span>
+        </div>
+        <div class="en-subtitle">${look.en_title || ""}</div>
+        <h1 class="hero-title">${look.title}</h1>
+      </div>
+
+      <div class="plate-wrap" id="hero-plate-wrap">
+        <div class="plate-frame">
+          <div class="plate-corners">
+            <img class="true-plate hero-plate-img" id="hero-img" src="${shownImg}" alt="${look.title}">
+          </div>
+        </div>
+      </div>
+
+      <div class="plate-caption-bar">
+        <span>HAIR · ${look.hair_length_tag}</span>
+        <div class="plate-actions">
+          ${subImgName ? `<button class="plate-act-btn" id="btn-toggle-sub">[${state.showSubPhoto ? "MAIN · 主图" : subLabel}]</button>` : ""}
+          <button class="plate-act-btn ${isFav ? "saved" : ""}" id="btn-fav-hero">[${isFav ? "SAVED · 已藏" : "SAVE · 收藏"}]</button>
+          <button class="plate-act-btn" id="btn-zoom-hero">[ZOOM]</button>
+        </div>
+      </div>
+    `;
+
+    const plateWrap = document.getElementById("hero-plate-wrap");
+    let pDownX = 0, pMoved = false;
+    plateWrap.addEventListener("pointerdown", e => {
+      armillary.dragging = true;
+      pDownX = e.clientX;
+      pMoved = false;
+      armillary.dragBaseYaw = armillary.targetYaw;
+    });
+    plateWrap.addEventListener("pointermove", e => {
+      if (!armillary.dragging) return;
+      const dx = e.clientX - pDownX;
+      if (Math.abs(dx) > 6) pMoved = true;
+      armillary.targetYaw = armillary.dragBaseYaw + dx * 0.0055;
+    });
+    const endDrag = () => { armillary.dragging = false; };
+    plateWrap.addEventListener("pointerup", e => {
+      endDrag();
+      const dx = e.clientX - pDownX;
+      if (Math.abs(dx) > 65) {
+        stepLook(dx < 0 ? 1 : -1);
+      } else if (!pMoved) {
+        openLightbox(shownImg);
+      }
+    });
+    plateWrap.addEventListener("pointercancel", endDrag);
+
     if (subImgName) {
       document.getElementById("btn-toggle-sub").onclick = () => {
         state.showSubPhoto = !state.showSubPhoto;
@@ -1210,143 +1568,123 @@
       };
     }
     document.getElementById("btn-fav-hero").onclick = () => toggleFav(look.id);
+    document.getElementById("btn-zoom-hero").onclick = () => openLightbox(shownImg);
 
-    const strip = document.getElementById("cand-strip");
-    ranked.slice(0, 7).forEach(({ look: item }) => {
-      const d = document.createElement("div");
-      d.className = "cand-thumb" + (item.id === look.id ? " selected" : "");
-      d.innerHTML = `
-        <img src="${imgSrc(item.image)}" alt="${item.title}">
-        <div class="cand-thumb-name">${item.title.slice(0, 6)}</div>
-      `;
-      d.onclick = () => {
-        state.selectedId = item.id;
-        state.showSubPhoto = false;
-        renderMatcher();
-      };
-      strip.appendChild(d);
-    });
-
-    // Right Blueprint Card
+    // Column C: Frameless Atelier Notes (I · II · III)
     const toneObj = DB.categories.color_tones.find(t => t.id === state.tone) || DB.categories.color_tones[0];
-    const bpEl = document.getElementById("blueprint-card");
-    bpEl.innerHTML = `
-      <div class="bp-top">
-        <div>
-          <span class="bp-len-tag">✂️ ${look.hair_length_tag}</span>
-          <h2 class="bp-h2">${look.title}</h2>
-          <div class="bp-subtitle">${look.subtitle}</div>
+    const colNotes = document.getElementById("col-notes");
+    colNotes.innerHTML = `
+      <div class="note-block">
+        <div class="note-kicker-row">
+          <span class="note-kicker"><span class="rom">I</span> · SILHOUETTE &amp; CRAFT</span>
+        </div>
+        <p class="note-body">${look.why_clothes}</p>
+        <p class="note-body"><span class="note-label">STYLING</span>${look.hair_howto}</p>
+      </div>
+
+      <div class="note-block">
+        <div class="note-kicker-row">
+          <span class="note-kicker"><span class="rom">II</span> · ${DB.contour_label || "CONTOUR GEOMETRY"}</span>
+        </div>
+        <p class="contour-rule">${look.contour_secret}</p>
+        <div class="spec-copy-row">
+          <div class="spec-text">${look.tony_prompt}</div>
+          <button class="hairline-action" id="btn-copy-tony">COPY SPEC ↗</button>
         </div>
       </div>
 
-      <div class="info-grid">
-        <div class="info-box">
-          <div class="info-box-h">👗 为什么跟这件衣服绝配</div>
-          <p>${look.why_clothes}</p>
+      <div class="note-block">
+        <div class="note-kicker-row">
+          <span class="note-kicker"><span class="rom">III</span> · CHROMA &amp; MAKEUP</span>
+          <span class="note-kicker" style="font-size:8.5px;">TRUE-COLOR</span>
         </div>
-        <div class="info-box">
-          <div class="info-box-h">💇‍♀️ 发型打理实操手法</div>
-          <p>${look.hair_howto}</p>
-        </div>
-      </div>
-
-      <div class="secret-banner">
-        <strong>✨ ${DB.contour_label || "专属显脸小秘诀"}：</strong>${look.contour_secret}
-      </div>
-
-      <div class="tony-box">
-        <div class="tony-text">${look.tony_prompt}</div>
-        <button class="copy-btn" id="btn-copy-tony">📋 一键复制口令</button>
-      </div>
-
-      <div class="makeup-panel">
-        <div class="makeup-title-row">
-          <span class="makeup-name">💄 推荐妆容：${look.makeup_name}</span>
-          <span style="font-size:11px;color:#94a3b8;">原色无滤镜色卡参照</span>
-        </div>
-        <div class="swatches-row">
+        <h3 class="makeup-serif">${look.makeup_name}</h3>
+        <div class="pigment-row">
           ${look.swatches.map(sw => `
-            <div class="swatch-chip">
-              <span class="swatch-circle" style="background:${sw.hex};"></span>
+            <div class="pigment-item">
+              <span class="pigment-dot" style="background:${sw.hex};"></span>
               <span>${sw.label}</span>
             </div>
           `).join("")}
         </div>
-        <div class="makeup-steps-grid">
-          <div class="m-step"><strong>底妆：</strong>${look.makeup_steps.base}</div>
-          <div class="m-step"><strong>眼眉：</strong>${look.makeup_steps.eye}</div>
-          <div class="m-step"><strong>腮红：</strong>${look.makeup_steps.blush}</div>
-          <div class="m-step"><strong>唇妆：</strong>${look.makeup_steps.lip}</div>
+        <div class="makeup-lines">
+          <div><span class="note-label">底妆</span>${look.makeup_steps.base}</div>
+          <div><span class="note-label">眼眉</span>${look.makeup_steps.eye}</div>
+          <div><span class="note-label">颊彩</span>${look.makeup_steps.blush}</div>
+          <div><span class="note-label">唇色</span>${look.makeup_steps.lip}</div>
+        </div>
+        <div class="palette-note">
+          <strong>PALETTE NOTE</strong>${toneObj.rule_title} — ${toneObj.rule_tip}
         </div>
       </div>
-
-      <div class="tone-patch-bar">
-        <strong>🎨 ${toneObj.rule_title}：</strong>${toneObj.rule_tip}
-      </div>
     `;
-    document.getElementById("btn-copy-tony").onclick = () => copyTony(look.title + " — " + look.tony_prompt);
+    document.getElementById("btn-copy-tony").onclick = () => copySpec(look.title + " — " + look.tony_prompt);
   }
 
+  /* ==================== RENDER: VIEW 2 WISHLIST ==================== */
   function renderWishlist() {
     const grid = document.getElementById("wish-grid");
     grid.innerHTML = "";
     const wishLooks = DB.looks.filter(l => l.scopes.includes("wish_focus"));
-    wishLooks.forEach(look => {
+    wishLooks.forEach((look, idx) => {
       const refFile = look.ref_image || look.alt_image;
-      const refCaption = look.ref_image ? "老婆发来的参考图" : "镜前侧面抓夹特写";
-      const card = document.createElement("div");
-      card.className = "wish-card";
-      card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="src-pill wish">${look.source_badge}</span>
-          <span style="font-size:11.5px;color:#67e8f9;">${look.hair_length_tag}</span>
+      const refCaption = look.ref_image ? "REFERENCE" : "SIDE VIEW";
+      const el = document.createElement("article");
+      el.className = "wish-item";
+      el.innerHTML = `
+        <div class="wish-head">
+          <span class="wish-num">${pad2(idx + 1)}</span>
+          <span class="note-kicker">${look.source_badge}</span>
         </div>
-        <div class="wish-photos">
-          <img class="wish-main-img" src="${imgSrc(look.image)}" alt="${look.title}">
+        <div class="wish-plates">
+          <div class="plate-frame">
+            <div class="plate-corners">
+              <img class="true-plate wish-main-img" src="${imgSrc(look.image)}" alt="${look.title}">
+            </div>
+          </div>
           ${refFile ? `
-            <div class="wish-ref-box">
-              <img src="${imgSrc(refFile)}" alt="${refCaption}">
-              <div class="wish-ref-cap">${refCaption}</div>
+            <div>
+              <img class="true-plate wish-ref-img" src="${imgSrc(refFile)}" alt="${refCaption}">
+              <div class="wish-ref-label">${refCaption}</div>
             </div>
           ` : ""}
         </div>
         <div>
-          <div style="font-size:17px;font-weight:800;color:#fff;">${look.title}</div>
-          <div style="font-size:12.5px;color:#94a3b8;margin-top:2px;">${look.subtitle}</div>
+          <h3 class="wish-title">${look.title}</h3>
+          <div class="wish-en">${look.en_title || ""}</div>
         </div>
-        <div class="secret-banner" style="font-size:12.5px;">
-          <strong>显脸小关键：</strong>${look.contour_secret}
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="copy-btn btn-jump" style="flex:1;">⚡ 去配妆舱看完整妆发</button>
-          <button class="copy-btn btn-cp" style="background:rgba(255,42,133,0.18);border-color:#ff2a85;">📋 复制剪发口令</button>
+        <p class="contour-rule" style="font-size:12.5px;">${look.contour_secret}</p>
+        <div class="wish-foot-actions">
+          <button class="hairline-action btn-cp">COPY SPEC ↗</button>
+          <button class="hairline-action btn-jump">OPEN IN OBSERVATORY →</button>
         </div>
       `;
-      card.querySelector(".wish-main-img").onclick = () => openLightbox(imgSrc(look.image));
-      const refImgEl = card.querySelector(".wish-ref-box img");
-      if (refImgEl) refImgEl.onclick = () => openLightbox(imgSrc(refFile));
-      card.querySelector(".btn-jump").onclick = () => {
-        state.tab = "matcher";
+      el.querySelector(".wish-main-img").onclick = () => openLightbox(imgSrc(look.image));
+      const refIm = el.querySelector(".wish-ref-img");
+      if (refIm) refIm.onclick = () => openLightbox(imgSrc(refFile));
+      el.querySelector(".btn-cp").onclick = () => copySpec(look.title + " — " + look.tony_prompt);
+      el.querySelector(".btn-jump").onclick = () => {
         state.scope = "all";
         state.selectedId = look.id;
         switchTab("matcher");
       };
-      card.querySelector(".btn-cp").onclick = () => copyTony(look.title + " — " + look.tony_prompt);
-      grid.appendChild(card);
+      grid.appendChild(el);
     });
   }
 
+  /* ==================== RENDER: VIEW 3 DIPTYCH ==================== */
   function renderAB() {
     const pBox = document.getElementById("ab-presets");
     pBox.innerHTML = "";
     DB.ab_battles.forEach((b, idx) => {
       const btn = document.createElement("button");
-      btn.className = "chip-btn" + (state.abPresetIdx === idx ? " active-pink" : "");
-      btn.textContent = "PK " + (idx + 1) + " · " + b.title.split("：")[0];
+      btn.className = "dial-opt" + (state.abPresetIdx === idx ? " active" : "");
+      btn.textContent = b.title.split("：")[0];
       btn.onclick = () => {
         state.abPresetIdx = idx;
         state.abLeftId = b.left_id;
         state.abRightId = b.right_id;
+        pulseArmillary(0.4, undefined, 0.5);
         renderAB();
       };
       pBox.appendChild(btn);
@@ -1354,7 +1692,7 @@
 
     const selL = document.getElementById("ab-sel-left");
     const selR = document.getElementById("ab-sel-right");
-    const optsHtml = DB.looks.map(l => `<option value="${l.id}">${l.title}</option>`).join("");
+    const optsHtml = DB.looks.map(l => `<option value="${l.id}">${l.code} · ${l.title}</option>`).join("");
     selL.innerHTML = optsHtml;
     selR.innerHTML = optsHtml;
     selL.value = state.abLeftId;
@@ -1364,27 +1702,28 @@
 
     const leftLook = DB.looks.find(l => l.id === state.abLeftId) || DB.looks[0];
     const rightLook = DB.looks.find(l => l.id === state.abRightId) || DB.looks[1];
-    const activeBattle = state.abPresetIdx >= 0 ? DB.ab_battles[state.abPresetIdx] : null;
+    const battle = state.abPresetIdx >= 0 ? DB.ab_battles[state.abPresetIdx] : null;
 
-    const arena = document.getElementById("ab-arena");
-    const mkCol = (lk, sideLabel, verdict) => `
-      <div class="ab-col">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <span style="font-family:var(--font-mono);font-size:12px;color:var(--cyan);font-weight:700;">${sideLabel}</span>
-          <span class="src-pill ${pillClass(lk.source_type)}">${lk.source_badge}</span>
+    const mkPlate = (lk, tag, verdict) => `
+      <div>
+        <div class="meta-line" style="margin-bottom:10px;"><span class="meta-dot">●</span><span>${tag} — ${lk.source_badge}</span></div>
+        <div class="plate-frame">
+          <div class="plate-corners">
+            <img class="true-plate dip-plate-img" src="${imgSrc(lk.image)}" alt="${lk.title}" data-zoom="${imgSrc(lk.image)}">
+          </div>
         </div>
-        <img src="${imgSrc(lk.image)}" alt="${lk.title}" data-zoom="${imgSrc(lk.image)}">
-        <h3 style="margin:10px 0 4px;font-size:17px;color:#fff;">${lk.title}</h3>
-        <div style="font-size:12.5px;color:#67e8f9;margin-bottom:8px;">✂️ ${lk.hair_length_tag} ｜ 💄 ${lk.makeup_name}</div>
-        <div class="secret-banner" style="margin-bottom:10px;">
-          <strong>对比建议：</strong>${verdict || lk.why_clothes}
-        </div>
-        <button class="copy-btn" data-pick="${lk.id}" style="width:100%;">✨ 选这款！查看完整妆发步骤</button>
+        <h3 class="dip-title">${lk.title}</h3>
+        <div class="dip-meta">${lk.hair_length_tag} · ${lk.makeup_name}</div>
+        <p class="contour-rule" style="font-size:12.5px;margin-bottom:14px;">${verdict || lk.why_clothes}</p>
+        <button class="hairline-action" data-pick="${lk.id}">OPEN FULL SPEC →</button>
       </div>
     `;
+
+    const arena = document.getElementById("ab-arena");
     arena.innerHTML =
-      mkCol(leftLook, "方案 A // LEFT OPTION", activeBattle ? activeBattle.left_verdict : "") +
-      mkCol(rightLook, "方案 B // RIGHT OPTION", activeBattle ? activeBattle.right_verdict : "");
+      mkPlate(leftLook, "PLATE A", battle ? battle.left_verdict : "") +
+      `<div class="diptych-axis" aria-hidden="true"></div>` +
+      mkPlate(rightLook, "PLATE B", battle ? battle.right_verdict : "");
 
     arena.querySelectorAll("img[data-zoom]").forEach(im => {
       im.onclick = () => openLightbox(im.getAttribute("data-zoom"));
@@ -1398,21 +1737,25 @@
     });
   }
 
+  /* ==================== RENDER: VIEW 4 ARCHIVE INDEX ==================== */
   function renderGallery() {
     const fBar = document.getElementById("gal-filter-bar");
     const filters = [
-      { id: "all", label: `全部档案 (${DB.looks.length})` },
-      { id: "fav", label: `❤️ 我的心仪收藏 (${favSet.size})` },
-      { id: "wish_focus", label: "💖 老婆心愿款 (4)" },
-      { id: "short_ready", label: "✂️ 短发与锁骨发" },
-      { id: "tied_up", label: "🎀 扎发/马尾/盘发" },
-      { id: "long_flowing", label: "🌊 披肩长发/卷发" },
-      { id: "real_only", label: "📷 只看真实实拍" }
+      { id: "all", label: `ALL ${pad2(DB.looks.length)}` },
+      { id: "fav", label: `SAVED ${pad2(favSet.size)}` },
+      { id: "wish_focus", label: "WISHLIST 04" },
+      { id: "short_ready", label: "SHORT · 短发" },
+      { id: "tied_up", label: "TIED · 扎盘发" },
+      { id: "long_flowing", label: "LONG · 长卷发" },
+      { id: "real_only", label: "REAL ARCHIVE" }
     ];
     fBar.innerHTML = "";
     filters.forEach(f => {
       const b = document.createElement("button");
-      b.className = "chip-btn" + (state.galFilter === f.id ? " active" : "");
+      b.className = "dial-opt" + (state.galFilter === f.id ? " active" : "");
+      b.style.fontFamily = "var(--font-mono)";
+      b.style.fontSize = "10px";
+      b.style.letterSpacing = "0.14em";
       b.textContent = f.label;
       b.onclick = () => { state.galFilter = f.id; renderGallery(); };
       fBar.appendChild(b);
@@ -1428,61 +1771,63 @@
     });
 
     if (list.length === 0) {
-      grid.innerHTML = `<div style="grid-column:1/-1;padding:32px;text-align:center;color:#94a3b8;">还没有收藏造型哦～在配妆舱点击图片右下角「🤍 收藏候选」即可加入这里！</div>`;
+      grid.innerHTML = `<div style="grid-column:1/-1;padding:48px 0;font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;color:var(--ink-mute);">NO SAVED PLATES YET — 点击配妆台 [SAVE · 收藏] 即可收录至此</div>`;
       return;
     }
 
     list.forEach(l => {
-      const c = document.createElement("div");
-      c.className = "gal-card";
-      c.innerHTML = `
-        <img src="${imgSrc(l.image)}" alt="${l.title}">
-        <div class="gal-body">
-          <div style="margin-bottom:5px;"><span class="src-pill ${pillClass(l.source_type)}">${l.source_badge}</span></div>
-          <div class="gal-title">${l.title}</div>
-          <div class="gal-sub">${l.makeup_name}</div>
+      const el = document.createElement("article");
+      el.className = "arch-item";
+      el.innerHTML = `
+        <img class="true-plate" src="${imgSrc(l.image)}" alt="${l.title}">
+        <div>
+          <div class="arch-code">${l.code} · ${l.source_badge}</div>
+          <div class="arch-title">${l.title}</div>
+          <div class="arch-en">${l.en_title || ""}</div>
         </div>
       `;
-      c.onclick = () => {
+      el.onclick = () => {
         state.selectedId = l.id;
         state.scope = "all";
         switchTab("matcher");
         window.scrollTo({ top: 0, behavior: "smooth" });
       };
-      grid.appendChild(c);
+      grid.appendChild(el);
     });
   }
 
   function switchTab(tabName) {
     state.tab = tabName;
-    document.querySelectorAll("#main-tabs .nav-tab").forEach(b => {
+    document.querySelectorAll("#main-tabs .nav-link[data-tab]").forEach(b => {
       b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
     });
     document.getElementById("view-matcher").style.display = tabName === "matcher" ? "block" : "none";
     document.getElementById("view-wishlist").style.display = tabName === "wishlist" ? "block" : "none";
     document.getElementById("view-abpk").style.display = tabName === "abpk" ? "block" : "none";
     document.getElementById("view-gallery").style.display = tabName === "gallery" ? "block" : "none";
+    pulseArmillary(0.35, undefined, 0.45);
     renderAll();
   }
 
   function renderAll() {
     if (!DB) return;
-    if (DB.owner_title) document.getElementById("hud-owner-title").textContent = DB.owner_title;
+    if (DB.owner_en) document.getElementById("hud-owner-en").textContent = DB.owner_en;
     if (DB.owner_kicker) document.getElementById("hud-kicker").textContent = DB.owner_kicker;
     document.getElementById("total-count").textContent = DB.looks.length;
-    renderChips();
     renderMatcher();
     renderWishlist();
     renderAB();
     renderGallery();
   }
 
-  document.querySelectorAll("#main-tabs .nav-tab").forEach(b => {
+  document.querySelectorAll("#main-tabs .nav-link[data-tab]").forEach(b => {
     b.addEventListener("click", () => switchTab(b.getAttribute("data-tab")));
   });
 
-  // ================= BOOTSTRAP (LOCAL vs ENCRYPTED) =================
+  /* ==================== BOOTSTRAP ==================== */
   async function bootApp() {
+    startObservatoryCanvas();
+
     if (MODE === "local" && window.__LOCAL_DB__) {
       DB = window.__LOCAL_DB__;
       document.getElementById("lock-screen").classList.add("hidden");
@@ -1495,39 +1840,35 @@
     const lockResp = await fetch("vault/lock.json?v=" + Date.now());
     const lockMeta = await lockResp.json();
 
-    // Try cached MCK first
     const savedMck = localStorage.getItem(STORAGE_MCK);
     if (savedMck) {
       try {
-        document.getElementById("gate-msg").textContent = "正在验证本机授权密钥并加载高清图库...";
+        document.getElementById("gate-msg").textContent = "VERIFYING STORED KEY...";
         await unlockVaultWithRawMck(b64ToBytes(savedMck), lockMeta);
         document.getElementById("lock-screen").classList.add("hidden");
         document.getElementById("app-root").classList.remove("hidden");
         renderAll();
       } catch (_) {
         localStorage.removeItem(STORAGE_MCK);
-        document.getElementById("gate-msg").textContent = "请输入4位专属纪念日口令开启舱门";
+        document.getElementById("gate-msg").textContent = "AES-256 VAULT · REMEMBERED ONCE UNLOCKED";
       }
     }
 
-    // Keypad logic
     let pin = "";
     let busy = false;
     const slots = document.querySelectorAll("#pin-slots .pin-slot");
     const msgEl = document.getElementById("gate-msg");
 
     function updateSlots() {
-      slots.forEach((s, i) => {
-        s.textContent = pin[i] ? "●" : "";
-        s.classList.toggle("filled", Boolean(pin[i]));
-      });
+      slots.forEach((s, i) => s.classList.toggle("filled", Boolean(pin[i])));
     }
 
     async function tryPin() {
       if (pin.length < 4 || busy) return;
       busy = true;
       msgEl.className = "gate-msg ok";
-      msgEl.textContent = "密钥核验中，正在全息解码原色图库...";
+      msgEl.textContent = "DECRYPTING ARCHIVE PLATES...";
+      pulseArmillary(0.8, 0.45, 0.9);
       try {
         const rawMck = await unwrapMasterKey(pin, lockMeta);
         await unlockVaultWithRawMck(rawMck, lockMeta);
@@ -1535,9 +1876,9 @@
         document.getElementById("lock-screen").classList.add("hidden");
         document.getElementById("app-root").classList.remove("hidden");
         renderAll();
-      } catch (err) {
-        msgEl.className = "gate-msg";
-        msgEl.textContent = "口令不对哦～试试你们的结婚日或领证日（4位数字）";
+      } catch (_) {
+        msgEl.className = "gate-msg err";
+        msgEl.textContent = "INVALID KEY · PLEASE ENTER 4-DIGIT ANNIVERSARY";
         pin = "";
         updateSlots();
       } finally {
@@ -1547,6 +1888,7 @@
 
     function handleKey(k) {
       if (busy) return;
+      pulseArmillary(0.18, undefined, 0.35);
       if (k === "clear") { pin = ""; updateSlots(); return; }
       if (k === "back") { pin = pin.slice(0, -1); updateSlots(); return; }
       if (/^\d$/.test(k) && pin.length < 4) {
@@ -1559,7 +1901,7 @@
     document.querySelectorAll("#keypad .key-btn").forEach(btn => {
       btn.addEventListener("click", () => handleKey(btn.getAttribute("data-k")));
     });
-    window.addEventListener("keydown", (e) => {
+    window.addEventListener("keydown", e => {
       if (document.getElementById("lock-screen").classList.contains("hidden")) return;
       if (/^\d$/.test(e.key)) handleKey(e.key);
       else if (e.key === "Backspace") handleKey("back");
@@ -1571,7 +1913,7 @@
       pin = "";
       updateSlots();
       msgEl.className = "gate-msg";
-      msgEl.textContent = "舱门已重新锁定，请输入口令解锁";
+      msgEl.textContent = "VAULT LOCKED · ENTER ARCHIVE KEY";
       document.getElementById("app-root").classList.add("hidden");
       document.getElementById("lock-screen").classList.remove("hidden");
     };
