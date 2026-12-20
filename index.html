@@ -12,12 +12,11 @@
   :root {
     --void: #05060b;
     --ivory: #efe9dc;
-    --ivory-soft: rgba(239, 233, 220, 0.72);
+    --ivory-soft: rgba(239, 233, 220, 0.74);
     --ivory-dim: rgba(239, 233, 220, 0.44);
     --ivory-faint: rgba(239, 233, 220, 0.22);
     --rule: rgba(239, 233, 220, 0.14);
     --ember: #ff4a26;
-    --ember-soft: rgba(255, 74, 38, 0.38);
     --font-display: "Cormorant Garamond", "Songti SC", "STSong", "NSimSun", "SimSun", Georgia, serif;
     --font-cn: "Noto Serif SC", "Songti SC", "STSong", "NSimSun", "SimSun", serif;
     --font-mono: "DM Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
@@ -38,16 +37,14 @@
     overflow: hidden;
     user-select: none;
   }
-  button {
+  button, input, textarea {
     font-family: inherit;
     color: inherit;
     background: none;
     border: none;
     padding: 0;
-    cursor: pointer;
-    -webkit-appearance: none;
-    appearance: none;
   }
+  button { cursor: pointer; -webkit-appearance: none; appearance: none; }
 
   /* ==================== FULL-BLEED 3D SILK & FREQUENCY CANVAS ==================== */
   #atelier-canvas {
@@ -84,14 +81,8 @@
     background: radial-gradient(ellipse 68% 58% at 50% 48%, rgba(5, 6, 11, 0.42), rgba(5, 6, 11, 0.88) 72%);
     transition: opacity 0.6s ease, visibility 0.6s ease;
   }
-  #lock-screen.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-  #lock-screen.instant-hide {
-    display: none !important;
-  }
+  #lock-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  #lock-screen.instant-hide { display: none !important; }
   .gate-brand {
     font-family: var(--font-display);
     font-style: italic;
@@ -112,11 +103,7 @@
     color: var(--ivory-dim);
     margin-bottom: 36px;
   }
-  .pin-row {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 18px;
-  }
+  .pin-row { display: flex; gap: 16px; margin-bottom: 18px; }
   .pin-dash {
     width: 30px;
     height: 1.5px;
@@ -128,10 +115,7 @@
     box-shadow: 0 0 12px rgba(255, 74, 38, 0.62);
     transform: scaleY(1.6);
   }
-  .pin-row.error .pin-dash {
-    background: #ff2d55;
-    box-shadow: 0 0 10px rgba(255, 45, 85, 0.55);
-  }
+  .pin-row.error .pin-dash { background: #ff2d55; box-shadow: 0 0 10px rgba(255, 45, 85, 0.55); }
   .gate-msg {
     min-height: 18px;
     font-family: var(--font-mono);
@@ -142,11 +126,7 @@
     margin-bottom: 28px;
   }
   .gate-msg.err { color: var(--ember); }
-  .keypad {
-    display: grid;
-    grid-template-columns: repeat(3, 76px);
-    gap: 10px 22px;
-  }
+  .keypad { display: grid; grid-template-columns: repeat(3, 76px); gap: 10px 22px; }
   .key-btn {
     height: 50px;
     font-family: var(--font-display);
@@ -158,12 +138,7 @@
   }
   .key-btn:hover { color: #fff; }
   .key-btn:active { color: var(--ember); transform: scale(0.92); }
-  .key-btn.fn {
-    font-family: var(--font-cn);
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    color: var(--ivory-dim);
-  }
+  .key-btn.fn { font-family: var(--font-cn); font-size: 12px; letter-spacing: 0.12em; color: var(--ivory-dim); }
 
   /* ==================== FULL-BLEED STAGE ROOT ==================== */
   #app-root {
@@ -178,7 +153,6 @@
   }
   #app-root.hidden { display: none; }
 
-  /* Subtle naked text link treatment */
   .naked-link {
     position: relative;
     pointer-events: auto;
@@ -192,20 +166,13 @@
     white-space: nowrap;
   }
   .naked-link:hover { color: #fff; border-bottom-color: rgba(239, 233, 220, 0.55); }
-  .naked-link.underlined {
-    color: var(--ivory);
-    border-bottom-color: rgba(239, 233, 220, 0.34);
-  }
-  .naked-link.underlined:hover,
-  .naked-link.active {
-    color: #fff;
-    border-bottom-color: var(--ember);
-  }
+  .naked-link.underlined { color: var(--ivory); border-bottom-color: rgba(239, 233, 220, 0.34); }
+  .naked-link.underlined:hover, .naked-link.active { color: #fff; border-bottom-color: var(--ember); }
 
-  /* ==================== TOP CORNERS (NO BAR, NO BORDER) ==================== */
+  /* ==================== TOP CORNERS ==================== */
   .corner-tl {
     position: fixed;
-    top: 26px;
+    top: 24px;
     left: 32px;
     z-index: 12;
     pointer-events: none;
@@ -230,12 +197,12 @@
     color: var(--ivory-dim);
   }
   .touch-hint {
-    margin-top: 18px;
+    margin-top: 16px;
     font-family: var(--font-mono);
     font-size: 9px;
     font-weight: 300;
     letter-spacing: 0.18em;
-    color: rgba(239, 233, 220, 0.30);
+    color: rgba(239, 233, 220, 0.28);
     line-height: 1.75;
     transition: opacity 0.8s ease;
   }
@@ -243,27 +210,18 @@
 
   .corner-tr {
     position: fixed;
-    top: 28px;
+    top: 26px;
     right: 32px;
     z-index: 12;
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 20px;
     pointer-events: auto;
   }
-  .corner-tr .naked-link {
-    font-family: var(--font-cn);
-    font-size: 12px;
-    letter-spacing: 0.16em;
-  }
+  .corner-tr .naked-link { font-family: var(--font-cn); font-size: 12px; letter-spacing: 0.14em; }
 
   /* ==================== GOLDEN-RATIO PORTRAIT STAGE ==================== */
-  .portrait-stage {
-    position: fixed;
-    inset: 0;
-    z-index: 4;
-    pointer-events: none;
-  }
+  .portrait-stage { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
   .stage-slot {
     position: fixed;
     right: clamp(24px, 6.5vw, 108px);
@@ -286,7 +244,6 @@
     object-position: center top;
     display: block;
     filter: none !important;
-    /* Seamless edge feather into #05060b void — preserves full shoulders, ZERO hard border */
     -webkit-mask-image:
       linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%),
       linear-gradient(180deg, transparent 0%, #000 10%, #000 72%, transparent 100%);
@@ -295,14 +252,20 @@
       linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%),
       linear-gradient(180deg, transparent 0%, #000 10%, #000 72%, transparent 100%);
     mask-composite: intersect;
-    transition: opacity 0.32s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.28s ease;
   }
-  .stage-slot img.swapping {
-    opacity: 0;
-    transform: translateY(6px) scale(0.99);
+  .stage-slot img.swapping { opacity: 0.2; }
+  .stage-slot.is-fullbody img {
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    mask-composite: intersect;
   }
 
-  /* Dual Mirror Compare Mode (still borderless!) */
   .portrait-stage.compare-mode .stage-slot#slot-a {
     right: calc(50% + 12px);
     height: min(68dvh, 580px);
@@ -321,8 +284,8 @@
     left: 50%;
     transform: translateX(-50%);
     font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.14em;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
     color: var(--ivory-dim);
     white-space: nowrap;
     text-shadow: 0 2px 12px rgba(5, 6, 11, 0.96);
@@ -330,38 +293,21 @@
   }
   .portrait-stage.compare-mode .slot-cap { display: inline-flex; align-items: center; gap: 6px; }
   .stage-slot.targeting .slot-cap { color: #fff; }
-  .slot-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--ivory-faint);
-  }
+  .slot-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ivory-faint); }
   .stage-slot.targeting .slot-dot { background: var(--ember); box-shadow: 0 0 8px var(--ember); }
 
-  /* Subtle stage fade when overlays open */
-  body.notes-open .portrait-stage .stage-slot#slot-a {
-    opacity: 0.92;
-  }
-  body.picker-open .portrait-stage {
-    opacity: 0.14;
-    transition: opacity 0.35s ease;
-  }
-  body.notes-open .corner-tl,
-  body.notes-open .corner-bl,
-  body.picker-open .corner-tl,
-  body.picker-open .corner-bl,
-  body.picker-open .corner-tr {
-    opacity: 0;
-    pointer-events: none;
-  }
+  body.overlay-open .corner-tl,
+  body.overlay-open .corner-bl { opacity: 0; pointer-events: none; }
+  body.full-overlay .portrait-stage { opacity: 0.12; transition: opacity 0.35s ease; }
+  body.full-overlay .corner-tr { opacity: 0; pointer-events: none; }
 
-  /* ==================== BOTTOM-LEFT HERO TYPOGRAPHY ==================== */
+  /* ==================== BOTTOM-LEFT HERO + SINGLE-LINE 4-WAY CUSTOMIZER ==================== */
   .corner-bl {
     position: fixed;
     left: 32px;
-    bottom: 58px;
+    bottom: 56px;
     z-index: 12;
-    max-width: min(56vw, 680px);
+    max-width: min(58vw, 720px);
     pointer-events: auto;
     transition: opacity 0.3s ease;
   }
@@ -369,25 +315,17 @@
     font-family: var(--font-cn);
     font-size: 12px;
     font-weight: 300;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     color: var(--ivory-soft);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     text-shadow: 0 1px 16px rgba(5, 6, 11, 0.9);
   }
-  .hero-eyebrow .idx {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ember);
-    margin-right: 6px;
-  }
-  .hero-eyebrow .sep {
-    color: var(--ivory-faint);
-    margin: 0 8px;
-  }
+  .hero-eyebrow .idx { font-family: var(--font-mono); font-size: 11px; color: var(--ember); margin-right: 6px; }
+  .hero-eyebrow .sep { color: var(--ivory-faint); margin: 0 7px; }
   .hero-en {
     font-family: var(--font-display);
     font-weight: 300;
-    font-size: clamp(42px, 6.2vw, 78px);
+    font-size: clamp(40px, 5.8vw, 74px);
     line-height: 0.96;
     letter-spacing: -0.015em;
     margin: 0;
@@ -399,23 +337,9 @@
     opacity: 0.22;
     text-shadow: 1.8px 0 rgba(255, 86, 48, 0.45), -1.8px 0 rgba(68, 148, 255, 0.45);
   }
-  .tick-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-top: 18px;
-  }
-  .tick-bars {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .tick-btn {
-    padding: 6px 2px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
+  .tick-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .tick-bars { display: inline-flex; align-items: center; gap: 5px; }
+  .tick-btn { padding: 5px 1.5px; display: inline-flex; align-items: center; justify-content: center; }
   .tick-btn i {
     display: block;
     width: 1px;
@@ -423,59 +347,41 @@
     background: rgba(239, 233, 220, 0.28);
     transition: height 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .tick-btn:hover i {
-    height: 13px;
-    background: var(--ivory);
-  }
-  .tick-btn.active i {
-    height: 17px;
-    width: 1.5px;
-    background: var(--ember);
-    box-shadow: 0 0 8px rgba(255, 74, 38, 0.55);
-  }
-  .tick-count {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 300;
-    letter-spacing: 0.14em;
-    color: var(--ivory-dim);
+  .tick-btn:hover i { height: 13px; background: var(--ivory); }
+  .tick-btn.active i { height: 17px; width: 1.5px; background: var(--ember); box-shadow: 0 0 8px rgba(255, 74, 38, 0.55); }
+  .tick-count { font-family: var(--font-mono); font-size: 10px; font-weight: 300; letter-spacing: 0.14em; color: var(--ivory-dim); white-space: nowrap; }
+  .arrow-btn { font-family: var(--font-mono); font-size: 13px; color: var(--ivory-soft); padding: 2px 4px; }
+  .arrow-btn:hover { color: var(--ember); }
+
+  /* SINGLE-LINE 4-WAY CUSTOMIZER BAR (发色 · 妆感 · 口红 · 衣色) */
+  .customizer-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 13px;
+    min-height: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
     white-space: nowrap;
   }
-  .arrow-btn {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--ivory-soft);
-    padding: 2px 4px;
-    transition: color 0.15s ease, transform 0.15s ease;
-  }
-  .arrow-btn:hover { color: var(--ember); }
-  .hero-actions {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    margin-top: 14px;
-  }
-  /* Borderless hair color dot row on main stage */
-  .dye-row {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    margin-top: 12px;
-    pointer-events: auto;
-  }
-  .dye-lbl {
+  .customizer-bar::-webkit-scrollbar { display: none; }
+  .cust-tabs { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+  .cust-tab {
     font-family: var(--font-cn);
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 300;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.10em;
     color: var(--ivory-dim);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
   }
-  .dye-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-  }
-  .dye-dot-btn {
+  .cust-tab:hover { color: var(--ivory); }
+  .cust-tab.active { color: #fff; border-bottom-color: var(--ember); }
+  .cust-sep { width: 1px; height: 11px; background: rgba(239, 233, 220, 0.22); flex-shrink: 0; }
+  .cust-opts { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; }
+
+  .sw-btn {
     position: relative;
     width: 14px;
     height: 14px;
@@ -483,55 +389,55 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.18s ease;
+    flex-shrink: 0;
   }
-  .dye-dot-btn::before {
+  .sw-btn::before {
     content: "";
     width: 10px;
     height: 10px;
     border-radius: 50%;
     background: var(--sw, #231e1d);
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.30);
     pointer-events: none;
-    transition: transform 0.18s ease, border-color 0.18s ease;
+    transition: transform 0.16s ease, border-color 0.16s ease;
   }
-  .dye-dot-btn:hover::before { transform: scale(1.18); border-color: rgba(255, 255, 255, 0.72); }
-  .dye-dot-btn.active::before {
-    transform: scale(1.15);
+  .sw-btn.earloop::before {
+    background: linear-gradient(135deg, #1f1b1a 46%, var(--sw) 50%);
+  }
+  .sw-btn:hover::before { transform: scale(1.16); border-color: rgba(255, 255, 255, 0.72); }
+  .sw-btn.active::before {
+    transform: scale(1.14);
     border-color: var(--ivory);
     box-shadow: 0 0 0 2px var(--void), 0 0 0 3px rgba(239, 233, 220, 0.85);
   }
-  .dye-active-name {
+  .cust-word {
     font-family: var(--font-cn);
     font-size: 11px;
     font-weight: 300;
-    letter-spacing: 0.10em;
+    letter-spacing: 0.08em;
+    color: var(--ivory-dim);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    flex-shrink: 0;
+  }
+  .cust-word:hover { color: var(--ivory); }
+  .cust-word.active { color: #fff; border-bottom-color: var(--ember); }
+  .cust-name {
+    font-family: var(--font-cn);
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
     color: var(--ivory-soft);
-    white-space: nowrap;
-  }
-  .hero-actions .naked-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 12.5px;
-    letter-spacing: 0.16em;
-  }
-  .swatch-micro {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
     margin-left: 2px;
-  }
-  .swatch-micro i {
-    display: block;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    filter: none !important;
+    flex-shrink: 0;
   }
 
-  /* ==================== BOTTOM FULL-WIDTH 1PX MUSIC TIMELINE ==================== */
+  .hero-actions { display: flex; align-items: center; gap: 20px; margin-top: 13px; flex-wrap: wrap; }
+  .hero-actions .naked-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.14em; }
+  .swatch-micro { display: inline-flex; align-items: center; gap: 3px; }
+  .swatch-micro i { display: block; width: 5px; height: 5px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.34); filter: none !important; }
+
+  /* ==================== BOTTOM 1PX MUSIC TIMELINE ==================== */
   .music-bar {
     position: fixed;
     left: 0;
@@ -541,611 +447,279 @@
     pointer-events: auto;
     background: linear-gradient(180deg, transparent, rgba(5, 6, 11, 0.72) 48%, rgba(5, 6, 11, 0.94));
   }
-  .timeline-hit {
-    position: relative;
-    width: 100%;
-    height: 18px;
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    touch-action: none;
-  }
-  .timeline-track {
-    position: relative;
-    width: 100%;
-    height: 1px;
-    background: rgba(239, 233, 220, 0.16);
-  }
-  .timeline-fill {
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 1px;
-    width: 0%;
-    background: rgba(239, 233, 220, 0.62);
-  }
+  .timeline-hit { position: relative; width: 100%; height: 18px; display: flex; align-items: center; cursor: pointer; touch-action: none; }
+  .timeline-track { position: relative; width: 100%; height: 1px; background: rgba(239, 233, 220, 0.16); }
+  .timeline-fill { position: absolute; left: 0; top: 0; height: 1px; width: 0%; background: rgba(239, 233, 220, 0.62); }
   .timeline-dot {
-    position: absolute;
-    top: 50%;
-    left: 0%;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--ember);
-    box-shadow: 0 0 10px rgba(255, 74, 38, 0.65);
-    transform: translate(-50%, -50%);
-    pointer-events: none;
+    position: absolute; top: 50%; left: 0%;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--ember); box-shadow: 0 0 10px rgba(255, 74, 38, 0.65);
+    transform: translate(-50%, -50%); pointer-events: none;
   }
   .music-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 0 32px calc(11px + env(safe-area-inset-bottom, 0px));
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 300;
-    letter-spacing: 0.12em;
-    color: var(--ivory-dim);
+    font-family: var(--font-mono); font-size: 10px; font-weight: 300; letter-spacing: 0.12em; color: var(--ivory-dim);
   }
-  .music-left, .music-right {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .track-list {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .track-btn {
-    font-family: var(--font-cn);
-    font-size: 10.5px;
-    letter-spacing: 0.12em;
-    color: var(--ivory-dim);
-    padding-bottom: 1px;
-    border-bottom: 1px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
+  .music-left, .music-right { display: flex; align-items: center; gap: 16px; }
+  .track-list { display: inline-flex; align-items: center; gap: 10px; }
+  .track-btn { font-family: var(--font-cn); font-size: 10.5px; letter-spacing: 0.12em; color: var(--ivory-dim); padding-bottom: 1px; border-bottom: 1px solid transparent; }
   .track-btn:hover { color: var(--ivory); }
-  .track-btn.active {
-    color: var(--ivory);
-    border-bottom-color: var(--ember);
-  }
-  .track-sep {
-    color: rgba(239, 233, 220, 0.22);
-    font-size: 9px;
-  }
-  .music-ctrl {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    color: var(--ivory-soft);
-    transition: color 0.15s ease;
-    white-space: nowrap;
-  }
-  .music-ctrl:hover { color: #fff; }
-  .play-toggle {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
-    color: var(--ivory);
-    min-width: 24px;
-    text-align: right;
-  }
+  .track-btn.active { color: var(--ivory); border-bottom-color: var(--ember); }
+  .track-sep { color: rgba(239, 233, 220, 0.22); font-size: 9px; }
+  .music-ctrl { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ivory-soft); white-space: nowrap; }
+  .play-toggle { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--ivory); min-width: 24px; text-align: right; }
 
-  /* ==================== OVERLAY 1: FRAMELESS FILM-SHEET PICKER (选造型) ==================== */
-  .overlay-picker {
+  /* ==================== SHARED OVERLAY VEILS ==================== */
+  .overlay-full {
     position: fixed;
     inset: 0;
-    z-index: 30;
+    z-index: 32;
     display: flex;
     flex-direction: column;
-    padding: 28px 36px 70px;
-    background: rgba(5, 6, 11, 0.90);
+    padding: 26px 36px 76px;
+    background: rgba(5, 6, 11, 0.92);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    transition: opacity 0.32s ease, visibility 0.32s ease;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
   }
-  .overlay-picker.open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  .ov-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 22px;
-    flex-shrink: 0;
-  }
-  .ov-kicker {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 300;
-    letter-spacing: 0.22em;
-    color: var(--ivory-dim);
-  }
-  .ov-kicker b {
-    font-family: var(--font-cn);
-    font-weight: 300;
-    font-size: 12.5px;
-    color: var(--ivory);
-    margin-right: 10px;
-    letter-spacing: 0.16em;
-  }
-  .ov-close {
-    font-family: var(--font-cn);
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    color: var(--ivory-soft);
-    transition: color 0.15s ease;
-  }
+  .overlay-full.open { opacity: 1; visibility: visible; pointer-events: auto; }
+  .ov-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-shrink: 0; }
+  .ov-kicker { font-family: var(--font-mono); font-size: 10px; font-weight: 300; letter-spacing: 0.20em; color: var(--ivory-dim); }
+  .ov-kicker b { font-family: var(--font-cn); font-weight: 300; font-size: 13px; color: var(--ivory); margin-right: 10px; letter-spacing: 0.16em; }
+  .ov-close { font-family: var(--font-cn); font-size: 12px; letter-spacing: 0.16em; color: var(--ivory-soft); }
   .ov-close:hover { color: var(--ember); }
 
-  .collar-strip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 22px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--rule);
-    flex-shrink: 0;
+  /* Picker 5x3 grid */
+  .collar-strip, .dye-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--rule); flex-shrink: 0;
   }
-  .collar-btn {
-    font-family: var(--font-cn);
-    font-size: 12.5px;
-    font-weight: 300;
-    letter-spacing: 0.12em;
-    color: var(--ivory-dim);
-    padding-bottom: 5px;
-    border-bottom: 1px solid transparent;
-    transition: color 0.16s ease, border-color 0.16s ease;
-    white-space: nowrap;
+  .dye-strip { padding-top: 11px; border-bottom-color: rgba(239, 233, 220, 0.08); }
+  .collar-btn, .dye-strip-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-cn); font-size: 12px; font-weight: 300; letter-spacing: 0.10em;
+    color: var(--ivory-dim); padding-bottom: 4px; border-bottom: 1px solid transparent; white-space: nowrap;
   }
-  .collar-btn:hover { color: var(--ivory); }
-  .collar-btn.active {
-    color: #fff;
-    border-bottom-color: var(--ember);
-  }
-  .collar-tip {
-    margin: 10px 0 18px;
-    font-size: 12px;
-    font-weight: 300;
-    letter-spacing: 0.06em;
-    color: var(--ivory-dim);
-    line-height: 1.6;
-    flex-shrink: 0;
-  }
-  .dye-strip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 18px;
-    padding: 12px 0 10px;
-    border-bottom: 1px solid rgba(239, 233, 220, 0.08);
-    flex-shrink: 0;
-  }
-  .dye-strip-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--font-cn);
-    font-size: 11.5px;
-    font-weight: 300;
-    letter-spacing: 0.08em;
-    color: var(--ivory-dim);
-    padding-bottom: 4px;
-    border-bottom: 1px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease;
-    white-space: nowrap;
-  }
-  .dye-strip-btn i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.32);
-    flex-shrink: 0;
-  }
-  .dye-strip-btn:hover { color: var(--ivory); }
-  .dye-strip-btn.active {
-    color: #fff;
-    border-bottom-color: var(--ember);
-  }
+  .dye-strip-btn i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.32); pointer-events: none; }
+  .dye-strip-btn.earloop i { background: linear-gradient(135deg, #1f1b1a 46%, var(--sw) 50%); }
+  .collar-btn:hover, .dye-strip-btn:hover { color: var(--ivory); }
+  .collar-btn.active, .dye-strip-btn.active { color: #fff; border-bottom-color: var(--ember); }
+  .collar-tip { margin: 10px 0 18px; font-size: 11.5px; color: var(--ivory-dim); line-height: 1.55; flex-shrink: 0; }
 
-  /* Completely borderless film-sheet portrait grid (7x2 wide desktop, 5x3 mid, 4x4 mobile) */
   .film-grid {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 20px 16px;
-    max-width: 1340px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px 18px;
+    max-width: 1180px;
     width: 100%;
     margin: 0 auto;
     padding-bottom: 24px;
   }
-  @media (max-width: 1199px) and (min-width: 900px) {
-    .film-grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-  }
-  .film-item {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .film-item:hover { transform: translateY(-3px); }
+  .film-item { display: flex; flex-direction: column; align-items: flex-start; text-align: left; transition: opacity 0.22s ease, transform 0.22s ease; }
+  .film-item:hover { transform: translateY(-2px); }
   .film-item.dimmed { opacity: 0.30; }
   .film-item.dimmed:hover { opacity: 0.85; }
-  .film-img-wrap {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    overflow: hidden;
-  }
+  .film-img-wrap { position: relative; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; }
   .film-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    display: block;
-    filter: none !important;
+    width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; filter: none !important;
     -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, #000 62%, transparent 99%);
     mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, #000 62%, transparent 99%);
   }
-  .film-meta {
-    margin-top: 8px;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    width: 100%;
-    min-width: 0;
-  }
-  .film-idx {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    color: var(--ivory-dim);
-    flex-shrink: 0;
-  }
+  .film-meta { margin-top: 7px; display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; }
+  .film-idx { font-family: var(--font-mono); font-size: 9px; color: var(--ivory-dim); flex-shrink: 0; }
   .film-item.active .film-idx { color: var(--ember); }
-  .film-name {
-    font-family: var(--font-cn);
-    font-size: 12px;
-    font-weight: 300;
-    letter-spacing: 0.08em;
-    color: var(--ivory-soft);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .film-item.active .film-name {
-    color: #fff;
-    border-bottom: 1px solid var(--ember);
-    padding-bottom: 1px;
-  }
-  .film-rec-dot {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--ember);
-    box-shadow: 0 0 6px var(--ember);
-    flex-shrink: 0;
-    margin-left: auto;
-  }
+  .film-name { font-family: var(--font-cn); font-size: 11.5px; font-weight: 300; letter-spacing: 0.06em; color: var(--ivory-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .film-item.active .film-name { color: #fff; border-bottom: 1px solid var(--ember); padding-bottom: 1px; }
+  .film-rec-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 6px var(--ember); flex-shrink: 0; margin-left: auto; }
 
-  /* ==================== OVERLAY 2: 1PX HAIRLINE STYLING NOTES (妆造笔记) ==================== */
+  /* Left-docked 1px hairline styling notes */
   .overlay-notes {
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: min(500px, 100vw);
-    z-index: 32;
-    display: flex;
-    flex-direction: column;
-    padding: 28px 36px 76px;
+    position: fixed; top: 0; left: 0; bottom: 0; width: min(500px, 100vw); z-index: 33;
+    display: flex; flex-direction: column; padding: 26px 36px 76px;
     background: linear-gradient(90deg, rgba(5, 6, 11, 0.96) 0%, rgba(5, 6, 11, 0.92) 76%, rgba(5, 6, 11, 0) 100%);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateX(-18px);
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s ease;
+    opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(-18px);
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
   }
-  .overlay-notes.open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(0);
-  }
-  .notes-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 26px;
-    flex-shrink: 0;
-  }
-  .notes-title-block { margin-bottom: 24px; flex-shrink: 0; }
-  .notes-idx {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.2em;
-    color: var(--ember);
-    margin-bottom: 6px;
-  }
-  .notes-hero-en {
-    font-family: var(--font-display);
-    font-weight: 300;
-    font-size: clamp(32px, 4vw, 44px);
-    line-height: 1;
-    margin: 0;
-    color: var(--ivory);
-  }
-  .notes-cn {
-    margin-top: 6px;
-    font-size: 15px;
-    font-weight: 300;
-    letter-spacing: 0.14em;
-    color: var(--ivory-soft);
-  }
-  .notes-struct {
-    margin-top: 6px;
-    font-size: 11.5px;
-    color: var(--ivory-dim);
-    letter-spacing: 0.06em;
-  }
-
-  .acc-item {
-    border-top: 1px solid var(--rule);
-  }
-  .acc-item:last-child {
-    border-bottom: 1px solid var(--rule);
-  }
-  .acc-btn {
-    width: 100%;
-    padding: 18px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    text-align: left;
-  }
-  .acc-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-cn);
-    font-size: 14px;
-    font-weight: 300;
-    letter-spacing: 0.10em;
-    color: var(--ivory);
-    flex-wrap: wrap;
-    min-width: 0;
-  }
-  .acc-num {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.12em;
-    color: var(--ember);
-  }
-  .acc-sign {
-    font-family: var(--font-mono);
-    font-size: 15px;
-    color: var(--ivory-dim);
-    flex-shrink: 0;
-  }
+  .overlay-notes.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
+  .notes-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-shrink: 0; }
+  .notes-idx { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; color: var(--ember); margin-bottom: 6px; }
+  .notes-hero-en { font-family: var(--font-display); font-weight: 300; font-size: clamp(32px, 4vw, 44px); line-height: 1; margin: 0; color: var(--ivory); }
+  .notes-cn { margin-top: 6px; font-size: 15px; font-weight: 300; letter-spacing: 0.14em; color: var(--ivory-soft); }
+  .notes-struct { margin-top: 6px; font-size: 11.5px; color: var(--ivory-dim); letter-spacing: 0.05em; margin-bottom: 20px; }
+  .acc-item { border-top: 1px solid var(--rule); }
+  .acc-item:last-child { border-bottom: 1px solid var(--rule); }
+  .acc-btn { width: 100%; padding: 17px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
+  .acc-left { display: flex; align-items: center; gap: 10px; font-size: 13.5px; letter-spacing: 0.08em; color: var(--ivory); flex-wrap: wrap; }
+  .acc-num { font-family: var(--font-mono); font-size: 10px; color: var(--ember); }
+  .acc-sign { font-family: var(--font-mono); font-size: 15px; color: var(--ivory-dim); }
   .acc-item.open .acc-sign { color: var(--ember); }
-  .acc-body {
-    display: none;
-    padding: 0 0 20px;
-    font-size: 12.5px;
-    font-weight: 300;
-    line-height: 1.82;
-    color: var(--ivory-soft);
-    letter-spacing: 0.03em;
-  }
+  .acc-body { display: none; padding: 0 0 18px; font-size: 12.5px; line-height: 1.8; color: var(--ivory-soft); }
   .acc-item.open .acc-body { display: block; }
-  .acc-p { margin: 0 0 9px; }
-  .acc-p:last-child { margin-bottom: 0; }
-  .accent-line {
-    border-left: 1.5px solid var(--ember);
-    padding-left: 12px;
-    color: var(--ivory);
-    margin: 10px 0 0;
-  }
-  .swatch-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 14px;
-    margin: 12px 0 14px;
-  }
-  .swatch-it {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 12px;
-    color: var(--ivory);
-  }
-  .sw-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.42);
-    flex-shrink: 0;
-    filter: none !important;
-  }
-  .tone-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    margin: 14px 0 8px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(239, 233, 220, 0.08);
-  }
-  .tone-btn {
-    font-family: var(--font-cn);
-    font-size: 11.5px;
-    letter-spacing: 0.08em;
-    color: var(--ivory-dim);
-    padding-bottom: 3px;
-    border-bottom: 1px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-  .tone-btn:hover { color: var(--ivory); }
-  .tone-btn.active {
-    color: #fff;
-    border-bottom-color: var(--ember);
-  }
-  .copy-link {
-    display: inline-block;
-    margin-top: 10px;
-    font-family: var(--font-cn);
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    color: var(--ivory);
-    padding-bottom: 3px;
-    border-bottom: 1px solid rgba(239, 233, 220, 0.42);
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
+  .acc-p { margin: 0 0 8px; }
+  .accent-line { border-left: 1.5px solid var(--ember); padding-left: 12px; color: var(--ivory); margin: 9px 0 0; }
+  .swatch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 14px; margin: 10px 0 12px; }
+  .swatch-it { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ivory); }
+  .sw-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.42); flex-shrink: 0; }
+  .tone-row { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0 8px; padding-top: 10px; border-top: 1px solid rgba(239, 233, 220, 0.08); }
+  .tone-btn { font-size: 11.5px; color: var(--ivory-dim); padding-bottom: 3px; border-bottom: 1px solid transparent; }
+  .tone-btn.active { color: #fff; border-bottom-color: var(--ember); }
+  .copy-link { display: inline-block; margin-top: 10px; font-size: 12px; letter-spacing: 0.14em; color: var(--ivory); padding-bottom: 3px; border-bottom: 1px solid rgba(239, 233, 220, 0.42); }
   .copy-link:hover { color: var(--ember); border-bottom-color: var(--ember); }
 
-  /* ==================== MOBILE LAYOUT (<900px) ==================== */
-  @media (max-width: 899px) {
-    .corner-tl { top: 18px; left: 18px; }
-    .brand-en { font-size: 20px; }
-    .brand-sub { font-size: 8.5px; letter-spacing: 0.16em; margin-top: 4px; }
-    .touch-hint { display: none; }
-
-    .corner-tr { top: 20px; right: 18px; gap: 14px; }
-    .corner-tr .naked-link { font-size: 11.5px; letter-spacing: 0.10em; }
-
-    .stage-slot {
-      top: 52px;
-      bottom: auto;
-      right: auto;
-      left: 50%;
-      transform: translateX(-50%);
-      height: min(45dvh, 390px);
-      max-width: 84vw;
-      align-items: center;
-    }
-    .portrait-stage.compare-mode .stage-slot#slot-a {
-      top: 76px;
-      bottom: auto;
-      right: auto;
-      left: 26%;
-      transform: translateX(-50%);
-      height: 41dvh;
-      max-width: 46vw;
-    }
-    .portrait-stage.compare-mode .stage-slot#slot-b {
-      top: 76px;
-      bottom: auto;
-      right: auto;
-      left: 74%;
-      transform: translateX(-50%);
-      height: 41dvh;
-      max-width: 46vw;
-    }
-
-    .corner-bl {
-      left: 18px;
-      right: 18px;
-      bottom: 60px;
-      max-width: none;
-    }
-    .hero-eyebrow { font-size: 11px; letter-spacing: 0.08em; margin-bottom: 4px; }
-    .hero-en { font-size: clamp(34px, 10vw, 48px); }
-    .tick-row { margin-top: 10px; gap: 8px; }
-    .tick-bars { gap: 3px; }
-    .tick-btn { padding: 5px 1.2px; }
-    .dye-row { margin-top: 9px; gap: 9px; }
-    .dye-dots { gap: 7px; }
-    .dye-lbl { font-size: 10.5px; }
-    .dye-active-name { font-size: 10.5px; }
-    .hero-actions { margin-top: 10px; gap: 20px; }
-
-    .music-row {
-      padding: 0 18px calc(10px + env(safe-area-inset-bottom, 0px));
-      font-size: 9.5px;
-      gap: 8px;
-    }
-    .music-left, .music-right { gap: 10px; }
-    .track-list { gap: 7px; }
-    .track-btn { font-size: 10px; letter-spacing: 0.06em; }
-
-    .overlay-picker { padding: 20px 18px 72px; }
-    .collar-strip {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      gap: 16px;
-      padding-bottom: 10px;
-    }
-    .collar-strip::-webkit-scrollbar { display: none; }
-    .dye-strip {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      gap: 14px;
-      padding: 10px 0 8px;
-    }
-    .dye-strip::-webkit-scrollbar { display: none; }
-    .dye-strip-btn { font-size: 11px; }
-    .collar-tip { margin: 10px 0 14px; font-size: 11.5px; }
-    .film-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px 10px;
-    }
-    .film-meta { gap: 4px; margin-top: 5px; }
-    .film-idx { font-size: 8px; }
-    .film-name { font-size: 10px; letter-spacing: 0.02em; }
-
-    .overlay-notes {
-      width: 100vw;
-      padding: 20px 20px 76px;
-      background: rgba(5, 6, 11, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-  }
-
-  /* Lightbox & Toast */
-  #lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    background: rgba(5, 6, 11, 0.96);
-    display: none;
+  /* ==================== VIRTUAL TRY-ON OVERLAY (试新衣) ==================== */
+  .tryon-wrap { max-width: 780px; width: 100%; margin: 6px auto 0; }
+  .tryon-modes { display: flex; gap: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); margin-bottom: 20px; }
+  .tryon-mode-btn { font-size: 13px; letter-spacing: 0.12em; color: var(--ivory-dim); padding-bottom: 5px; border-bottom: 1px solid transparent; }
+  .tryon-mode-btn.active { color: #fff; border-bottom-color: var(--ember); }
+  .tryon-desc { font-size: 12px; color: var(--ivory-dim); line-height: 1.7; margin-bottom: 22px; }
+  .upload-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
+  .upload-slot {
+    position: relative;
+    min-height: 220px;
+    border: 1px dashed rgba(239, 233, 220, 0.26);
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    cursor: zoom-out;
+    padding: 18px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.2s ease;
   }
+  .upload-slot:hover { border-color: rgba(239, 233, 220, 0.62); }
+  .upload-slot.filled { border-style: solid; border-color: rgba(239, 233, 220, 0.36); padding: 8px; }
+  .upload-slot input[type="file"] { display: none; }
+  .upload-slot img { max-height: 230px; max-width: 100%; object-fit: contain; display: block; }
+  .upload-hint { font-size: 12px; color: var(--ivory-soft); letter-spacing: 0.10em; margin-bottom: 6px; }
+  .upload-sub { font-family: var(--font-mono); font-size: 9.5px; color: var(--ivory-dim); }
+  .upload-clear {
+    position: absolute; top: 8px; right: 10px;
+    font-family: var(--font-mono); font-size: 10px; color: var(--ivory);
+    background: rgba(5, 6, 11, 0.8); padding: 2px 7px;
+  }
+  .tryon-note-input {
+    width: 100%;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(239, 233, 220, 0.24);
+    font-size: 12.5px;
+    color: var(--ivory);
+    margin-bottom: 22px;
+    outline: none;
+  }
+  .tryon-note-input:focus { border-bottom-color: var(--ember); }
+  .tryon-note-input::placeholder { color: rgba(239, 233, 220, 0.34); }
+  .tryon-action-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .tryon-go {
+    font-size: 13.5px;
+    letter-spacing: 0.18em;
+    color: #fff;
+    padding: 9px 0 6px;
+    border-bottom: 1.5px solid var(--ember);
+  }
+  .tryon-go:disabled { opacity: 0.38; cursor: not-allowed; }
+  .tryon-status { font-family: var(--font-mono); font-size: 11px; color: var(--ivory-soft); letter-spacing: 0.08em; }
+  .tryon-status.err { color: var(--ember); }
+
+  /* ==================== FITTING RACK (试衣架) ==================== */
+  .rack-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 20px;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 28px;
+  }
+  .rack-empty { text-align: center; padding: 64px 20px; font-size: 13px; color: var(--ivory-dim); letter-spacing: 0.10em; line-height: 1.8; }
+  .rack-item { display: flex; flex-direction: column; }
+  .rack-item img {
+    width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; display: block;
+    -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 48%, #000 68%, transparent 100%);
+    mask-image: radial-gradient(ellipse 88% 92% at 50% 48%, #000 68%, transparent 100%);
+    cursor: pointer;
+  }
+  .rack-title { font-size: 12px; color: var(--ivory); margin-top: 8px; letter-spacing: 0.08em; }
+  .rack-sub { font-family: var(--font-mono); font-size: 9.5px; color: var(--ivory-dim); margin-top: 3px; }
+  .rack-acts { display: flex; gap: 14px; margin-top: 8px; }
+  .rack-acts button { font-size: 11px; color: var(--ivory-soft); border-bottom: 1px solid rgba(239, 233, 220, 0.24); padding-bottom: 1px; }
+  .rack-acts button:hover { color: var(--ember); border-bottom-color: var(--ember); }
+
+  /* ==================== EDITORIAL LOOK CARD (定妆卡) ==================== */
+  .card-wrap {
+    max-width: 440px; width: 100%; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center; gap: 16px; padding-bottom: 24px;
+  }
+  .card-wrap img { width: 100%; height: auto; display: block; border: 1px solid rgba(239, 233, 220, 0.14); }
+  .card-hint { font-size: 11.5px; color: var(--ivory-dim); letter-spacing: 0.08em; text-align: center; }
+
+  /* ==================== MOBILE (<900px) ==================== */
+  @media (max-width: 899px) {
+    .corner-tl { top: 16px; left: 16px; }
+    .brand-en { font-size: 19px; }
+    .brand-sub { font-size: 8px; letter-spacing: 0.14em; margin-top: 3px; }
+    .touch-hint { display: none; }
+    .corner-tr { top: 18px; right: 16px; gap: 11px; }
+    .corner-tr .naked-link { font-size: 11px; letter-spacing: 0.06em; }
+
+    .stage-slot {
+      top: 48px; bottom: auto; right: auto; left: 50%; transform: translateX(-50%);
+      height: min(44dvh, 378px); max-width: 84vw; align-items: center;
+    }
+    .portrait-stage.compare-mode .stage-slot#slot-a {
+      top: 72px; bottom: auto; right: auto; left: 26%; transform: translateX(-50%);
+      height: 39dvh; max-width: 46vw;
+    }
+    .portrait-stage.compare-mode .stage-slot#slot-b {
+      top: 72px; bottom: auto; right: auto; left: 74%; transform: translateX(-50%);
+      height: 39dvh; max-width: 46vw;
+    }
+
+    .corner-bl { left: 16px; right: 16px; bottom: 56px; max-width: none; }
+    .hero-eyebrow { font-size: 10.5px; letter-spacing: 0.06em; margin-bottom: 3px; }
+    .hero-en { font-size: clamp(32px, 9.5vw, 44px); }
+    .tick-row { margin-top: 9px; gap: 8px; }
+    .tick-bars { gap: 3px; }
+    .tick-btn { padding: 4px 1px; }
+    .customizer-bar { margin-top: 10px; gap: 10px; }
+    .cust-tabs { gap: 9px; }
+    .cust-tab { font-size: 11px; }
+    .hero-actions { margin-top: 10px; gap: 15px; }
+    .hero-actions .naked-link { font-size: 11.5px; letter-spacing: 0.08em; }
+
+    .music-row { padding: 0 16px calc(10px + env(safe-area-inset-bottom, 0px)); font-size: 9px; gap: 8px; }
+    .music-left, .music-right { gap: 9px; }
+    .track-list { gap: 6px; }
+    .track-btn { font-size: 9.5px; }
+
+    .overlay-full { padding: 18px 16px 76px; }
+    .collar-strip, .dye-strip { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 14px; }
+    .collar-strip::-webkit-scrollbar, .dye-strip::-webkit-scrollbar { display: none; }
+    .film-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 10px; }
+    .film-meta { gap: 4px; margin-top: 5px; }
+    .film-idx { font-size: 8px; }
+    .film-name { font-size: 9.5px; }
+    .overlay-notes { width: 100vw; padding: 20px 20px 76px; background: rgba(5, 6, 11, 0.95); backdrop-filter: blur(12px); }
+    .upload-grid { grid-template-columns: 1fr; gap: 14px; }
+    .upload-slot { min-height: 156px; }
+    .rack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  }
+  @media (max-width: 520px) {
+    #cust-opts .sw-btn ~ .cust-name { display: none; }
+    .tryon-modes { gap: 14px; }
+    .tryon-mode-btn { font-size: 11.5px; letter-spacing: 0.04em; white-space: nowrap; }
+  }
+
+  #lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(5, 6, 11, 0.96); display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
   #lightbox.open { display: flex; }
   #lightbox img { max-width: 94vw; max-height: 90vh; filter: none !important; }
   #toast {
-    position: fixed;
-    top: 24px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 250;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.16em;
-    color: var(--ivory);
-    border-bottom: 1px solid var(--ember);
-    padding: 4px 2px;
-    display: none;
-    white-space: nowrap;
+    position: fixed; top: 22px; left: 50%; transform: translateX(-50%); z-index: 250;
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--ivory);
+    border-bottom: 1px solid var(--ember); padding: 4px 2px; display: none; white-space: nowrap;
     text-shadow: 0 2px 14px rgba(5, 6, 11, 0.95);
   }
 </style>
@@ -1184,57 +758,63 @@
 
 <!-- ==================== MAIN BORDERLESS STAGE ==================== -->
 <div id="app-root" class="hidden">
-  <!-- Top Left -->
   <header class="corner-tl">
     <div class="brand-en" id="brand-en">N · L</div>
     <div class="brand-sub" id="brand-sub">13 · WOOL CURLS</div>
     <div class="touch-hint" id="touch-hint">DRAG TO ORBIT · TAP TO PLUCK<br>拖动旋转光丝 · 轻点拨响泛音</div>
   </header>
 
-  <!-- Top Right -->
   <nav class="corner-tr">
     <button class="naked-link" id="btn-top-picker">选造型</button>
+    <button class="naked-link" id="btn-top-tryon">试新衣</button>
+    <button class="naked-link" id="btn-top-rack">试衣架</button>
     <button class="naked-link" id="btn-compare">双镜</button>
     <button class="naked-link" id="btn-relock">锁定</button>
   </nav>
 
-  <!-- Golden-Ratio Portrait Stage -->
   <div class="portrait-stage" id="portrait-stage">
     <div class="stage-slot" id="slot-a">
       <img id="img-a" src="" alt="">
-      <span class="slot-cap" id="cap-a"><i class="slot-dot"></i><span id="cap-a-txt">LOOK A</span></span>
+      <span class="slot-cap"><i class="slot-dot"></i><span id="cap-a-txt">A</span></span>
     </div>
     <div class="stage-slot" id="slot-b" style="display:none;">
       <img id="img-b" src="" alt="">
-      <span class="slot-cap" id="cap-b"><i class="slot-dot"></i><span id="cap-b-txt">LOOK B</span></span>
+      <span class="slot-cap"><i class="slot-dot"></i><span id="cap-b-txt">B</span></span>
     </div>
   </div>
 
-  <!-- Bottom-Left Editorial Hero Typography -->
   <section class="corner-bl">
     <div class="hero-eyebrow" id="hero-eyebrow"></div>
     <h1 class="hero-en" id="hero-en">Wool Curls</h1>
     <div class="tick-row">
       <div class="tick-bars" id="tick-bars"></div>
-      <span class="tick-count" id="tick-count">13 / 13</span>
+      <span class="tick-count" id="tick-count">13 / 15</span>
       <button class="arrow-btn" id="btn-prev" aria-label="上一款">←</button>
       <button class="arrow-btn" id="btn-next" aria-label="下一款">→</button>
     </div>
-    <div class="dye-row" id="stage-dye-row">
-      <span class="dye-lbl">发色</span>
-      <div class="dye-dots" id="stage-dye-dots"></div>
-      <span class="dye-active-name" id="stage-dye-name">原生黑茶</span>
+    <!-- Single-line 4-way live customizer -->
+    <div class="customizer-bar" id="customizer-bar">
+      <div class="cust-tabs" id="cust-tabs">
+        <button class="cust-tab active" data-ctab="hair">发色</button>
+        <button class="cust-tab" data-ctab="mood">妆感</button>
+        <button class="cust-tab" data-ctab="lip">口红</button>
+        <button class="cust-tab" data-ctab="cloth">衣色</button>
+      </div>
+      <span class="cust-sep" aria-hidden="true"></span>
+      <div class="cust-opts" id="cust-opts"></div>
     </div>
     <div class="hero-actions">
       <button class="naked-link underlined" id="btn-open-picker">选造型</button>
       <button class="naked-link underlined" id="btn-open-notes">妆造笔记<span class="swatch-micro" id="hero-swatches"></span></button>
+      <button class="naked-link underlined" id="btn-save-recipe">收藏</button>
+      <button class="naked-link underlined" id="btn-open-card">定妆卡</button>
     </div>
   </section>
 
-  <!-- Overlay 1: Frameless Film-Sheet Picker -->
-  <section class="overlay-picker" id="overlay-picker" aria-hidden="true">
+  <!-- Overlay 1: 15-Look Frameless Film-Sheet Picker -->
+  <section class="overlay-full" id="overlay-picker" aria-hidden="true">
     <div class="ov-head">
-      <div class="ov-kicker"><b>选造型</b><span id="picker-archive-label">ARCHIVE · 13 PORTRAITS</span></div>
+      <div class="ov-kicker"><b>选造型</b><span id="picker-archive-label">ARCHIVE · 15 PORTRAITS</span></div>
       <button class="ov-close" id="btn-close-picker">关闭 ×</button>
     </div>
     <div class="collar-strip" id="collar-strip"></div>
@@ -1249,14 +829,66 @@
       <button class="naked-link" id="btn-notes-back">← 返回</button>
       <button class="ov-close" id="btn-close-notes">关闭 ×</button>
     </div>
-    <div class="notes-title-block">
-      <div class="notes-idx" id="notes-idx">03 // HUSH · CLAVICLE</div>
-      <h2 class="notes-hero-en" id="notes-hero-en"></h2>
-      <div class="notes-cn" id="notes-cn"></div>
-      <div class="notes-struct" id="notes-struct"></div>
-    </div>
+    <div class="notes-idx" id="notes-idx"></div>
+    <h2 class="notes-hero-en" id="notes-hero-en"></h2>
+    <div class="notes-cn" id="notes-cn"></div>
+    <div class="notes-struct" id="notes-struct"></div>
     <div id="notes-accordions"></div>
   </aside>
+
+  <!-- Overlay 3: AI Virtual Try-On (试新衣) -->
+  <section class="overlay-full" id="overlay-tryon" aria-hidden="true">
+    <div class="ov-head">
+      <div class="ov-kicker"><b>试新衣</b>AI VIRTUAL TRY-ON · 淘宝/京东截图直传</div>
+      <button class="ov-close" id="btn-close-tryon">关闭 ×</button>
+    </div>
+    <div class="tryon-wrap">
+      <div class="tryon-modes">
+        <button class="tryon-mode-btn active" id="tryon-mode-half">半身试上衣（配当前发型）</button>
+        <button class="tryon-mode-btn" id="tryon-mode-full">全身试穿搭（可传上衣+裤子）</button>
+      </div>
+      <div class="tryon-desc" id="tryon-desc">
+        直接从相册选一张淘宝或京东的商品截图，AI 会忽略价格和文字水印，把衣服自然穿到她本人身上，并自动存进「试衣架」。
+      </div>
+      <div class="upload-grid">
+        <label class="upload-slot" id="slot-up-top">
+          <input type="file" accept="image/*" id="file-top">
+          <div id="prev-top"><div class="upload-hint">点击上传上衣 / 裙装截图</div><div class="upload-sub">TAOBAO · JD · PHOTO</div></div>
+        </label>
+        <label class="upload-slot" id="slot-up-bot">
+          <input type="file" accept="image/*" id="file-bot">
+          <div id="prev-bot"><div class="upload-hint">（可选）上传裤子 / 半裙截图</div><div class="upload-sub">OPTIONAL BOTTOM</div></div>
+        </label>
+      </div>
+      <input class="tryon-note-input" id="tryon-notes" type="text" placeholder="可选备注：例如 外套敞开穿 / 显高一点 / 保留当前卷发">
+      <div class="tryon-action-row">
+        <button class="tryon-go" id="btn-run-tryon">生成试穿效果 ↗</button>
+        <span class="tryon-status" id="tryon-status"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overlay 4: Private Fitting Rack (试衣架) -->
+  <section class="overlay-full" id="overlay-rack" aria-hidden="true">
+    <div class="ov-head">
+      <div class="ov-kicker"><b>试衣架</b><span id="rack-count-label">LOCAL VAULT</span></div>
+      <button class="ov-close" id="btn-close-rack">关闭 ×</button>
+    </div>
+    <div id="rack-container"></div>
+  </section>
+
+  <!-- Overlay 5: Editorial Look Card Poster (定妆卡) -->
+  <section class="overlay-full" id="overlay-card" aria-hidden="true">
+    <div class="ov-head">
+      <div class="ov-kicker"><b>定妆卡</b>EDITORIAL LOOK CARD · 1080 × 1620</div>
+      <button class="ov-close" id="btn-close-card">关闭 ×</button>
+    </div>
+    <div class="card-wrap">
+      <img id="look-card-img" src="" alt="定妆卡">
+      <div class="card-hint">微信 / 手机端长按海报即可保存相册，发给理发师或留作参考</div>
+      <a class="copy-link" id="btn-download-card" download="nailing-look-card.jpg" href="#">下载海报 ↗</a>
+    </div>
+  </section>
 
   <!-- Bottom 1px Full-Width Music Timeline -->
   <footer class="music-bar">
@@ -1288,106 +920,88 @@
 (function() {
   const MODE = window.__WARDROBE_MODE__ || "encrypted";
   const IS_FILE = window.location.protocol === "file:";
-  const STORAGE_MCK = "nl_atelier_mck_v8";
+  const STORAGE_MCK = "nl_atelier_mck_v9";
+  const IDB_NAME = "nl_atelier_rack_v9";
+  const IDB_STORE = "items";
 
   let DB = null;
   const IMG_URLS = {};
   const pairCache = {};
   const lutCache = {};
-  const dyeCache = {};
+  const composeCache = {};
   const thumbCache = {};
   let stageSeqA = 0, stageSeqB = 0, pickerSeq = 0;
 
+  function defaultRecipe() {
+    return { hair: "natural", mood: "clean_bare", lens: "native", lip: "original", finish: "matte", cloth: "original" };
+  }
   const state = {
     outfit: "any",
     tone: "light",
+    custTab: "hair",
     slotA: "studio_13",
-    slotB: "studio_03",
-    colorA: "natural",
-    colorB: "natural",
+    slotB: "studio_15",
+    recipeA: defaultRecipe(),
+    recipeB: defaultRecipe(),
+    tryonA: null, // if wearing an AI try-on item from rack: { id, title, dataUrl, mode, recipeNote }
+    tryonB: null,
     compareMode: false,
     activeSlot: "a",
-    pickerOpen: false,
-    notesOpen: false,
-    openAcc: null
+    activeOverlay: null, // null | "picker" | "notes" | "tryon" | "rack" | "card"
+    openAcc: null,
+    tryonMode: "half",
+    topFileB64: null,
+    botFileB64: null,
+    rackItems: []
   };
 
-  /* ==================== 12 DISTINCT 3D SILK-STRAND WAVE PROFILES ==================== */
-  // amp, freqX, freqZ, twist, stepQuant, wing, dualHarm, crown, slope, braid, dome
+  /* ==================== 15 DISTINCT 3D SILK-STRAND WAVE PROFILES ==================== */
   const WAVE_PROFILES = {
-    studio_01: { amp: 0.42, fx: 0.65, fz: 0.35, twist: 0.00, step: 0.0, wing: 0.00, dual: 0.00, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 }, // sleek laminar
-    studio_02: { amp: 1.45, fx: 1.45, fz: 0.90, twist: 0.12, step: 0.0, wing: 0.15, dual: 0.10, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 }, // grand S-waves
-    studio_03: { amp: 0.95, fx: 1.05, fz: 0.85, twist: 0.05, step: 0.0, wing: 1.25, dual: 0.18, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 }, // inward C-wings
-    studio_04: { amp: 0.90, fx: 1.20, fz: 1.15, twist: 0.00, step: 0.0, wing: 0.20, dual: 1.10, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 }, // dual feathered harmonics
-    studio_05: { amp: 0.98, fx: 1.10, fz: 0.45, twist: 0.00, step: 1.0, wing: 0.00, dual: 0.00, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 }, // quantized blunt terraces
-    studio_06: { amp: 0.88, fx: 1.35, fz: 0.72, twist: 0.28, step: 0.0, wing: 0.10, dual: 0.20, crown: 0.00, slope: 1.15, braid: 0.00, dome: 0.00 }, // asymmetric tilt
-    studio_07: { amp: 0.80, fx: 0.95, fz: 0.95, twist: 0.00, step: 0.0, wing: 0.00, dual: 0.12, crown: 1.35, slope: 0.00, braid: 0.00, dome: 0.00 }, // lifted crown peak
-    studio_08: { amp: 1.05, fx: 0.90, fz: 0.65, twist: 0.15, step: 0.0, wing: 0.00, dual: 0.00, crown: 0.40, slope: 0.95, braid: 0.00, dome: 0.00 }, // ascending sweep
-    studio_09: { amp: 0.58, fx: 0.58, fz: 0.50, twist: 0.06, step: 0.0, wing: 0.30, dual: 0.00, crown: 0.00, slope: -0.35, braid: 0.00, dome: 0.00 }, // calm low swell
-    studio_10: { amp: 0.96, fx: 1.15, fz: 1.05, twist: 1.25, step: 0.0, wing: 0.00, dual: 0.10, crown: 0.35, slope: 0.00, braid: 0.00, dome: 0.00 }, // torsioned twist
-    studio_11: { amp: 0.92, fx: 1.55, fz: 0.80, twist: 0.08, step: 0.0, wing: 0.00, dual: 0.00, crown: 0.00, slope: 0.00, braid: 1.25, dome: 0.00 }, // twin phase-braid
-    studio_12: { amp: 0.72, fx: 0.75, fz: 0.75, twist: 0.00, step: 0.0, wing: 0.10, dual: 0.00, crown: 0.00, slope: 0.00, braid: 0.00, dome: 1.35 }, // sculptural dome
-    studio_13: { amp: 1.24, fx: 2.15, fz: 1.45, twist: 0.22, step: 0.0, wing: 0.35, dual: 0.92, crown: 0.28, slope: 0.00, braid: 0.45, dome: 0.00 }  // fluffy wool curls
+    studio_01: { amp: 0.42, fx: 0.65, fz: 0.35, twist: 0.00, step: 0.0, wing: 0.00, dual: 0.00, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 },
+    studio_02: { amp: 1.45, fx: 1.45, fz: 0.90, twist: 0.12, step: 0.0, wing: 0.15, dual: 0.10, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 },
+    studio_03: { amp: 0.95, fx: 1.05, fz: 0.85, twist: 0.05, step: 0.0, wing: 1.25, dual: 0.18, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 },
+    studio_04: { amp: 0.90, fx: 1.20, fz: 1.15, twist: 0.00, step: 0.0, wing: 0.20, dual: 1.10, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 },
+    studio_05: { amp: 0.98, fx: 1.10, fz: 0.45, twist: 0.00, step: 1.0, wing: 0.00, dual: 0.00, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 },
+    studio_06: { amp: 0.88, fx: 1.35, fz: 0.72, twist: 0.28, step: 0.0, wing: 0.10, dual: 0.20, crown: 0.00, slope: 1.15, braid: 0.00, dome: 0.00 },
+    studio_07: { amp: 0.80, fx: 0.95, fz: 0.95, twist: 0.00, step: 0.0, wing: 0.00, dual: 0.12, crown: 1.35, slope: 0.00, braid: 0.00, dome: 0.00 },
+    studio_08: { amp: 1.05, fx: 0.90, fz: 0.65, twist: 0.15, step: 0.0, wing: 0.00, dual: 0.00, crown: 0.40, slope: 0.95, braid: 0.00, dome: 0.00 },
+    studio_09: { amp: 0.58, fx: 0.58, fz: 0.50, twist: 0.06, step: 0.0, wing: 0.30, dual: 0.00, crown: 0.00, slope: -0.35, braid: 0.00, dome: 0.00 },
+    studio_10: { amp: 0.96, fx: 1.15, fz: 1.05, twist: 1.25, step: 0.0, wing: 0.00, dual: 0.10, crown: 0.35, slope: 0.00, braid: 0.00, dome: 0.00 },
+    studio_11: { amp: 0.92, fx: 1.55, fz: 0.80, twist: 0.08, step: 0.0, wing: 0.00, dual: 0.00, crown: 0.00, slope: 0.00, braid: 1.25, dome: 0.00 },
+    studio_12: { amp: 0.72, fx: 0.75, fz: 0.75, twist: 0.00, step: 0.0, wing: 0.10, dual: 0.00, crown: 0.00, slope: 0.00, braid: 0.00, dome: 1.35 },
+    studio_13: { amp: 1.24, fx: 2.15, fz: 1.45, twist: 0.22, step: 0.0, wing: 0.35, dual: 0.92, crown: 0.28, slope: 0.00, braid: 0.45, dome: 0.00 },
+    studio_14: { amp: 0.96, fx: 1.05, fz: 1.05, twist: 0.65, step: 0.0, wing: 0.00, dual: 0.15, crown: 1.55, slope: 0.00, braid: 0.00, dome: 0.55 },
+    studio_15: { amp: 0.86, fx: 1.25, fz: 0.58, twist: 0.00, step: 0.65, wing: 0.95, dual: 0.25, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 }
   };
   const PROF_KEYS = Object.keys(WAVE_PROFILES.studio_13);
   const curProf = { ...WAVE_PROFILES.studio_13 };
   let targetProf = WAVE_PROFILES.studio_13;
 
-  /* ==================== AMBIENT BGM + SCRUB + TOUCH OVERTONE PLUCK ==================== */
+  /* ==================== AMBIENT BGM + SCRUB + TOUCH PLUCK ==================== */
   const TRACKS = [
     { key: "diurnal", label: "晨雾" },
     { key: "neon", label: "霓虹" },
     { key: "velvet", label: "夜色" }
   ];
-  const VOLS = [
-    { label: "轻", gain: 0.24 },
-    { label: "满", gain: 0.54 },
-    { label: "关", gain: 0.0 }
-  ];
+  const VOLS = [{ label: "轻", gain: 0.24 }, { label: "满", gain: 0.54 }, { label: "关", gain: 0.0 }];
   const PENTATONIC = [293.66, 329.63, 349.23, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
-
   const audio = {
-    ctx: null,
-    filter: null,
-    analyser: null,
-    master: null,
-    delay: null,
-    delayFb: null,
-    freq: null,
-    src: null,
-    cache: {},
-    trackIdx: 0,
-    volIdx: 0,
-    playing: false,
-    started: false,
-    pausedOffset: 0,
-    playStartCtxTime: 0,
-    duration: 72,
-    seq: 0,
-    bass: 0,
-    mid: 0,
-    lastPluck: 0,
-    scrubbing: false,
+    ctx: null, filter: null, analyser: null, master: null, delay: null, delayFb: null,
+    freq: null, src: null, cache: {}, trackIdx: 0, volIdx: 0,
+    playing: false, started: false, pausedOffset: 0, playStartCtxTime: 0, duration: 72,
+    seq: 0, bass: 0, mid: 0, lastPluck: 0, scrubbing: false,
     el: document.getElementById("fallback-audio")
   };
 
-  function fmtTime(sec) {
-    const s = Math.max(0, Math.floor(sec || 0));
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return m + ":" + (r < 10 ? "0" : "") + r;
-  }
-
+  function fmtTime(sec) { const s = Math.max(0, Math.floor(sec || 0)); const m = Math.floor(s / 60); const r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
   function getTrackTime() {
     if (IS_FILE) return audio.el.currentTime || 0;
     if (!audio.playing || !audio.ctx || !audio.duration) return audio.pausedOffset || 0;
     const raw = audio.ctx.currentTime - audio.playStartCtxTime;
     return ((raw % audio.duration) + audio.duration) % audio.duration;
   }
-
   function syncMusicUi() {
-    const vl = VOLS[audio.volIdx];
-    document.getElementById("btn-bgm-vol").textContent = "声音：" + vl.label;
+    document.getElementById("btn-bgm-vol").textContent = "声音：" + VOLS[audio.volIdx].label;
     document.getElementById("btn-bgm-play").textContent = audio.playing ? "II" : "PLAY";
     const list = document.getElementById("track-list");
     list.innerHTML = TRACKS.map((tr, idx) =>
@@ -1395,437 +1009,212 @@
       (idx < TRACKS.length - 1 ? '<span class="track-sep">·</span>' : "")
     ).join("");
     list.querySelectorAll("[data-tidx]").forEach(btn => {
-      btn.onclick = () => {
-        const i = Number(btn.getAttribute("data-tidx"));
-        pluckSilk(0.2 + i * 0.3, 0.35);
-        playTrack(i, 0, false);
-      };
+      btn.onclick = () => { const i = Number(btn.getAttribute("data-tidx")); pluckSilk(0.2 + i * 0.3, 0.35); playTrack(i, 0, false); };
     });
   }
-
   function ensureAudioCtx() {
     if (IS_FILE) return null;
     if (!audio.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       const ctx = new AC();
-      const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 16000;
-      filter.Q.value = 0.7;
-
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 256;
-      analyser.smoothingTimeConstant = 0.84;
-
-      const master = ctx.createGain();
-      master.gain.value = 0.0;
-
-      // Soft stereo feedback echo bus for silk overtone plucks
-      const delay = ctx.createDelay(1.0);
-      delay.delayTime.value = 0.26;
-      const delayFb = ctx.createGain();
-      delayFb.gain.value = 0.24;
-      const delayTone = ctx.createBiquadFilter();
-      delayTone.type = "lowpass";
-      delayTone.frequency.value = 2600;
-      delay.connect(delayTone);
-      delayTone.connect(delayFb);
-      delayFb.connect(delay);
-      delayTone.connect(master);
-
-      filter.connect(analyser);
-      analyser.connect(master);
-      master.connect(ctx.destination);
-
-      audio.ctx = ctx;
-      audio.filter = filter;
-      audio.analyser = analyser;
-      audio.master = master;
-      audio.delay = delay;
-      audio.delayFb = delayFb;
+      const filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 16000; filter.Q.value = 0.7;
+      const analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.84;
+      const master = ctx.createGain(); master.gain.value = 0.0;
+      const delay = ctx.createDelay(1.0); delay.delayTime.value = 0.26;
+      const delayFb = ctx.createGain(); delayFb.gain.value = 0.24;
+      const delayTone = ctx.createBiquadFilter(); delayTone.type = "lowpass"; delayTone.frequency.value = 2600;
+      delay.connect(delayTone); delayTone.connect(delayFb); delayFb.connect(delay); delayTone.connect(master);
+      filter.connect(analyser); analyser.connect(master); master.connect(ctx.destination);
+      audio.ctx = ctx; audio.filter = filter; audio.analyser = analyser; audio.master = master; audio.delay = delay;
       audio.freq = new Uint8Array(analyser.frequencyBinCount);
     }
     if (audio.ctx.state === "suspended") audio.ctx.resume().catch(() => {});
     return audio.ctx;
   }
-
   function rampGain(sec) {
-    const target = VOLS[audio.volIdx].gain;
-    if (IS_FILE) { audio.el.volume = target; return; }
+    const t = VOLS[audio.volIdx].gain;
+    if (IS_FILE) { audio.el.volume = t; return; }
     if (!audio.ctx || !audio.master) return;
     const now = audio.ctx.currentTime;
     audio.master.gain.cancelScheduledValues(now);
     audio.master.gain.setValueAtTime(audio.master.gain.value, now);
-    audio.master.gain.linearRampToValueAtTime(target, now + (sec || 0.25));
+    audio.master.gain.linearRampToValueAtTime(t, now + (sec || 0.25));
   }
-
-  function bendFilter(freqHz, timeConst) {
+  function bendFilter(freqHz, tc) {
     if (IS_FILE || !audio.ctx || !audio.filter) return;
-    const now = audio.ctx.currentTime;
-    audio.filter.frequency.setTargetAtTime(Math.max(1200, Math.min(16000, freqHz)), now, timeConst || 0.08);
+    audio.filter.frequency.setTargetAtTime(Math.max(1200, Math.min(16000, freqHz)), audio.ctx.currentTime, tc || 0.08);
   }
-
-  function pluckSilk(normX, normY) {
+  function pluckSilk(nx, ny) {
     if (VOLS[audio.volIdx].gain <= 0) return;
     const nowMs = performance.now();
     if (nowMs - audio.lastPluck < 160) return;
     audio.lastPluck = nowMs;
-
-    const ctx = ensureAudioCtx();
-    if (!ctx || !audio.master) return;
-    const idx = Math.max(0, Math.min(PENTATONIC.length - 1, Math.floor(normX * PENTATONIC.length)));
-    const f = PENTATONIC[idx];
+    const ctx = ensureAudioCtx(); if (!ctx || !audio.master) return;
+    const f = PENTATONIC[Math.max(0, Math.min(PENTATONIC.length - 1, Math.floor(nx * PENTATONIC.length)))];
     const now = ctx.currentTime;
-    const peak = 0.015 * (0.65 + (1 - Math.max(0, Math.min(1, normY))) * 0.35) / Math.max(0.24, VOLS[audio.volIdx].gain) * VOLS[audio.volIdx].gain;
-
-    const osc1 = ctx.createOscillator();
-    const osc2 = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc1.type = "sine";
-    osc2.type = "sine";
-    osc1.frequency.setValueAtTime(f, now);
-    osc2.frequency.setValueAtTime(f * 2.002, now);
-    const g2 = ctx.createGain();
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
+    o1.type = "sine"; o2.type = "sine"; o1.frequency.setValueAtTime(f, now); o2.frequency.setValueAtTime(f * 2.002, now);
     g2.gain.value = 0.22;
-
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(Math.min(0.018, Math.max(0.004, peak)), now + 0.018);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.32);
-
-    osc1.connect(g);
-    osc2.connect(g2);
-    g2.connect(g);
-    g.connect(audio.master);
-    if (audio.delay) g.connect(audio.delay);
-    osc1.start(now);
-    osc2.start(now);
-    osc1.stop(now + 1.4);
-    osc2.stop(now + 1.4);
+    g.gain.linearRampToValueAtTime(0.015, now + 0.018);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.3);
+    o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(audio.master); if (audio.delay) g.connect(audio.delay);
+    o1.start(now); o2.start(now); o1.stop(now + 1.38); o2.stop(now + 1.38);
   }
-
-  function startBufferAt(buf, offsetSec) {
-    const ctx = ensureAudioCtx();
-    if (!ctx || !buf) return;
+  function startBufferAt(buf, off) {
+    const ctx = ensureAudioCtx(); if (!ctx || !buf) return;
     if (audio.src) { try { audio.src.stop(); } catch (_) {} audio.src.disconnect(); audio.src = null; }
-    const off = Math.max(0, Math.min(buf.duration - 0.05, offsetSec || 0));
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    src.loop = true;
-    src.loopStart = 0;
-    src.loopEnd = buf.duration;
-    src.connect(audio.filter);
-    src.start(0, off);
-    audio.src = src;
-    audio.duration = buf.duration;
-    audio.playStartCtxTime = ctx.currentTime - off;
-    audio.pausedOffset = off;
-    audio.playing = true;
+    const o = Math.max(0, Math.min(buf.duration - 0.05, off || 0));
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.loopStart = 0; src.loopEnd = buf.duration;
+    src.connect(audio.filter); src.start(0, o);
+    audio.src = src; audio.duration = buf.duration; audio.playStartCtxTime = ctx.currentTime - o; audio.pausedOffset = o; audio.playing = true;
   }
-
-  async function playTrack(idx, offsetSec, fade) {
+  async function playTrack(idx, off, fade) {
     audio.trackIdx = (idx + TRACKS.length) % TRACKS.length;
-    const tr = TRACKS[audio.trackIdx];
-    const url = "audio/" + tr.key + ".mp3";
-    const mySeq = ++audio.seq;
+    const tr = TRACKS[audio.trackIdx], url = "audio/" + tr.key + ".mp3", mySeq = ++audio.seq;
     syncMusicUi();
-
     if (IS_FILE) {
-      audio.el.src = url;
-      audio.el.volume = VOLS[audio.volIdx].gain;
-      if (offsetSec) { try { audio.el.currentTime = offsetSec; } catch (_) {} }
+      audio.el.src = url; audio.el.volume = VOLS[audio.volIdx].gain;
+      if (off) { try { audio.el.currentTime = off; } catch (_) {} }
       try { await audio.el.play(); audio.playing = true; audio.started = true; } catch (_) {}
-      syncMusicUi();
-      return;
+      syncMusicUi(); return;
     }
-    const ctx = ensureAudioCtx();
-    if (!ctx) return;
+    const ctx = ensureAudioCtx(); if (!ctx) return;
     try {
       let buf = audio.cache[tr.key];
-      if (!buf) {
-        const res = await fetch(url);
-        if (!res.ok) return;
-        buf = await ctx.decodeAudioData(await res.arrayBuffer());
-        audio.cache[tr.key] = buf;
-      }
+      if (!buf) { const r = await fetch(url); if (!r.ok) return; buf = await ctx.decodeAudioData(await r.arrayBuffer()); audio.cache[tr.key] = buf; }
       if (mySeq !== audio.seq) return;
-      startBufferAt(buf, offsetSec || 0);
-      if (fade || !audio.started) {
-        audio.started = true;
-        audio.master.gain.setValueAtTime(0.0, ctx.currentTime);
-        rampGain(2.6);
-      } else {
-        rampGain(0.35);
-      }
+      startBufferAt(buf, off || 0);
+      if (fade || !audio.started) { audio.started = true; audio.master.gain.setValueAtTime(0, ctx.currentTime); rampGain(2.6); } else rampGain(0.35);
       syncMusicUi();
     } catch (_) {}
   }
-
   function togglePlayPause() {
     if (IS_FILE) {
-      if (audio.el.paused) {
-        if (!audio.el.src) playTrack(audio.trackIdx, 0, false);
-        else audio.el.play().then(() => { audio.playing = true; syncMusicUi(); }).catch(() => {});
-      } else {
-        audio.el.pause();
-        audio.playing = false;
-        syncMusicUi();
-      }
+      if (audio.el.paused) { if (!audio.el.src) playTrack(audio.trackIdx, 0, false); else audio.el.play().then(() => { audio.playing = true; syncMusicUi(); }).catch(() => {}); }
+      else { audio.el.pause(); audio.playing = false; syncMusicUi(); }
       return;
     }
-    if (!audio.started) {
-      playTrack(audio.trackIdx, 0, true);
-      return;
-    }
+    if (!audio.started) { playTrack(audio.trackIdx, 0, true); return; }
     if (audio.playing) {
       audio.pausedOffset = getTrackTime();
       if (audio.src) { try { audio.src.stop(); } catch (_) {} audio.src.disconnect(); audio.src = null; }
-      audio.playing = false;
-      syncMusicUi();
+      audio.playing = false; syncMusicUi();
     } else {
       const buf = audio.cache[TRACKS[audio.trackIdx].key];
-      if (buf) {
-        startBufferAt(buf, audio.pausedOffset);
-        rampGain(0.28);
-        syncMusicUi();
-      } else {
-        playTrack(audio.trackIdx, audio.pausedOffset, false);
-      }
+      if (buf) { startBufferAt(buf, audio.pausedOffset); rampGain(0.28); syncMusicUi(); }
+      else playTrack(audio.trackIdx, audio.pausedOffset, false);
     }
   }
-
-  function scrubToRatio(ratio) {
-    const r = Math.max(0, Math.min(0.998, ratio));
-    const dur = IS_FILE ? (audio.el.duration || audio.duration || 72) : (audio.duration || 72);
-    const targetSec = r * dur;
-    updateTimelineDom(targetSec, dur);
-    if (IS_FILE) {
-      try { audio.el.currentTime = targetSec; } catch (_) {}
-      return;
-    }
-    audio.pausedOffset = targetSec;
-    if (audio.playing) {
-      const buf = audio.cache[TRACKS[audio.trackIdx].key];
-      if (buf) startBufferAt(buf, targetSec);
-    }
-  }
-
   function updateTimelineDom(cur, dur) {
     const pct = dur > 0 ? Math.max(0, Math.min(100, (cur / dur) * 100)) : 0;
     document.getElementById("timeline-fill").style.width = pct.toFixed(2) + "%";
     document.getElementById("timeline-dot").style.left = pct.toFixed(2) + "%";
     document.getElementById("music-time").textContent = fmtTime(cur) + " / " + fmtTime(dur);
   }
-
   setInterval(() => {
     if (audio.scrubbing) return;
-    const dur = IS_FILE ? (audio.el.duration || audio.duration || 72) : (audio.duration || 72);
-    updateTimelineDom(getTrackTime(), dur);
+    updateTimelineDom(getTrackTime(), IS_FILE ? (audio.el.duration || audio.duration || 72) : (audio.duration || 72));
   }, 180);
-
   function bindTimelineScrub() {
     const hit = document.getElementById("timeline-hit");
-    function ratioFromEvt(e) {
+    const go = e => {
       const rect = hit.getBoundingClientRect();
-      return (e.clientX - rect.left) / (rect.width || 1);
-    }
-    hit.addEventListener("pointerdown", e => {
-      audio.scrubbing = true;
-      hit.setPointerCapture(e.pointerId);
-      scrubToRatio(ratioFromEvt(e));
-    });
-    hit.addEventListener("pointermove", e => {
-      if (!audio.scrubbing) return;
-      scrubToRatio(ratioFromEvt(e));
-    });
+      const r = Math.max(0, Math.min(0.998, (e.clientX - rect.left) / (rect.width || 1)));
+      const dur = IS_FILE ? (audio.el.duration || 72) : (audio.duration || 72);
+      const sec = r * dur;
+      updateTimelineDom(sec, dur);
+      if (IS_FILE) { try { audio.el.currentTime = sec; } catch (_) {} return; }
+      audio.pausedOffset = sec;
+      if (audio.playing) { const buf = audio.cache[TRACKS[audio.trackIdx].key]; if (buf) startBufferAt(buf, sec); }
+    };
+    hit.addEventListener("pointerdown", e => { audio.scrubbing = true; hit.setPointerCapture(e.pointerId); go(e); });
+    hit.addEventListener("pointermove", e => { if (audio.scrubbing) go(e); });
     const end = () => { audio.scrubbing = false; };
-    hit.addEventListener("pointerup", end);
-    hit.addEventListener("pointercancel", end);
+    hit.addEventListener("pointerup", end); hit.addEventListener("pointercancel", end);
   }
-
   function hookFirstGestureAudio() {
     if (audio.started) return;
-    const fn = () => {
-      if (!audio.started) playTrack(audio.trackIdx, 0, true);
-      window.removeEventListener("pointerdown", fn);
-      window.removeEventListener("keydown", fn);
-    };
+    const fn = () => { if (!audio.started) playTrack(audio.trackIdx, 0, true); };
     window.addEventListener("pointerdown", fn, { once: true });
     window.addEventListener("keydown", fn, { once: true });
   }
-
   document.getElementById("btn-bgm-vol").onclick = () => {
     audio.volIdx = (audio.volIdx + 1) % VOLS.length;
-    if (!audio.started && VOLS[audio.volIdx].gain > 0) playTrack(audio.trackIdx, 0, true);
-    else rampGain(0.25);
+    if (!audio.started && VOLS[audio.volIdx].gain > 0) playTrack(audio.trackIdx, 0, true); else rampGain(0.25);
     syncMusicUi();
   };
   document.getElementById("btn-bgm-play").onclick = togglePlayPause;
 
-  /* ==================== 3D SILK & FREQUENCY LOOM CANVAS ==================== */
+  /* ==================== 3D SILK & FREQUENCY LOOM ==================== */
   const loom = {
-    yaw: -0.36,
-    pitch: 0.44,
-    targetYaw: -0.36,
-    targetPitch: 0.44,
-    dragging: false,
-    lastX: 0,
-    lastY: 0,
-    ripples: [],
-    lines: Array.from({ length: 6 }, (_, i) => ({
-      yFrac: 0.16 + i * 0.135,
-      xStart: (i % 2 === 0 ? 0.0 : 0.14),
-      xLen: 0.42 + (i * 0.13) % 0.36,
-      phase: i * 1.4,
-      speed: 0.00018 + (i % 3) * 0.00009
-    }))
+    yaw: -0.36, pitch: 0.44, targetYaw: -0.36, targetPitch: 0.44,
+    dragging: false, lastX: 0, lastY: 0, ripples: [],
+    lines: Array.from({ length: 6 }, (_, i) => ({ yFrac: 0.16 + i * 0.135, xStart: i % 2 === 0 ? 0.0 : 0.14, xLen: 0.42 + (i * 0.13) % 0.36, phase: i * 1.4, speed: 0.00018 + (i % 3) * 0.00009 }))
   };
-
-  function addRipple(nx, nz, power) {
-    loom.ripples.push({ x: nx, z: nz, age: 0, power: power || 1.0 });
-    if (loom.ripples.length > 6) loom.ripples.shift();
-  }
-
+  function addRipple(nx, nz, power) { loom.ripples.push({ x: nx, z: nz, age: 0, power: power || 1.0 }); if (loom.ripples.length > 6) loom.ripples.shift(); }
   function startSilkLoom() {
-    const canvas = document.getElementById("atelier-canvas");
-    const ctx = canvas.getContext("2d");
+    const canvas = document.getElementById("atelier-canvas"), ctx = canvas.getContext("2d");
     let w = 0, h = 0, dpr = 1;
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener("resize", resize);
-
-    // Interactive orbit & touch pluck on open canvas
+    function resize() { dpr = Math.min(window.devicePixelRatio || 1, 2); w = window.innerWidth; h = window.innerHeight; canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    resize(); window.addEventListener("resize", resize);
     canvas.addEventListener("pointerdown", e => {
-      loom.dragging = true;
-      loom.lastX = e.clientX;
-      loom.lastY = e.clientY;
-      canvas.classList.add("dragging");
+      loom.dragging = true; loom.lastX = e.clientX; loom.lastY = e.clientY; canvas.classList.add("dragging");
       try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-      const nx = e.clientX / (w || 1);
-      const ny = e.clientY / (h || 1);
-      addRipple((nx - 0.36) * 2.2, (ny - 0.52) * 2.2, 1.35);
-      pluckSilk(nx, ny);
-      bendFilter(2600 + (1 - ny) * 10500, 0.06);
-      const hint = document.getElementById("touch-hint");
-      if (hint) hint.classList.add("faded");
+      const nx = e.clientX / (w || 1), ny = e.clientY / (h || 1);
+      addRipple((nx - 0.36) * 2.2, (ny - 0.52) * 2.2, 1.35); pluckSilk(nx, ny); bendFilter(2600 + (1 - ny) * 10500, 0.06);
+      const hint = document.getElementById("touch-hint"); if (hint) hint.classList.add("faded");
     });
     canvas.addEventListener("pointermove", e => {
       if (!loom.dragging) return;
-      const dx = e.clientX - loom.lastX;
-      const dy = e.clientY - loom.lastY;
-      loom.lastX = e.clientX;
-      loom.lastY = e.clientY;
+      const dx = e.clientX - loom.lastX, dy = e.clientY - loom.lastY; loom.lastX = e.clientX; loom.lastY = e.clientY;
       loom.targetYaw = Math.max(-1.05, Math.min(0.65, loom.targetYaw + dx * 0.0045));
       loom.targetPitch = Math.max(0.14, Math.min(0.95, loom.targetPitch + dy * 0.0038));
-      const nx = e.clientX / (w || 1);
-      const ny = e.clientY / (h || 1);
-      if (Math.abs(dx) + Math.abs(dy) > 7) {
-        addRipple((nx - 0.36) * 2.0, (ny - 0.52) * 2.0, 0.72);
-        pluckSilk(nx, ny);
-      }
+      const nx = e.clientX / (w || 1), ny = e.clientY / (h || 1);
+      if (Math.abs(dx) + Math.abs(dy) > 7) { addRipple((nx - 0.36) * 2.0, (ny - 0.52) * 2.0, 0.72); pluckSilk(nx, ny); }
       bendFilter(2200 + (1 - ny) * 13800, 0.06);
     });
-    const endDrag = () => {
-      if (!loom.dragging) return;
-      loom.dragging = false;
-      canvas.classList.remove("dragging");
-      bendFilter(16000, 0.28);
-    };
-    canvas.addEventListener("pointerup", endDrag);
-    canvas.addEventListener("pointercancel", endDrag);
+    const end = () => { if (!loom.dragging) return; loom.dragging = false; canvas.classList.remove("dragging"); bendFilter(16000, 0.28); };
+    canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
 
     let t = 0;
     function tick() {
-      requestAnimationFrame(tick);
-      if (document.hidden) return;
-
-      // Audio frequency modulation
+      requestAnimationFrame(tick); if (document.hidden) return;
       if (audio.analyser && audio.playing && audio.freq) {
         audio.analyser.getByteFrequencyData(audio.freq);
-        let bSum = 0, mSum = 0;
-        for (let i = 0; i < 10; i++) bSum += audio.freq[i];
-        for (let i = 10; i < 36; i++) mSum += audio.freq[i];
-        audio.bass += ((bSum / (10 * 255)) - audio.bass) * 0.14;
-        audio.mid += ((mSum / (26 * 255)) - audio.mid) * 0.12;
-      } else {
-        audio.bass *= 0.92;
-        audio.mid *= 0.92;
-      }
-
-      // Smoothly lerp active hairstyle wave profile
-      for (const k of PROF_KEYS) {
-        curProf[k] += (targetProf[k] - curProf[k]) * 0.055;
-      }
-
-      // Smooth orbit inertia + gentle idle breathing drift
-      if (!loom.dragging) {
-        loom.targetYaw += Math.sin(t * 0.18) * 0.00025;
-      }
-      loom.yaw += (loom.targetYaw - loom.yaw) * 0.065;
-      loom.pitch += (loom.targetPitch - loom.pitch) * 0.065;
-
-      // Advance localized ripples
-      for (let i = loom.ripples.length - 1; i >= 0; i--) {
-        loom.ripples[i].age += 0.024;
-        if (loom.ripples[i].age > 3.2) loom.ripples.splice(i, 1);
-      }
-
+        let bS = 0, mS = 0; for (let i = 0; i < 10; i++) bS += audio.freq[i]; for (let i = 10; i < 36; i++) mS += audio.freq[i];
+        audio.bass += ((bS / (10 * 255)) - audio.bass) * 0.14; audio.mid += ((mS / (26 * 255)) - audio.mid) * 0.12;
+      } else { audio.bass *= 0.92; audio.mid *= 0.92; }
+      for (const k of PROF_KEYS) curProf[k] += (targetProf[k] - curProf[k]) * 0.055;
+      if (!loom.dragging) loom.targetYaw += Math.sin(t * 0.18) * 0.00025;
+      loom.yaw += (loom.targetYaw - loom.yaw) * 0.065; loom.pitch += (loom.targetPitch - loom.pitch) * 0.065;
+      for (let i = loom.ripples.length - 1; i >= 0; i--) { loom.ripples[i].age += 0.024; if (loom.ripples[i].age > 3.2) loom.ripples.splice(i, 1); }
       t += 0.011 + audio.bass * 0.008;
       ctx.clearRect(0, 0, w, h);
 
-      const isDesktop = w >= 900;
-      const locked = !document.getElementById("lock-screen").classList.contains("hidden") &&
-                     !document.getElementById("lock-screen").classList.contains("instant-hide");
-
-      // 1) Whisper-thin partial horizontal optical lines
-      ctx.save();
-      ctx.lineWidth = 1;
+      const isD = w >= 900;
+      const locked = !document.getElementById("lock-screen").classList.contains("hidden") && !document.getElementById("lock-screen").classList.contains("instant-hide");
+      ctx.save(); ctx.lineWidth = 1;
       loom.lines.forEach(ln => {
-        ln.xStart += ln.speed;
-        if (ln.xStart > 0.72) ln.xStart = -0.18;
-        const y = ln.yFrac * h + Math.sin(t * 0.4 + ln.phase) * 2.5;
-        const x0 = ln.xStart * w;
-        const x1 = x0 + ln.xLen * w;
+        ln.xStart += ln.speed; if (ln.xStart > 0.72) ln.xStart = -0.18;
+        const y = ln.yFrac * h + Math.sin(t * 0.4 + ln.phase) * 2.5, x0 = ln.xStart * w, x1 = x0 + ln.xLen * w;
         const lg = ctx.createLinearGradient(x0, y, x1, y);
-        lg.addColorStop(0, "rgba(239,233,220,0)");
-        lg.addColorStop(0.25, "rgba(239,233,220,0.09)");
-        lg.addColorStop(0.75, "rgba(239,233,220,0.09)");
-        lg.addColorStop(1, "rgba(239,233,220,0)");
-        ctx.strokeStyle = lg;
-        ctx.beginPath();
-        ctx.moveTo(x0, y);
-        ctx.lineTo(x1, y);
-        ctx.stroke();
+        lg.addColorStop(0, "rgba(239,233,220,0)"); lg.addColorStop(0.25, "rgba(239,233,220,0.09)"); lg.addColorStop(0.75, "rgba(239,233,220,0.09)"); lg.addColorStop(1, "rgba(239,233,220,0)");
+        ctx.strokeStyle = lg; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
       });
       ctx.restore();
 
-      // 2) Compute 3D silk-strand terrain mesh in open negative space
-      const strands = isDesktop ? 32 : 22;
-      const segs = isDesktop ? 54 : 40;
-      const cx = locked ? w * 0.50 : (isDesktop ? w * 0.35 : w * 0.50);
-      const cy = locked ? h * 0.52 : (isDesktop ? h * 0.53 : h * 0.66);
-      const scale = Math.min(w, h) * (locked ? 0.52 : (isDesktop ? 0.48 : 0.46));
-      const cosY = Math.cos(loom.yaw), sinY = Math.sin(loom.yaw);
-      const cosP = Math.cos(loom.pitch), sinP = Math.sin(loom.pitch);
-      const camZ = 4.2;
-
+      const strands = isD ? 32 : 22, segs = isD ? 54 : 40;
+      const cx = locked ? w * 0.50 : (isD ? w * 0.35 : w * 0.50);
+      const cy = locked ? h * 0.52 : (isD ? h * 0.53 : h * 0.63);
+      const scale = Math.min(w, h) * (locked ? 0.52 : (isD ? 0.48 : 0.44));
+      const cosY = Math.cos(loom.yaw), sinY = Math.sin(loom.yaw), cosP = Math.cos(loom.pitch), sinP = Math.sin(loom.pitch);
       const paths = new Array(strands);
       for (let s = 0; s < strands; s++) {
-        const zn = (s / (strands - 1)) * 2 - 1; // -1..1
-        const pts = new Array(segs);
+        const zn = (s / (strands - 1)) * 2 - 1, pts = new Array(segs);
         for (let i = 0; i < segs; i++) {
-          const xn = (i / (segs - 1)) * 2 - 1; // -1..1
-          const r2 = xn * xn + zn * zn;
-
-          // Compose 12 hairstyle-specific geometric silk wave behaviors
+          const xn = (i / (segs - 1)) * 2 - 1, r2 = xn * xn + zn * zn;
           let hVal = Math.sin(xn * 2.8 * curProf.fx + t * 1.1 + zn * 1.4) * Math.cos(zn * 2.1 * curProf.fz - t * 0.5);
           hVal += curProf.wing * (Math.abs(xn) * Math.sin(xn * 2.2) * Math.exp(-zn * zn * 0.8) - 0.18 * Math.exp(-xn * xn * 4.0));
           hVal += curProf.dual * 0.48 * Math.sin(xn * 5.2 - t * 1.5 + zn * 3.1);
@@ -1833,183 +1222,101 @@
           hVal += curProf.slope * xn * 0.42;
           hVal += curProf.braid * 0.52 * Math.sin(xn * 6.0 + t * 1.2) * Math.cos(zn * 4.5 + (s % 2) * Math.PI);
           hVal += curProf.dome * 0.88 * Math.exp(-r2 * 2.6);
-
-          if (curProf.step > 0.01) {
-            const q = Math.round(hVal * 2.4) / 2.4;
-            hVal = hVal * (1 - curProf.step * 0.88) + q * (curProf.step * 0.88);
-          }
-
-          // Audio-reactive breathing uplift
-          const audioBoost = 1 + audio.bass * 0.72 + audio.mid * 0.35 * Math.sin(xn * 4 + zn * 3 + t);
-          let y3 = hVal * 0.26 * curProf.amp * audioBoost;
-
-          // Touch Gaussian ripple impulses
+          if (curProf.step > 0.01) { const q = Math.round(hVal * 2.4) / 2.4; hVal = hVal * (1 - curProf.step * 0.88) + q * (curProf.step * 0.88); }
+          let y3 = hVal * 0.26 * curProf.amp * (1 + audio.bass * 0.72 + audio.mid * 0.35 * Math.sin(xn * 4 + zn * 3 + t));
           for (let rp = 0; rp < loom.ripples.length; rp++) {
-            const rip = loom.ripples[rp];
-            const dist = Math.hypot(xn - rip.x, zn - rip.z);
-            const ring = Math.sin((dist - rip.age * 0.95) * 9.0);
-            y3 += ring * rip.power * 0.18 * Math.exp(-dist * 1.4 - rip.age * 1.15);
+            const rip = loom.ripples[rp], dist = Math.hypot(xn - rip.x, zn - rip.z);
+            y3 += Math.sin((dist - rip.age * 0.95) * 9.0) * rip.power * 0.18 * Math.exp(-dist * 1.4 - rip.age * 1.15);
           }
-
-          // Subtle torsional twist around X axis
-          const tw = curProf.twist * xn * 0.55;
-          const x0 = xn * 1.72;
-          const z0 = zn * 1.22 * Math.cos(tw) - y3 * Math.sin(tw);
-          const y0 = y3 * Math.cos(tw) + zn * 0.22 * Math.sin(tw);
-
-          // Rotate Y (yaw) then X (pitch)
-          const rx = x0 * cosY - z0 * sinY;
-          const rz1 = x0 * sinY + z0 * cosY;
-          const ry = y0 * cosP - rz1 * sinP;
-          const rz = y0 * sinP + rz1 * cosP + camZ;
-          const persp = 2.6 / Math.max(0.8, rz);
-          pts[i] = [cx + rx * scale * persp, cy + ry * scale * persp];
+          const tw = curProf.twist * xn * 0.55, x0 = xn * 1.72;
+          const z0 = zn * 1.22 * Math.cos(tw) - y3 * Math.sin(tw), y0 = y3 * Math.cos(tw) + zn * 0.22 * Math.sin(tw);
+          const rx = x0 * cosY - z0 * sinY, rz1 = x0 * sinY + z0 * cosY;
+          const ry = y0 * cosP - rz1 * sinP, rz = y0 * sinP + rz1 * cosP + 4.2, p = 2.6 / Math.max(0.8, rz);
+          pts[i] = [cx + rx * scale * p, cy + ry * scale * p];
         }
         paths[s] = pts;
       }
-
-      // 3-pass optical chromatic dispersion (red -1.2px, blue +1.2px, warm silver-ivory core)
-      const passes = [
-        { ox: -1.25, oy: 0.25, stroke: "rgba(255, 86, 48, 0.24)", lw: 0.75 },
-        { ox: 1.25, oy: -0.25, stroke: "rgba(68, 148, 255, 0.24)", lw: 0.75 },
-        { ox: 0.0, oy: 0.0, stroke: "rgba(239, 233, 220, 0.40)", lw: 0.85 }
-      ];
-      ctx.save();
-      ctx.lineJoin = "round";
-      ctx.lineCap = "round";
-      passes.forEach(p => {
-        ctx.strokeStyle = p.stroke;
-        ctx.lineWidth = p.lw;
-        ctx.beginPath();
-        for (let s = 0; s < strands; s++) {
-          const pts = paths[s];
-          ctx.moveTo(pts[0][0] + p.ox, pts[0][1] + p.oy);
-          for (let i = 1; i < segs; i++) {
-            ctx.lineTo(pts[i][0] + p.ox, pts[i][1] + p.oy);
-          }
-        }
-        ctx.stroke();
+      [{ ox: -1.25, oy: 0.25, stroke: "rgba(255,86,48,0.24)", lw: 0.75 }, { ox: 1.25, oy: -0.25, stroke: "rgba(68,148,255,0.24)", lw: 0.75 }, { ox: 0, oy: 0, stroke: "rgba(239,233,220,0.40)", lw: 0.85 }].forEach(p => {
+        ctx.save(); ctx.strokeStyle = p.stroke; ctx.lineWidth = p.lw; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.beginPath();
+        for (let s = 0; s < strands; s++) { const pts = paths[s]; ctx.moveTo(pts[0][0] + p.ox, pts[0][1] + p.oy); for (let i = 1; i < segs; i++) ctx.lineTo(pts[i][0] + p.ox, pts[i][1] + p.oy); }
+        ctx.stroke(); ctx.restore();
       });
-      ctx.restore();
-
-      // 3) Sanctuary radial mask — guarantees ZERO silk strands cross behind Nai Ling's face/head!
       if (!locked && !state.compareMode) {
-        const px = isDesktop ? w * 0.72 : w * 0.50;
-        const py = isDesktop ? h * 0.52 : h * 0.28;
-        const pr = Math.min(w, h) * (isDesktop ? 0.38 : 0.29);
-        ctx.save();
-        ctx.globalCompositeOperation = "destination-out";
+        const px = isD ? w * 0.72 : w * 0.50, py = isD ? h * 0.52 : h * 0.27, pr = Math.min(w, h) * (isD ? 0.38 : 0.29);
+        ctx.save(); ctx.globalCompositeOperation = "destination-out";
         const hole = ctx.createRadialGradient(px, py, pr * 0.28, px, py, pr);
-        hole.addColorStop(0, "rgba(0,0,0,1)");
-        hole.addColorStop(0.68, "rgba(0,0,0,0.88)");
-        hole.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = hole;
-        ctx.beginPath();
-        ctx.arc(px, py, pr, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        hole.addColorStop(0, "rgba(0,0,0,1)"); hole.addColorStop(0.68, "rgba(0,0,0,0.88)"); hole.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = hole; ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
     }
     requestAnimationFrame(tick);
   }
 
-  /* ==================== HELPERS ==================== */
-  function showToast(msg) {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.style.display = "block";
-    clearTimeout(showToast._id);
-    showToast._id = setTimeout(() => { t.style.display = "none"; }, 1900);
-  }
-  function openLightbox(src) {
-    if (!src) return;
-    document.getElementById("lightbox-img").src = src;
-    document.getElementById("lightbox").classList.add("open");
-  }
-  document.getElementById("lightbox").addEventListener("click", () => {
-    document.getElementById("lightbox").classList.remove("open");
-  });
-
-  function b64ToBytes(b64) {
-    const bin = atob(b64);
-    const out = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-  function bytesToB64(bytes) {
-    let s = "";
-    const u = new Uint8Array(bytes);
-    for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
-    return btoa(s);
-  }
-  function imgSrc(fn) {
-    if (window.__LOCAL_DATA_URLS__ && window.__LOCAL_DATA_URLS__[fn]) return window.__LOCAL_DATA_URLS__[fn];
-    return IMG_URLS[fn] || ("portraits/" + fn);
-  }
+  /* ==================== HELPERS & INDEXEDDB FITTING RACK ==================== */
+  function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(showToast._id); showToast._id = setTimeout(() => { t.style.display = "none"; }, 2200); }
+  function openLightbox(src) { if (!src) return; document.getElementById("lightbox-img").src = src; document.getElementById("lightbox").classList.add("open"); }
+  document.getElementById("lightbox").addEventListener("click", () => { document.getElementById("lightbox").classList.remove("open"); });
+  function b64ToBytes(b64) { const bin = atob(b64), out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+  function bytesToB64(bytes) { let s = ""; const u = new Uint8Array(bytes); for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+  function imgSrc(fn) { return (window.__LOCAL_DATA_URLS__ && window.__LOCAL_DATA_URLS__[fn]) || IMG_URLS[fn] || ("portraits/" + fn); }
   function findLook(id) { return DB.looks.find(l => l.id === id) || DB.looks[0]; }
-  function findColor(cid) {
-    const arr = DB.hair_colors || [];
-    return arr.find(c => c.id === cid) || arr[0];
-  }
-  function getActiveId() { return (state.compareMode && state.activeSlot === "b") ? state.slotB : state.slotA; }
-  function getActiveColorId() { return (state.compareMode && state.activeSlot === "b") ? state.colorB : state.colorA; }
-  function setActiveColor(cid) {
-    if (state.compareMode && state.activeSlot === "b") state.colorB = cid;
-    else state.colorA = cid;
-    renderStage();
-    if (state.pickerOpen) renderPicker();
-    if (state.notesOpen) renderNotes();
-  }
+  function findById(arr, id) { return (arr || []).find(x => x.id === id) || (arr || [])[0]; }
+  function activeSlotKey() { return (state.compareMode && state.activeSlot === "b") ? "b" : "a"; }
+  function getActiveId() { return activeSlotKey() === "b" ? state.slotB : state.slotA; }
+  function getActiveRecipe() { return activeSlotKey() === "b" ? state.recipeB : state.recipeA; }
+  function getActiveTryon() { return activeSlotKey() === "b" ? state.tryonB : state.tryonA; }
+  function recipeKey(lid, r, isThumb) { return (isThumb ? "T:" : "F:") + lid + ":" + r.hair + ":" + r.mood + ":" + r.lens + ":" + r.lip + ":" + r.finish + ":" + r.cloth; }
 
-  /* ==================== SUB-PIXEL LUT SALON HAIR DYE ENGINE ==================== */
-  function loadImageEl(src) {
-    return new Promise((resolve, reject) => {
-      const im = new Image();
-      im.onload = () => resolve(im);
-      im.onerror = reject;
-      im.src = src;
+  function idbOpen() {
+    return new Promise((res, rej) => {
+      if (!window.indexedDB) { res(null); return; }
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = e => { const db = e.target.result; if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: "id" }); };
+      req.onsuccess = e => res(e.target.result);
+      req.onerror = () => res(null);
     });
   }
-
-  function loadPair(lk) {
-    if (!pairCache[lk.id]) {
-      pairCache[lk.id] = Promise.all([
-        loadImageEl(imgSrc(lk.image)),
-        lk.hair_mask ? loadImageEl(imgSrc(lk.hair_mask)) : Promise.resolve(null)
-      ]);
-    }
-    return pairCache[lk.id];
+  async function rackLoadAll() {
+    const db = await idbOpen(); if (!db) return [];
+    return new Promise(res => {
+      const tx = db.transaction(IDB_STORE, "readonly"), req = tx.objectStore(IDB_STORE).getAll();
+      req.onsuccess = () => { const arr = req.result || []; arr.sort((a, b) => (b.ts || 0) - (a.ts || 0)); state.rackItems = arr; res(arr); };
+      req.onerror = () => res([]);
+    });
+  }
+  async function rackPut(item) {
+    const db = await idbOpen(); if (!db) return;
+    await new Promise(res => { const tx = db.transaction(IDB_STORE, "readwrite"); tx.objectStore(IDB_STORE).put(item); tx.oncomplete = res; tx.onerror = res; });
+    await rackLoadAll();
+  }
+  async function rackDelete(id) {
+    const db = await idbOpen(); if (!db) return;
+    await new Promise(res => { const tx = db.transaction(IDB_STORE, "readwrite"); tx.objectStore(IDB_STORE).delete(id); tx.oncomplete = res; tx.onerror = res; });
+    await rackLoadAll();
   }
 
+  /* ==================== UNIFIED 3-CHANNEL RGB MULTI-REGION COMPOSITOR ==================== */
+  function loadImageEl(src) {
+    return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+  }
+  function loadPair(lk) {
+    if (!pairCache[lk.id]) pairCache[lk.id] = Promise.all([loadImageEl(imgSrc(lk.image)), lk.hair_mask ? loadImageEl(imgSrc(lk.hair_mask)) : Promise.resolve(null)]);
+    return pairCache[lk.id];
+  }
   function getLut(spec, isBrown) {
     const key = spec.id + ":" + (isBrown ? "b" : "d");
     if (lutCache[key]) return lutCache[key];
-    const sh = spec.shadow, md = spec.mid, hi = spec.high, sn = spec.sheen;
-    const gamma = spec.gamma;
+    const sh = spec.shadow, md = spec.mid, hi = spec.high, sn = spec.sheen, gamma = spec.gamma;
     const out = new Uint8ClampedArray(256 * 3);
     for (let i = 0; i < 256; i++) {
       const u = i / 255.0;
-      const tRaw = isBrown ? (u - 0.04) / 0.34 : (u - 0.024) / 0.24;
-      const t = tRaw < 0 ? 0 : (tRaw > 1 ? 1 : tRaw);
+      const t = Math.max(0, Math.min(1, isBrown ? (u - 0.04) / 0.34 : (u - 0.024) / 0.24));
       const tc = Math.pow(t, gamma);
       let r, g, b;
-      if (tc < 0.5) {
-        const k = tc * 2.0;
-        r = sh[0] + (md[0] - sh[0]) * k;
-        g = sh[1] + (md[1] - sh[1]) * k;
-        b = sh[2] + (md[2] - sh[2]) * k;
-      } else {
-        const k = (tc - 0.5) * 2.0;
-        r = md[0] + (hi[0] - md[0]) * k;
-        g = md[1] + (hi[1] - md[1]) * k;
-        b = md[2] + (hi[2] - md[2]) * k;
-      }
-      const sheenStart = isBrown ? 0.28 : 0.19;
-      const sRaw = (u - sheenStart) / 0.26;
-      const sClamp = sRaw < 0 ? 0 : (sRaw > 1 ? 1 : sRaw);
-      const sw = Math.pow(sClamp, 1.45) * 0.36;
-      const dRaw = (u - 0.015) / 0.032;
-      const da = 0.42 + 0.58 * (dRaw < 0 ? 0 : (dRaw > 1 ? 1 : dRaw));
+      if (tc < 0.5) { const k = tc * 2; r = sh[0] + (md[0] - sh[0]) * k; g = sh[1] + (md[1] - sh[1]) * k; b = sh[2] + (md[2] - sh[2]) * k; }
+      else { const k = (tc - 0.5) * 2; r = md[0] + (hi[0] - md[0]) * k; g = md[1] + (hi[1] - md[1]) * k; b = md[2] + (hi[2] - md[2]) * k; }
+      const sw = Math.pow(Math.max(0, Math.min(1, (u - (isBrown ? 0.28 : 0.19)) / 0.26)), 1.45) * 0.36;
+      const da = 0.42 + 0.58 * Math.max(0, Math.min(1, (u - 0.015) / 0.032));
       out[i * 3] = Math.round((r * (1 - sw) + sn[0] * sw) * da);
       out[i * 3 + 1] = Math.round((g * (1 - sw) + sn[1] * sw) * da);
       out[i * 3 + 2] = Math.round((b * (1 - sw) + sn[2] * sw) * da);
@@ -2017,77 +1324,207 @@
     lutCache[key] = out;
     return out;
   }
-
-  async function renderDyedUrl(lk, colorId, isThumb) {
-    const spec = findColor(colorId);
+  function isRecipeNeutral(lk, r) {
     const isBrown = Boolean(lk.is_brown_base);
-    if (!spec || !lk.hair_mask || (spec.id === "natural" && !isBrown) || (spec.id === "honey_tea" && isBrown)) {
-      return imgSrc(lk.image);
-    }
-    const cache = isThumb ? thumbCache : dyeCache;
-    const key = lk.id + ":" + spec.id;
-    if (cache[key]) return cache[key];
+    const hNeutral = (r.hair === "natural" && !isBrown) || (r.hair === "honey_tea" && isBrown);
+    return hNeutral && r.mood === "clean_bare" && r.lens === "native" && r.lip === "original" && r.cloth === "original";
+  }
+
+  async function composePortrait(lk, recipe, isThumb) {
+    if (!lk.hair_mask || isRecipeNeutral(lk, recipe)) return imgSrc(lk.image);
+    const cache = isThumb ? thumbCache : composeCache;
+    const ck = recipeKey(lk.id, recipe, isThumb);
+    if (cache[ck]) return cache[ck];
 
     const [pImg, mImg] = await loadPair(lk);
     if (!mImg) return imgSrc(lk.image);
 
     const w = isThumb ? 225 : (pImg.naturalWidth || 750);
     const h = isThumb ? 300 : (pImg.naturalHeight || 1000);
+    const sx = w / 750.0, sy = h / 1000.0;
+    const meta = (DB.face_meta && DB.face_meta[lk.id]) || { split_y: 400, eye_l: [0,0,0,0,0], eye_r: [0,0,0,0,0], cheek_l: [280,450,55,40], cheek_r: [470,450,55,40], nose_hi: [375,410,16,45], face_box: [240,200,510,560] };
+    const splitY = Math.round(meta.split_y * sy);
 
-    const c = document.createElement("canvas");
-    c.width = w; c.height = h;
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
     const ctx = c.getContext("2d", { willReadFrequently: true });
     ctx.drawImage(pImg, 0, 0, w, h);
-    const imgData = ctx.getImageData(0, 0, w, h);
-    const d = imgData.data;
+    const imgData = ctx.getImageData(0, 0, w, h), d = imgData.data;
 
-    const mc = document.createElement("canvas");
-    mc.width = w; mc.height = h;
+    const mc = document.createElement("canvas"); mc.width = w; mc.height = h;
     const mctx = mc.getContext("2d", { willReadFrequently: true });
     mctx.drawImage(mImg, 0, 0, w, h);
     const md = mctx.getImageData(0, 0, w, h).data;
 
-    const lut = getLut(spec, isBrown);
-    const mix = spec.mix || 0.92;
-    const len = d.length;
-    for (let i = 0; i < len; i += 4) {
-      const mVal = md[i];
-      if (mVal < 3) continue;
-      const a = (mVal / 255.0) * mix;
-      const inv = 1.0 - a;
-      const r = d[i], g = d[i + 1], b = d[i + 2];
-      let li = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
-      if (li < 0) li = 0; else if (li > 255) li = 255;
-      const o = li * 3;
-      d[i] = r * inv + lut[o] * a;
-      d[i + 1] = g * inv + lut[o + 1] * a;
-      d[i + 2] = b * inv + lut[o + 2] * a;
+    const hc = findById(DB.hair_colors, recipe.hair);
+    const mood = findById(DB.makeup_moods, recipe.mood);
+    const lens = findById(DB.contact_lenses, recipe.lens);
+    const lip = findById(DB.lip_shades, recipe.lip);
+    const cloth = findById(DB.cloth_colors, recipe.cloth);
+
+    const isBrown = Boolean(lk.is_brown_base);
+    const doHair = hc && (hc.ear_loop || !((hc.id === "natural" && !isBrown) || (hc.id === "honey_tea" && isBrown)));
+    const hairLut = doHair ? getLut(hc, isBrown) : null;
+    const browRgb = (hc && hc.brow_rgb) ? hc.brow_rgb : null;
+    const browMix = (hc && hc.brow_mix) ? hc.brow_mix : 0;
+    const fx0 = meta.face_box[0] * sx, fx1 = meta.face_box[2] * sx, fy1 = meta.face_box[3] * sy;
+    const eyMid = ((meta.eye_l[1] + meta.eye_r[1]) * 0.5) * sy;
+
+    // Pre-measure garment luminance percentiles for natural dark->light & light->dark fabric recoloring
+    let cP10 = 15, cP50 = 100, cP92 = 200, clothOrigDark = false, clothBright = 128, clothGainA = 0.48, clothGainB = 0.66, clothMix = 0.94;
+    const doCloth = cloth && cloth.rgb && !isThumb;
+    if (doCloth) {
+      const hist = new Uint32Array(256);
+      let cnt = 0;
+      for (let i = 0; i < d.length; i += 16) {
+        if (md[i + 2] > 128) {
+          const lu = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+          hist[Math.max(0, Math.min(255, lu))]++; cnt++;
+        }
+      }
+      if (cnt > 20) {
+        const pct = q => { let acc = 0, tgt = cnt * q; for (let b = 0; b < 256; b++) { acc += hist[b]; if (acc >= tgt) return b; } return 128; };
+        cP10 = pct(0.10); cP50 = pct(0.50); cP92 = pct(0.92);
+      }
+      clothOrigDark = cP50 < 65;
+      clothBright = (cloth.rgb[0] + cloth.rgb[1] + cloth.rgb[2]) / 3.0;
+      if (clothBright > 155 && clothOrigDark) { clothGainA = 0.86; clothGainB = 0.20; clothMix = 0.96; }
+      else if (clothBright < 55) { clothGainA = 0.34; clothGainB = 0.86; clothMix = 0.93; }
+      else if (clothOrigDark) { clothGainA = 0.58; clothGainB = 0.56; clothMix = 0.94; }
     }
+    const cSpan = Math.max(18.0, cP92 - cP10);
+
+    const doLip = lip && lip.rgb && !isThumb;
+    const isGloss = recipe.finish === "gloss";
+    const doBlush = mood && mood.blush_alpha > 0.01 && !isThumb;
+    const clX = meta.cheek_l[0] * sx, clY = meta.cheek_l[1] * sy, clRX = meta.cheek_l[2] * sx, clRY = meta.cheek_l[3] * sy;
+    const crX = meta.cheek_r[0] * sx, crY = meta.cheek_r[1] * sy, crRX = meta.cheek_r[2] * sx, crRY = meta.cheek_r[3] * sy;
+    const nhX = meta.nose_hi[0] * sx, nhY = meta.nose_hi[1] * sy, nhRX = meta.nose_hi[2] * sx, nhRY = meta.nose_hi[3] * sy;
+
+    // Single fast pixel pass over R=hair, G=brow/lip, B=cloth
+    for (let y = 0; y < h; y++) {
+      const rowOff = y * w * 4;
+      const inBrowY = y < splitY;
+      // Precompute ear-loop streak vertical weight
+      let earYW = 0;
+      if (doHair && hc.ear_loop) {
+        const up = Math.max(0, Math.min(1, (y - (eyMid + 20 * sy)) / (55 * sy)));
+        const dn = Math.max(0, Math.min(1, ((fy1 + 260 * sy) - y) / (90 * sy)));
+        earYW = up * dn * 1.15;
+      }
+      for (let x = 0; x < w; x++) {
+        const i = rowOff + x * 4;
+        const mH = md[i], mG = md[i + 1], mC = md[i + 2];
+        let r = d[i], g = d[i + 1], b = d[i + 2];
+        const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+
+        // 1) Hair / ear-loop highlight
+        if (doHair && mH > 3) {
+          let wH = (mH / 255.0) * hc.mix;
+          if (hc.ear_loop) {
+            if (earYW <= 0.01) wH = 0;
+            else {
+              const dl = (x - (fx0 - 18 * sx)) / (32 * sx);
+              const dr = (x - (fx1 + 18 * sx)) / (32 * sx);
+              const band = Math.max(Math.exp(-dl * dl * 0.5), Math.exp(-dr * dr * 0.5));
+              wH *= Math.min(1.0, band * earYW);
+            }
+          }
+          if (wH > 0.005) {
+            const li = Math.max(0, Math.min(255, Math.round(luma))) * 3;
+            const inv = 1 - wH;
+            r = r * inv + hairLut[li] * wH;
+            g = g * inv + hairLut[li + 1] * wH;
+            b = b * inv + hairLut[li + 2] * wH;
+          }
+        }
+
+        // 2) Harmonized eyebrows (y < splitY) & lipstick minus teeth (y >= splitY)
+        if (mG > 4) {
+          if (inBrowY && browRgb && browMix > 0) {
+            const ba = (mG / 255.0) * browMix, inv = 1 - ba, f = 0.55 + 0.55 * (luma / 120.0);
+            r = r * inv + Math.min(255, browRgb[0] * f) * ba;
+            g = g * inv + Math.min(255, browRgb[1] * f) * ba;
+            b = b * inv + Math.min(255, browRgb[2] * f) * ba;
+          } else if (!inBrowY && doLip) {
+            const lr = lip.rgb, lumN = luma / 142.0;
+            const a = (mG / 255.0) * (isGloss ? 0.66 : 0.70), inv = 1 - a;
+            let tr, tg, tb;
+            if (isGloss) {
+              const f = 0.48 + 0.62 * lumN;
+              const sp = Math.pow(Math.max(0, Math.min(1, (luma - 138) / 55)), 1.3) * 48;
+              tr = Math.min(255, lr[0] * f + sp); tg = Math.min(255, lr[1] * f + sp); tb = Math.min(255, lr[2] * f + sp);
+            } else {
+              const f = 0.44 + 0.56 * lumN;
+              tr = Math.min(255, lr[0] * f); tg = Math.min(255, lr[1] * f); tb = Math.min(255, lr[2] * f);
+            }
+            r = r * inv + tr * a; g = g * inv + tg * a; b = b * inv + tb * a;
+          }
+        }
+
+        // 3) Cheek blush & nose-bridge glow (strictly gated off hair & cloth!)
+        if (doBlush && mH < 30 && mC < 30 && luma > 70) {
+          const skinG = Math.min(1, (luma - 70) / 50.0);
+          const dxL = (x - clX) / clRX, dyL = (y - clY) / clRY;
+          const dxR = (x - crX) / crRX, dyR = (y - crY) / crRY;
+          let bl = 0;
+          if (Math.abs(dxL) < 2 && Math.abs(dyL) < 2) bl += Math.exp(-(dxL * dxL + dyL * dyL) * 1.45);
+          if (Math.abs(dxR) < 2 && Math.abs(dyR) < 2) bl += Math.exp(-(dxR * dxR + dyR * dyR) * 1.45);
+          if (bl > 0.01) {
+            const ba = Math.min(0.45, bl * mood.blush_alpha * skinG), inv = 1 - ba;
+            r = r * inv + (r * 0.42 + mood.blush_rgb[0] * 0.58) * ba;
+            g = g * inv + (g * 0.42 + mood.blush_rgb[1] * 0.58) * ba;
+            b = b * inv + (b * 0.42 + mood.blush_rgb[2] * 0.58) * ba;
+          }
+          const dxN = (x - nhX) / nhRX, dyN = (y - nhY) / nhRY;
+          if (Math.abs(dxN) < 1.8 && Math.abs(dyN) < 1.8 && mood.hi_alpha > 0) {
+            const hi = Math.exp(-(dxN * dxN + dyN * dyN) * 1.6) * mood.hi_alpha * skinG * 62;
+            r = Math.min(255, r + hi); g = Math.min(255, g + hi * 0.96); b = Math.min(255, b + hi * 0.88);
+          }
+        }
+
+        // 4) Live clothing recolor
+        if (doCloth && mC > 3) {
+          const norm = Math.max(0, Math.min(1.25, (luma - cP10) / cSpan));
+          const gain = clothGainA + clothGainB * Math.pow(norm, clothBright > 155 && clothOrigDark ? 0.70 : 0.92);
+          const ca = (mC / 255.0) * clothMix, inv = 1 - ca;
+          r = r * inv + Math.min(255, cloth.rgb[0] * gain) * ca;
+          g = g * inv + Math.min(255, cloth.rgb[1] * gain) * ca;
+          b = b * inv + Math.min(255, cloth.rgb[2] * gain) * ca;
+        }
+
+        d[i] = r; d[i + 1] = g; d[i + 2] = b;
+      }
+    }
+
+    // 5) Fast bounding-box pass for subtle contact lens iris annulus tint (keeps black pupil & white catchlight!)
+    if (lens && lens.rgb && !isThumb) {
+      const lr = lens.rgb;
+      ["eye_l", "eye_r"].forEach(ek => {
+        const e = meta[ek]; if (!e || !e[2]) return;
+        const ecx = e[0] * sx, ecy = e[1] * sy, er = e[2] * sx, yt = Math.max(0, Math.floor(e[3] * sy)), yb = Math.min(h - 1, Math.ceil(e[4] * sy));
+        const x0 = Math.max(0, Math.floor(ecx - er * 1.1)), x1 = Math.min(w - 1, Math.ceil(ecx + er * 1.1));
+        for (let y = yt; y <= yb; y++) {
+          for (let x = x0; x <= x1; x++) {
+            const dist = Math.hypot(x - ecx, y - ecy) / er;
+            if (dist < 0.34 || dist > 0.92) continue;
+            const i = (y * w + x) * 4;
+            const lu = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            if (lu > 165) continue; // preserve white specular catchlight!
+            const ring = Math.min(1, (dist - 0.34) / 0.16) * Math.min(1, (0.92 - dist) / 0.18);
+            const catchProt = Math.min(1, (165 - lu) / 55.0);
+            const la = ring * catchProt * 0.48, inv = 1 - la, f = 0.45 + 0.72 * (lu / 90.0);
+            d[i] = d[i] * inv + Math.min(255, lr[0] * f) * la;
+            d[i + 1] = d[i + 1] * inv + Math.min(255, lr[1] * f) * la;
+            d[i + 2] = d[i + 2] * inv + Math.min(255, lr[2] * f) * la;
+          }
+        }
+      });
+    }
+
     ctx.putImageData(imgData, 0, 0);
-    const url = c.toDataURL("image/jpeg", isThumb ? 0.82 : 0.89);
-    cache[key] = url;
+    const url = c.toDataURL("image/jpeg", isThumb ? 0.80 : 0.89);
+    cache[ck] = url;
     return url;
-  }
-  function setActiveLook(id) {
-    if (state.compareMode && state.activeSlot === "b") state.slotB = id;
-    else state.slotA = id;
-    const prof = WAVE_PROFILES[id];
-    if (prof) targetProf = prof;
-    addRipple(0, 0, 1.05);
-    renderStage();
-    if (state.pickerOpen) renderPicker();
-    if (state.notesOpen) renderNotes();
-  }
-  function stepLook(delta) {
-    const curId = getActiveId();
-    const pool = state.outfit === "any"
-      ? DB.looks
-      : DB.looks.filter(l => l.recommended_for.includes(state.outfit));
-    const list = pool.length ? pool : DB.looks;
-    const idx = list.findIndex(l => l.id === curId);
-    const nextIdx = ((idx < 0 ? 0 : idx) + delta + list.length) % list.length;
-    pluckSilk((nextIdx / list.length), 0.36);
-    setActiveLook(list[nextIdx].id);
   }
 
   /* ==================== CRYPTO UNLOCK ==================== */
@@ -2096,409 +1533,516 @@
     const baseKey = await crypto.subtle.importKey("raw", enc.encode(passcode.trim()), "PBKDF2", false, ["deriveKey"]);
     for (const slot of lockMeta.slots) {
       try {
-        const kek = await crypto.subtle.deriveKey(
-          { name: "PBKDF2", salt: b64ToBytes(slot.salt), iterations: slot.iterations, hash: "SHA-256" },
-          baseKey,
-          { name: "AES-GCM", length: 256 },
-          false,
-          ["decrypt"]
-        );
-        const raw = await crypto.subtle.decrypt(
-          { name: "AES-GCM", iv: b64ToBytes(slot.iv) },
-          kek,
-          b64ToBytes(slot.wrapped_mck)
-        );
+        const kek = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64ToBytes(slot.salt), iterations: slot.iterations, hash: "SHA-256" }, baseKey, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        const raw = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(slot.iv) }, kek, b64ToBytes(slot.wrapped_mck));
         return new Uint8Array(raw);
       } catch (_) {}
     }
     throw new Error("BAD_PIN");
   }
-
   async function unlockVault(rawBytes, lockMeta) {
     const key = await crypto.subtle.importKey("raw", rawBytes, { name: "AES-GCM" }, false, ["decrypt"]);
     const dbRes = await fetch("vault/" + lockMeta.db.file);
     const dbPlain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(lockMeta.db.iv) }, key, await dbRes.arrayBuffer());
     DB = JSON.parse(new TextDecoder().decode(dbPlain));
-    const entries = Object.entries(DB.images_manifest || {});
-    await Promise.all(entries.map(async ([name, info]) => {
+    await Promise.all(Object.entries(DB.images_manifest || {}).map(async ([name, info]) => {
       const r = await fetch("vault/" + info.file);
       const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(info.iv) }, key, await r.arrayBuffer());
-      const mime = name.toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg";
-      IMG_URLS[name] = URL.createObjectURL(new Blob([plain], { type: mime }));
+      IMG_URLS[name] = URL.createObjectURL(new Blob([plain], { type: name.toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg" }));
     }));
   }
 
-  /* ==================== RENDER STAGE & OVERLAYS ==================== */
+  /* ==================== RENDER STAGE, SINGLE-LINE CUSTOMIZER & OVERLAYS ==================== */
   function swapImage(el, src, alt) {
     if (el.getAttribute("src") === src) return;
     el.classList.add("swapping");
-    setTimeout(() => {
-      el.src = src;
-      el.alt = alt;
-      el.classList.remove("swapping");
-    }, 110);
+    setTimeout(() => { el.src = src; el.alt = alt; el.classList.remove("swapping"); }, 95);
   }
-
-  function applySlotPortrait(slotKey, look, colorId) {
+  function applySlot(slotKey, look, recipe, tryonItem) {
+    const slotEl = document.getElementById(slotKey === "b" ? "slot-b" : "slot-a");
     const imgEl = document.getElementById(slotKey === "b" ? "img-b" : "img-a");
     const seq = slotKey === "b" ? (++stageSeqB) : (++stageSeqA);
+    if (tryonItem && tryonItem.dataUrl) {
+      slotEl.classList.toggle("is-fullbody", tryonItem.mode === "full");
+      swapImage(imgEl, tryonItem.dataUrl, tryonItem.title || "试穿效果");
+      return;
+    }
+    slotEl.classList.remove("is-fullbody");
     const rawUrl = imgSrc(look.image);
-    const isBrown = Boolean(look.is_brown_base);
-    const untouched = !look.hair_mask || (colorId === "natural" && !isBrown) || (colorId === "honey_tea" && isBrown);
-    if (untouched) {
-      swapImage(imgEl, rawUrl, look.name);
-      return;
-    }
-    const cached = dyeCache[look.id + ":" + colorId];
-    if (cached) {
-      swapImage(imgEl, cached, look.name);
-      return;
-    }
+    if (isRecipeNeutral(look, recipe)) { swapImage(imgEl, rawUrl, look.name); return; }
+    const cached = composeCache[recipeKey(look.id, recipe, false)];
+    if (cached) { swapImage(imgEl, cached, look.name); return; }
     if (!imgEl.getAttribute("src")) imgEl.src = rawUrl;
-    renderDyedUrl(look, colorId, false).then(url => {
+    composePortrait(look, recipe, false).then(url => {
       if ((slotKey === "b" ? stageSeqB : stageSeqA) !== seq) return;
-      imgEl.src = url;
-      imgEl.alt = look.name;
-    }).catch(() => {
-      if ((slotKey === "b" ? stageSeqB : stageSeqA) === seq) imgEl.src = rawUrl;
-    });
+      imgEl.src = url; imgEl.alt = look.name;
+    }).catch(() => { if ((slotKey === "b" ? stageSeqB : stageSeqA) === seq) imgEl.src = rawUrl; });
+  }
+
+  function renderCustomizerBar() {
+    const r = getActiveRecipe();
+    document.querySelectorAll("#cust-tabs .cust-tab").forEach(b => b.classList.toggle("active", b.getAttribute("data-ctab") === state.custTab));
+    const opts = document.getElementById("cust-opts");
+    if (state.custTab === "hair") {
+      const hc = findById(DB.hair_colors, r.hair);
+      opts.innerHTML = (DB.hair_colors || []).map(x =>
+        `<button class="sw-btn ${x.ear_loop ? "earloop" : ""} ${x.id === r.hair ? "active" : ""}" data-hair="${x.id}" style="--sw:${x.swatch_hex};" title="${x.name}" aria-label="${x.name}"></button>`
+      ).join("") + `<span class="cust-name">${hc ? hc.name : ""}</span>`;
+      opts.querySelectorAll("[data-hair]").forEach(btn => btn.onclick = () => {
+        r.hair = btn.getAttribute("data-hair");
+        clearActiveTryon(); pluckSilk(0.38, 0.25); renderStage();
+      });
+    } else if (state.custTab === "mood") {
+      opts.innerHTML = (DB.makeup_moods || []).map(m =>
+        `<button class="cust-word ${m.id === r.mood ? "active" : ""}" data-mood="${m.id}">${m.name}</button>`
+      ).join("") + '<span class="cust-sep"></span><span class="cust-name" style="margin-left:0;color:var(--ivory-dim);">瞳</span>' +
+      (DB.contact_lenses || []).map(ln =>
+        `<button class="cust-word ${ln.id === r.lens ? "active" : ""}" data-lens="${ln.id}">${ln.name}</button>`
+      ).join("");
+      opts.querySelectorAll("[data-mood]").forEach(btn => btn.onclick = () => {
+        const mid = btn.getAttribute("data-mood");
+        const mo = findById(DB.makeup_moods, mid);
+        r.mood = mid;
+        if (mo && mo.default_lip) r.lip = mo.default_lip;
+        clearActiveTryon(); pluckSilk(0.46, 0.28); renderStage();
+      });
+      opts.querySelectorAll("[data-lens]").forEach(btn => btn.onclick = () => {
+        r.lens = btn.getAttribute("data-lens");
+        clearActiveTryon(); pluckSilk(0.62, 0.26); renderStage();
+      });
+    } else if (state.custTab === "lip") {
+      const lp = findById(DB.lip_shades, r.lip);
+      opts.innerHTML = (DB.lip_shades || []).map(x =>
+        `<button class="sw-btn ${x.id === r.lip ? "active" : ""}" data-lip="${x.id}" style="--sw:${x.hex};" title="${x.name}" aria-label="${x.name}"></button>`
+      ).join("") + `<span class="cust-name">${lp ? lp.name : ""}</span><span class="cust-sep"></span>` +
+      `<button class="cust-word ${r.finish === "matte" ? "active" : ""}" data-fin="matte">丝绒</button>` +
+      `<button class="cust-word ${r.finish === "gloss" ? "active" : ""}" data-fin="gloss">水光</button>`;
+      opts.querySelectorAll("[data-lip]").forEach(btn => btn.onclick = () => {
+        r.lip = btn.getAttribute("data-lip"); clearActiveTryon(); pluckSilk(0.54, 0.24); renderStage();
+      });
+      opts.querySelectorAll("[data-fin]").forEach(btn => btn.onclick = () => {
+        r.finish = btn.getAttribute("data-fin"); clearActiveTryon(); pluckSilk(0.7, 0.22); renderStage();
+      });
+    } else {
+      const cl = findById(DB.cloth_colors, r.cloth);
+      opts.innerHTML = (DB.cloth_colors || []).map(x =>
+        `<button class="sw-btn ${x.id === r.cloth ? "active" : ""}" data-cloth="${x.id}" style="--sw:${x.hex};" title="${x.name}" aria-label="${x.name}"></button>`
+      ).join("") + `<span class="cust-name">${cl ? cl.name : ""}</span>`;
+      opts.querySelectorAll("[data-cloth]").forEach(btn => btn.onclick = () => {
+        r.cloth = btn.getAttribute("data-cloth"); clearActiveTryon(); pluckSilk(0.4, 0.34); renderStage();
+      });
+    }
+  }
+  function clearActiveTryon() {
+    if (activeSlotKey() === "b") state.tryonB = null; else state.tryonA = null;
   }
 
   function renderStage() {
-    const lookA = findLook(state.slotA);
-    const lookB = findLook(state.slotB);
-    const activeLook = (state.compareMode && state.activeSlot === "b") ? lookB : lookA;
-    const activeColorId = getActiveColorId();
-    const activeColor = findColor(activeColorId);
+    const lookA = findLook(state.slotA), lookB = findLook(state.slotB);
+    const activeLook = activeSlotKey() === "b" ? lookB : lookA;
+    const activeTry = getActiveTryon();
     const total = DB.looks.length;
     targetProf = WAVE_PROFILES[activeLook.id] || WAVE_PROFILES.studio_13;
 
     const stage = document.getElementById("portrait-stage");
     stage.classList.toggle("compare-mode", state.compareMode);
+    document.getElementById("slot-a").classList.toggle("targeting", state.compareMode && state.activeSlot === "a");
+    document.getElementById("slot-b").classList.toggle("targeting", state.compareMode && state.activeSlot === "b");
+    document.getElementById("slot-b").style.display = state.compareMode ? "flex" : "none";
 
-    const slotAEl = document.getElementById("slot-a");
-    const slotBEl = document.getElementById("slot-b");
-    slotAEl.classList.toggle("targeting", state.compareMode && state.activeSlot === "a");
-    slotBEl.classList.toggle("targeting", state.compareMode && state.activeSlot === "b");
-    slotBEl.style.display = state.compareMode ? "flex" : "none";
+    const hcA = findById(DB.hair_colors, state.recipeA.hair), hcB = findById(DB.hair_colors, state.recipeB.hair);
+    document.getElementById("cap-a-txt").textContent = "A · " + (state.tryonA ? state.tryonA.title : (lookA.name + " · " + (hcA ? hcA.name : "")));
+    document.getElementById("cap-b-txt").textContent = "B · " + (state.tryonB ? state.tryonB.title : (lookB.name + " · " + (hcB ? hcB.name : "")));
 
-    const cA = findColor(state.colorA);
-    const cB = findColor(state.colorB);
-    document.getElementById("cap-a-txt").textContent = "A · " + lookA.name + " · " + (cA ? cA.name : "");
-    document.getElementById("cap-b-txt").textContent = "B · " + lookB.name + " · " + (cB ? cB.name : "");
+    applySlot("a", lookA, state.recipeA, state.tryonA);
+    if (state.compareMode) applySlot("b", lookB, state.recipeB, state.tryonB);
 
-    applySlotPortrait("a", lookA, state.colorA);
-    if (state.compareMode) applySlotPortrait("b", lookB, state.colorB);
-
-    const heroTitle = activeLook.hero_en || activeLook.en_name || activeLook.name;
-    document.getElementById("brand-sub").textContent =
-      activeLook.code + " · " + heroTitle.toUpperCase();
-
+    const heroTitle = activeTry ? "Virtual Try-On" : (activeLook.hero_en || activeLook.name);
+    document.getElementById("brand-sub").textContent = activeTry ? "TRY-ON · " + activeTry.title : (activeLook.code + " · " + heroTitle.toUpperCase());
     const shortStruct = (activeLook.structure_line || "").split(" · ").slice(0, 2).join(" · ");
-    document.getElementById("hero-eyebrow").innerHTML =
-      `<span class="idx">${activeLook.code}</span>${activeLook.name}<span class="sep">—</span>${shortStruct}`;
+    document.getElementById("hero-eyebrow").innerHTML = activeTry
+      ? `<span class="idx">AI</span>${activeTry.title}<span class="sep">—</span>已存入试衣架`
+      : `<span class="idx">${activeLook.code}</span>${activeLook.name}<span class="sep">—</span>${shortStruct}`;
 
     const heroEl = document.getElementById("hero-en");
     if (heroEl.textContent !== heroTitle) {
-      heroEl.classList.add("swapping");
-      setTimeout(() => {
-        heroEl.textContent = heroTitle;
-        heroEl.classList.remove("swapping");
-      }, 90);
+      heroEl.classList.add("swapping"); setTimeout(() => { heroEl.textContent = heroTitle; heroEl.classList.remove("swapping"); }, 90);
     }
+    document.getElementById("hero-swatches").innerHTML = activeLook.swatches.slice(0, 4).map(sw => `<i style="background:${sw.hex};"></i>`).join("");
 
-    document.getElementById("hero-swatches").innerHTML = activeLook.swatches.slice(0, 4).map(sw =>
-      `<i style="background:${sw.hex};"></i>`
-    ).join("");
-
-    // Vertical hairline tick indicators
     const ticks = document.getElementById("tick-bars");
-    ticks.innerHTML = DB.looks.map(lk =>
-      `<button class="tick-btn ${lk.id === activeLook.id ? "active" : ""}" data-tick="${lk.id}" aria-label="${lk.name}"><i></i></button>`
-    ).join("");
-    ticks.querySelectorAll("[data-tick]").forEach(btn => {
-      btn.onclick = () => {
-        const lid = btn.getAttribute("data-tick");
-        pluckSilk((Number(lid.slice(-2)) || 1) / total, 0.4);
-        setActiveLook(lid);
-      };
+    ticks.innerHTML = DB.looks.map(lk => `<button class="tick-btn ${!activeTry && lk.id === activeLook.id ? "active" : ""}" data-tick="${lk.id}" aria-label="${lk.name}"><i></i></button>`).join("");
+    ticks.querySelectorAll("[data-tick]").forEach(btn => btn.onclick = () => {
+      clearActiveTryon(); setActiveLook(btn.getAttribute("data-tick")); pluckSilk(0.45, 0.36);
     });
-
-    // Main stage borderless hair color dots
-    const dyeDots = document.getElementById("stage-dye-dots");
-    dyeDots.innerHTML = (DB.hair_colors || []).map(hc =>
-      `<button class="dye-dot-btn ${hc.id === activeColorId ? "active" : ""}" data-dye="${hc.id}" style="--sw:${hc.swatch_hex};" title="${hc.name}" aria-label="发色：${hc.name}"></button>`
-    ).join("");
-    dyeDots.querySelectorAll("[data-dye]").forEach(btn => {
-      btn.onclick = () => {
-        const cid = btn.getAttribute("data-dye");
-        pluckSilk(0.42, 0.25);
-        setActiveColor(cid);
-      };
-    });
-    document.getElementById("stage-dye-name").textContent = activeColor ? activeColor.name : "";
-
     document.getElementById("tick-count").textContent = activeLook.code + " / " + total;
     document.getElementById("btn-compare").classList.toggle("active", state.compareMode);
     document.getElementById("btn-compare").textContent = state.compareMode ? "单镜" : "双镜";
+    renderCustomizerBar();
+  }
+  function setActiveLook(id) {
+    if (activeSlotKey() === "b") { state.slotB = id; state.tryonB = null; } else { state.slotA = id; state.tryonA = null; }
+    if (WAVE_PROFILES[id]) targetProf = WAVE_PROFILES[id];
+    addRipple(0, 0, 1.05); renderStage();
+    if (state.activeOverlay === "picker") renderPicker();
+    if (state.activeOverlay === "notes") renderNotes();
+  }
+  function stepLook(delta) {
+    const pool = state.outfit === "any" ? DB.looks : DB.looks.filter(l => l.recommended_for.includes(state.outfit));
+    const list = pool.length ? pool : DB.looks;
+    const idx = list.findIndex(l => l.id === getActiveId());
+    const nextIdx = ((idx < 0 ? 0 : idx) + delta + list.length) % list.length;
+    pluckSilk(nextIdx / list.length, 0.36); setActiveLook(list[nextIdx].id);
   }
 
   function renderPicker() {
-    const curOutfit = DB.outfits.find(o => o.id === state.outfit) || DB.outfits[0];
-    document.getElementById("collar-tip").textContent = curOutfit.tip;
+    const r = getActiveRecipe();
+    const curOutfit = findById(DB.outfits, state.outfit);
+    document.getElementById("collar-tip").textContent = curOutfit ? curOutfit.tip : "";
     document.getElementById("picker-archive-label").textContent = "ARCHIVE · " + DB.looks.length + " PORTRAITS";
 
     const strip = document.getElementById("collar-strip");
-    strip.innerHTML = DB.outfits.map(o =>
-      `<button class="collar-btn ${state.outfit === o.id ? "active" : ""}" data-outfit="${o.id}">${o.label}</button>`
-    ).join("");
-    strip.querySelectorAll("[data-outfit]").forEach(btn => {
-      btn.onclick = () => {
-        state.outfit = btn.getAttribute("data-outfit");
-        pluckSilk(0.32, 0.28);
-        renderPicker();
-      };
-    });
+    strip.innerHTML = DB.outfits.map(o => `<button class="collar-btn ${state.outfit === o.id ? "active" : ""}" data-outfit="${o.id}">${o.label}</button>`).join("");
+    strip.querySelectorAll("[data-outfit]").forEach(btn => btn.onclick = () => { state.outfit = btn.getAttribute("data-outfit"); pluckSilk(0.32, 0.28); renderPicker(); });
 
-    const activeColorId = getActiveColorId();
     const dStrip = document.getElementById("picker-dye-strip");
-    dStrip.innerHTML = '<span class="dye-lbl" style="margin-right:4px;">发色</span>' + (DB.hair_colors || []).map(hc =>
-      `<button class="dye-strip-btn ${hc.id === activeColorId ? "active" : ""}" data-pdye="${hc.id}"><i style="background:${hc.swatch_hex};"></i>${hc.name}</button>`
+    dStrip.innerHTML = '<span class="cust-name" style="color:var(--ivory-dim);margin-left:0;">发色</span>' + (DB.hair_colors || []).map(hc =>
+      `<button class="dye-strip-btn ${hc.ear_loop ? "earloop" : ""} ${hc.id === r.hair ? "active" : ""}" data-pdye="${hc.id}" style="--sw:${hc.swatch_hex};"><i></i>${hc.name}</button>`
     ).join("");
-    dStrip.querySelectorAll("[data-pdye]").forEach(btn => {
-      btn.onclick = () => {
-        const cid = btn.getAttribute("data-pdye");
-        pluckSilk(0.5, 0.24);
-        setActiveColor(cid);
-      };
+    dStrip.querySelectorAll("[data-pdye]").forEach(btn => btn.onclick = () => {
+      r.hair = btn.getAttribute("data-pdye"); clearActiveTryon(); pluckSilk(0.5, 0.24); renderStage(); renderPicker();
     });
 
-    const activeId = getActiveId();
-    const grid = document.getElementById("film-grid");
-    const mySeq = ++pickerSeq;
+    const activeId = getActiveId(), grid = document.getElementById("film-grid"), mySeq = ++pickerSeq;
+    const thumbRecipe = { hair: r.hair, mood: "clean_bare", lens: "native", lip: "original", finish: "matte", cloth: "original" };
     grid.innerHTML = DB.looks.map(lk => {
       const isRec = state.outfit !== "any" && lk.recommended_for.includes(state.outfit);
       const isDim = state.outfit !== "any" && !isRec;
-      const thumbReady = thumbCache[lk.id + ":" + activeColorId] || imgSrc(lk.image);
-      return `
-        <button class="film-item ${lk.id === activeId ? "active" : ""} ${isDim ? "dimmed" : ""}" data-pick="${lk.id}">
-          <div class="film-img-wrap">
-            <img id="pimg-${lk.id}" src="${thumbReady}" alt="${lk.name}">
-          </div>
-          <div class="film-meta">
-            <span class="film-idx">${lk.code}</span>
-            <span class="film-name">${lk.name}</span>
-            ${isRec ? '<i class="film-rec-dot" aria-label="推荐"></i>' : ""}
-          </div>
-        </button>
-      `;
+      const tr = thumbCache[recipeKey(lk.id, thumbRecipe, true)] || imgSrc(lk.image);
+      return `<button class="film-item ${lk.id === activeId ? "active" : ""} ${isDim ? "dimmed" : ""}" data-pick="${lk.id}">
+        <div class="film-img-wrap"><img id="pimg-${lk.id}" src="${tr}" alt="${lk.name}"></div>
+        <div class="film-meta"><span class="film-idx">${lk.code}</span><span class="film-name">${lk.name}</span>${isRec ? '<i class="film-rec-dot"></i>' : ""}</div>
+      </button>`;
     }).join("");
-
-    // Live-recolor contact sheet thumbnails to match active salon hair color
     DB.looks.forEach(lk => {
-      const isBrown = Boolean(lk.is_brown_base);
-      const untouched = !lk.hair_mask || (activeColorId === "natural" && !isBrown) || (activeColorId === "honey_tea" && isBrown);
-      if (untouched || thumbCache[lk.id + ":" + activeColorId]) return;
-      renderDyedUrl(lk, activeColorId, true).then(url => {
-        if (mySeq !== pickerSeq) return;
-        const el = document.getElementById("pimg-" + lk.id);
-        if (el) el.src = url;
-      }).catch(() => {});
+      if (isRecipeNeutral(lk, thumbRecipe) || thumbCache[recipeKey(lk.id, thumbRecipe, true)]) return;
+      composePortrait(lk, thumbRecipe, true).then(url => { if (mySeq !== pickerSeq) return; const el = document.getElementById("pimg-" + lk.id); if (el) el.src = url; }).catch(() => {});
     });
-
-    grid.querySelectorAll("[data-pick]").forEach(btn => {
-      btn.onclick = () => {
-        const lid = btn.getAttribute("data-pick");
-        pluckSilk((Number(lid.slice(-2)) || 1) / DB.looks.length, 0.25);
-        setActiveLook(lid);
-        closeOverlays();
-      };
-    });
+    grid.querySelectorAll("[data-pick]").forEach(btn => btn.onclick = () => { setActiveLook(btn.getAttribute("data-pick")); setOverlay(null); });
   }
 
   function renderNotes() {
-    const lk = findLook(getActiveId());
-    const hc = findColor(getActiveColorId());
-    const toneObj = DB.color_tones.find(t => t.id === state.tone) || DB.color_tones[0];
+    const lk = findLook(getActiveId()), r = getActiveRecipe();
+    const hc = findById(DB.hair_colors, r.hair), mood = findById(DB.makeup_moods, r.mood);
+    const lens = findById(DB.contact_lenses, r.lens), lip = findById(DB.lip_shades, r.lip);
+    const cloth = findById(DB.cloth_colors, r.cloth), toneObj = findById(DB.color_tones, state.tone);
 
     document.getElementById("notes-idx").textContent = lk.code + " // " + (lk.arch_tag || "STYLE") + (hc ? " · " + hc.name : "");
-    document.getElementById("notes-hero-en").textContent = lk.hero_en || lk.en_name || "";
+    document.getElementById("notes-hero-en").textContent = lk.hero_en || lk.name;
     document.getElementById("notes-cn").textContent = lk.name;
     document.getElementById("notes-struct").textContent = lk.structure_line;
-
     const dots = lk.swatches.map(s => `<span class="sw-dot" style="width:7px;height:7px;background:${s.hex};"></span>`).join("");
 
-    const acc = (key, titleHtml, innerHtml) => {
-      const open = state.openAcc === key;
-      return `
-        <div class="acc-item ${open ? "open" : ""}">
-          <button class="acc-btn" data-acc="${key}">
-            <span class="acc-left"><span class="acc-num">${key}</span>${titleHtml}</span>
-            <span class="acc-sign">${open ? "−" : "+"}</span>
-          </button>
-          <div class="acc-body">${innerHtml}</div>
-        </div>
-      `;
-    };
-
-    const dyeNoteHtml = hc
-      ? `<div style="display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(239,233,220,0.08);font-size:12px;color:#fff;">
-           <span class="sw-dot" style="background:${hc.swatch_hex};"></span><span>当前发色：${hc.name}（${hc.en}）</span>
-         </div>
-         <p class="accent-line">${hc.tip}</p>`
-      : "";
-
+    const acc = (k, title, body) => `<div class="acc-item ${state.openAcc === k ? "open" : ""}"><button class="acc-btn" data-acc="${k}"><span class="acc-left"><span class="acc-num">${k}</span>${title}</span><span class="acc-sign">${state.openAcc === k ? "−" : "+"}</span></button><div class="acc-body">${body}</div></div>`;
     const box = document.getElementById("notes-accordions");
     box.innerHTML =
-      acc("01", "发型结构与轮廓修饰",
-        `<p class="acc-p">${lk.hair_detail}</p>
-         <p class="accent-line">${lk.contour_point}</p>`) +
-      acc("02", `配套妆容色卡与发色呼应 <span style="display:inline-flex;gap:4px;align-items:center;">${dots}</span>`,
-        `<div style="font-size:14px;color:#fff;margin-bottom:4px;letter-spacing:0.08em;">${lk.makeup_name}</div>
-         <div class="swatch-grid">
-           ${lk.swatches.map(s => `<div class="swatch-it"><span class="sw-dot" style="background:${s.hex};"></span><span>${s.label}</span></div>`).join("")}
-         </div>
-         <p class="acc-p"><strong>底妆：</strong>${lk.makeup_steps.base}</p>
-         <p class="acc-p"><strong>眼眉：</strong>${lk.makeup_steps.eye}</p>
-         <p class="acc-p"><strong>腮红：</strong>${lk.makeup_steps.blush}</p>
-         <p class="acc-p"><strong>唇妆：</strong>${lk.makeup_steps.lip}</p>
-         ${dyeNoteHtml}
-         <div class="tone-row">
-           ${DB.color_tones.map(t => `<button class="tone-btn ${state.tone === t.id ? "active" : ""}" data-tone="${t.id}">${t.label}</button>`).join("")}
-         </div>
-         <p class="accent-line">${toneObj.tip}</p>`) +
-      acc("03", "理发师修剪沟通参数",
-        `<p class="acc-p">${lk.salon_spec}${hc ? " / 染发参考：" + hc.name + "（" + hc.en + "）" : ""}</p>
-         <button class="copy-link" id="btn-copy-spec">复制参数 ↗</button>`);
+      acc("01", "发型结构与轮廓修饰", `<p class="acc-p">${lk.hair_detail}</p><p class="accent-line">${lk.contour_point}</p>`) +
+      acc("02", `当前搭配与妆容色卡 <span style="display:inline-flex;gap:4px;align-items:center;">${dots}</span>`,
+        `<p class="acc-p"><strong>当前组合：</strong>${hc.name} / ${mood.name} / ${lens.name}瞳 / ${lip.name}（${r.finish === "gloss" ? "水光" : "丝绒"}） / 衣色${cloth.name}</p>
+         <div class="swatch-grid">${lk.swatches.map(s => `<div class="swatch-it"><span class="sw-dot" style="background:${s.hex};"></span><span>${s.label}</span></div>`).join("")}</div>
+         <p class="accent-line">${hc.tip}</p>
+         <p class="accent-line">${mood.tip}</p>
+         <div class="tone-row">${DB.color_tones.map(t => `<button class="tone-btn ${state.tone === t.id ? "active" : ""}" data-tone="${t.id}">${t.label}</button>`).join("")}</div>
+         <p class="acc-p" style="margin-top:6px;">${toneObj.tip}</p>`) +
+      acc("03", "理发师修剪与染发沟通参数", `<p class="acc-p">${lk.salon_spec} / 染发色卡：${hc.name}（${hc.en}）</p><button class="copy-link" id="btn-copy-spec">复制参数 ↗</button>`);
 
-    box.querySelectorAll("[data-acc]").forEach(btn => {
-      btn.onclick = () => {
-        const k = btn.getAttribute("data-acc");
-        state.openAcc = state.openAcc === k ? null : k;
-        pluckSilk(0.45, 0.3);
-        renderNotes();
-      };
-    });
-    box.querySelectorAll("[data-tone]").forEach(btn => {
-      btn.onclick = () => {
-        state.tone = btn.getAttribute("data-tone");
-        pluckSilk(0.62, 0.35);
-        renderNotes();
-      };
-    });
+    box.querySelectorAll("[data-acc]").forEach(btn => btn.onclick = () => { const k = btn.getAttribute("data-acc"); state.openAcc = state.openAcc === k ? null : k; renderNotes(); });
+    box.querySelectorAll("[data-tone]").forEach(btn => btn.onclick = () => { state.tone = btn.getAttribute("data-tone"); renderNotes(); });
     const cp = document.getElementById("btn-copy-spec");
     if (cp) cp.onclick = () => {
-      const text = lk.name + " (" + (lk.hero_en || lk.code) + (hc ? " / " + hc.name : "") + ") — " + lk.salon_spec;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("已复制修剪与发色参数"));
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
-        showToast("已复制修剪与发色参数");
-      }
+      const txt = lk.name + " / " + hc.name + " / " + mood.name + " / " + lip.name + (r.finish === "gloss" ? "水光" : "丝绒") + " — " + lk.salon_spec;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast("已复制全套参数"));
+      else { const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); showToast("已复制全套参数"); }
     };
   }
 
-  function openPicker() {
-    state.notesOpen = false;
-    state.pickerOpen = true;
-    document.body.classList.remove("notes-open");
-    document.body.classList.add("picker-open");
-    document.getElementById("overlay-notes").classList.remove("open");
-    document.getElementById("overlay-notes").setAttribute("aria-hidden", "true");
-    document.getElementById("overlay-picker").classList.add("open");
-    document.getElementById("overlay-picker").setAttribute("aria-hidden", "false");
-    renderPicker();
+  /* ==================== VIRTUAL TRY-ON (试新衣) ==================== */
+  function resizeFileToJpegB64(file, maxDim) {
+    return new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onerror = rej;
+      fr.onload = () => {
+        const im = new Image();
+        im.onerror = rej;
+        im.onload = () => {
+          const s = Math.min(1, maxDim / Math.max(im.width, im.height));
+          const cw = Math.round(im.width * s), ch = Math.round(im.height * s);
+          const cv = document.createElement("canvas"); cv.width = cw; cv.height = ch;
+          cv.getContext("2d").drawImage(im, 0, 0, cw, ch);
+          res(cv.toDataURL("image/jpeg", 0.86));
+        };
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
   }
-  function openNotes() {
-    state.pickerOpen = false;
-    state.notesOpen = true;
-    state.openAcc = null;
-    document.body.classList.remove("picker-open");
-    document.body.classList.add("notes-open");
-    document.getElementById("overlay-picker").classList.remove("open");
-    document.getElementById("overlay-picker").setAttribute("aria-hidden", "true");
-    document.getElementById("overlay-notes").classList.add("open");
-    document.getElementById("overlay-notes").setAttribute("aria-hidden", "false");
-    renderNotes();
+  async function imageSrcToJpegB64(src, maxDim) {
+    const im = await loadImageEl(src);
+    const s = Math.min(1, maxDim / Math.max(im.naturalWidth || 750, im.naturalHeight || 1000));
+    const cw = Math.round((im.naturalWidth || 750) * s), ch = Math.round((im.naturalHeight || 1000) * s);
+    const cv = document.createElement("canvas"); cv.width = cw; cv.height = ch;
+    cv.getContext("2d").drawImage(im, 0, 0, cw, ch);
+    return cv.toDataURL("image/jpeg", 0.88);
   }
-  function closeOverlays() {
-    state.pickerOpen = false;
-    state.notesOpen = false;
-    document.body.classList.remove("picker-open", "notes-open");
-    document.getElementById("overlay-picker").classList.remove("open");
-    document.getElementById("overlay-picker").setAttribute("aria-hidden", "true");
-    document.getElementById("overlay-notes").classList.remove("open");
-    document.getElementById("overlay-notes").setAttribute("aria-hidden", "true");
+  function bindUpload(inputId, slotId, prevId, field, emptyTitle, emptySub) {
+    const inp = document.getElementById(inputId), slot = document.getElementById(slotId), prev = document.getElementById(prevId);
+    inp.addEventListener("change", async () => {
+      const f = inp.files && inp.files[0]; if (!f) return;
+      try {
+        const b64 = await resizeFileToJpegB64(f, 1024);
+        state[field] = b64; slot.classList.add("filled");
+        prev.innerHTML = `<img src="${b64}" alt="upload"><button type="button" class="upload-clear" data-clr="${field}">清除</button>`;
+        prev.querySelector("[data-clr]").onclick = e => {
+          e.preventDefault(); e.stopPropagation(); inp.value = ""; state[field] = null; slot.classList.remove("filled");
+          prev.innerHTML = `<div class="upload-hint">${emptyTitle}</div><div class="upload-sub">${emptySub}</div>`;
+        };
+      } catch (_) { showToast("图片读取失败，请重试"); }
+    });
+  }
+  bindUpload("file-top", "slot-up-top", "prev-top", "topFileB64", "点击上传上衣 / 裙装截图", "TAOBAO · JD · PHOTO");
+  bindUpload("file-bot", "slot-up-bot", "prev-bot", "botFileB64", "（可选）上传裤子 / 半裙截图", "OPTIONAL BOTTOM");
+
+  document.getElementById("tryon-mode-half").onclick = () => {
+    state.tryonMode = "half";
+    document.getElementById("tryon-mode-half").classList.add("active");
+    document.getElementById("tryon-mode-full").classList.remove("active");
+  };
+  document.getElementById("tryon-mode-full").onclick = () => {
+    state.tryonMode = "full";
+    document.getElementById("tryon-mode-full").classList.add("active");
+    document.getElementById("tryon-mode-half").classList.remove("active");
+  };
+  document.getElementById("btn-run-tryon").onclick = async () => {
+    const stEl = document.getElementById("tryon-status"), btn = document.getElementById("btn-run-tryon");
+    if (!state.topFileB64 && !state.botFileB64) { stEl.className = "tryon-status err"; stEl.textContent = "请至少上传一张上衣或裤子截图"; return; }
+    if (!DB.tryon_relay || !DB.tryon_relay.url) { stEl.className = "tryon-status err"; stEl.textContent = "中转服务未配置"; return; }
+    btn.disabled = true; stEl.className = "tryon-status"; stEl.textContent = "正在通过加密通道试穿，约需 15–30 秒…";
+    try {
+      const lk = findLook(getActiveId()), r = getActiveRecipe();
+      const hc = findById(DB.hair_colors, r.hair), lp = findById(DB.lip_shades, r.lip);
+      const curStageSrc = document.getElementById("img-a").getAttribute("src") || imgSrc(lk.image);
+      const baseSrc = (state.tryonMode === "full" && DB.fullbody_image) ? imgSrc(DB.fullbody_image) : curStageSrc;
+      const baseB64 = await imageSrcToJpegB64(baseSrc, 1024);
+      const hairRefB64 = state.tryonMode === "full" ? await imageSrcToJpegB64(curStageSrc, 768) : null;
+
+      const resp = await fetch(DB.tryon_relay.url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Atelier-Token": DB.tryon_relay.token },
+        body: JSON.stringify({
+          mode: state.tryonMode,
+          base_b64: baseB64,
+          hair_ref_b64: hairRefB64,
+          top_b64: state.topFileB64,
+          bottom_b64: state.botFileB64,
+          hair_name: lk.name,
+          hair_color_name: hc ? hc.name : "",
+          lip_name: lp ? lp.name : "",
+          notes: document.getElementById("tryon-notes").value || ""
+        })
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.ok || !data.image_b64) throw new Error(data.error || "生成失败");
+      const outUrl = "data:" + (data.mime || "image/jpeg") + ";base64," + data.image_b64;
+      const item = {
+        id: "tryon_" + Date.now(),
+        kind: "tryon",
+        mode: state.tryonMode,
+        title: (state.tryonMode === "full" ? "全身试穿" : "半身试穿") + " · " + lk.name,
+        subtitle: (hc ? hc.name : "") + (lp ? " · " + lp.name : ""),
+        lookId: lk.id,
+        recipe: { ...r },
+        dataUrl: outUrl,
+        ts: Date.now()
+      };
+      await rackPut(item);
+      if (activeSlotKey() === "b") state.tryonB = item; else state.tryonA = item;
+      stEl.textContent = "试穿完成，已自动存入试衣架";
+      renderStage();
+      setOverlay(null);
+      showToast("新衣已穿好并存入试衣架");
+    } catch (e) {
+      stEl.className = "tryon-status err";
+      stEl.textContent = "试穿失败：" + (e.message || "网络异常");
+    } finally { btn.disabled = false; }
+  };
+
+  /* ==================== FITTING RACK (试衣架) ==================== */
+  async function renderRack() {
+    await rackLoadAll();
+    document.getElementById("rack-count-label").textContent = state.rackItems.length + " SAVED ITEMS · 本地私密存储";
+    const box = document.getElementById("rack-container");
+    if (!state.rackItems.length) {
+      box.innerHTML = '<div class="rack-empty">试衣架还是空的。<br>在主画面点「收藏」存下喜欢的发色妆容，或点右上角「试新衣」上传淘宝/京东截图试穿。</div>';
+      return;
+    }
+    box.innerHTML = '<div class="rack-grid">' + state.rackItems.map(it =>
+      `<div class="rack-item">
+        <img src="${it.dataUrl}" alt="${it.title}" data-wear="${it.id}">
+        <div class="rack-title">${it.title}</div>
+        <div class="rack-sub">${it.subtitle || ""}</div>
+        <div class="rack-acts">
+          <button data-wear="${it.id}">试穿</button>
+          <button data-cmp="${it.id}">双镜对比</button>
+          <button data-del="${it.id}">删除</button>
+        </div>
+      </div>`
+    ).join("") + "</div>";
+    box.querySelectorAll("[data-wear]").forEach(btn => btn.onclick = () => {
+      const it = state.rackItems.find(x => x.id === btn.getAttribute("data-wear")); if (!it) return;
+      if (it.kind === "tryon") { if (activeSlotKey() === "b") state.tryonB = it; else state.tryonA = it; }
+      else { clearActiveTryon(); if (activeSlotKey() === "b") { state.slotB = it.lookId; state.recipeB = { ...it.recipe }; } else { state.slotA = it.lookId; state.recipeA = { ...it.recipe }; } }
+      renderStage(); setOverlay(null);
+    });
+    box.querySelectorAll("[data-cmp]").forEach(btn => btn.onclick = () => {
+      const it = state.rackItems.find(x => x.id === btn.getAttribute("data-cmp")); if (!it) return;
+      state.compareMode = true; state.activeSlot = "b";
+      if (it.kind === "tryon") state.tryonB = it;
+      else { state.tryonB = null; state.slotB = it.lookId; state.recipeB = { ...it.recipe }; }
+      renderStage(); setOverlay(null);
+    });
+    box.querySelectorAll("[data-del]").forEach(btn => btn.onclick = async () => { await rackDelete(btn.getAttribute("data-del")); renderRack(); });
   }
 
-  /* ==================== STAGE INTERACTIONS ==================== */
-  document.getElementById("btn-open-picker").onclick = openPicker;
-  document.getElementById("btn-top-picker").onclick = openPicker;
-  document.getElementById("btn-close-picker").onclick = closeOverlays;
-  document.getElementById("btn-open-notes").onclick = openNotes;
-  document.getElementById("btn-notes-back").onclick = closeOverlays;
-  document.getElementById("btn-close-notes").onclick = closeOverlays;
+  /* ==================== EDITORIAL LOOK CARD (定妆卡 1080x1620) ==================== */
+  async function generateLookCard() {
+    const lk = findLook(getActiveId()), r = getActiveRecipe(), tryon = getActiveTryon();
+    const hc = findById(DB.hair_colors, r.hair), mood = findById(DB.makeup_moods, r.mood);
+    const lens = findById(DB.contact_lenses, r.lens), lip = findById(DB.lip_shades, r.lip), cloth = findById(DB.cloth_colors, r.cloth);
+    const curImgSrc = document.getElementById(activeSlotKey() === "b" ? "img-b" : "img-a").getAttribute("src") || imgSrc(lk.image);
+    const pImg = await loadImageEl(curImgSrc);
+
+    const W = 1080, H = 1620, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#05060b"; ctx.fillRect(0, 0, W, H);
+    // Subtle header
+    ctx.fillStyle = "#efe9dc"; ctx.font = "italic 300 44px 'Cormorant Garamond', Georgia, serif";
+    ctx.fillText(DB.owner_en || "Nailing", 76, 98);
+    ctx.fillStyle = "rgba(239,233,220,0.48)"; ctx.font = "300 20px 'DM Mono', Consolas, monospace";
+    ctx.fillText("STYLING ATELIER  //  LOOK CARD", 76, 134);
+    ctx.strokeStyle = "rgba(239,233,220,0.18)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(76, 158); ctx.lineTo(W - 76, 158); ctx.stroke();
+
+    // Portrait center (3:4 -> 780x1040)
+    const pw = 780, ph = 1040, px = (W - pw) / 2, py = 186;
+    ctx.drawImage(pImg, px, py, pw, ph);
+    // Soft bottom vignette into poster void
+    const vig = ctx.createLinearGradient(0, py + ph - 180, 0, py + ph + 4);
+    vig.addColorStop(0, "rgba(5,6,11,0)"); vig.addColorStop(1, "rgba(5,6,11,1)");
+    ctx.fillStyle = vig; ctx.fillRect(px, py + ph - 180, pw, 186);
+
+    // Monumental typography & recipe spec
+    ctx.fillStyle = "#ff4a26"; ctx.font = "400 24px 'DM Mono', Consolas, monospace";
+    ctx.fillText(tryon ? "AI TRY-ON" : (lk.code + "  ·  " + lk.name), 76, 1272);
+    ctx.fillStyle = "#efe9dc"; ctx.font = "300 76px 'Cormorant Garamond', Georgia, serif";
+    ctx.fillText(tryon ? "Virtual Try-On" : (lk.hero_en || lk.name), 76, 1352);
+
+    ctx.strokeStyle = "rgba(239,233,220,0.16)"; ctx.beginPath(); ctx.moveTo(76, 1384); ctx.lineTo(W - 76, 1384); ctx.stroke();
+    ctx.fillStyle = "rgba(239,233,220,0.88)"; ctx.font = "300 24px 'Noto Serif SC', 'Songti SC', serif";
+    const line1 = tryon
+      ? (tryon.title + "  /  " + (tryon.subtitle || ""))
+      : (`发色：${hc.name}   ·   妆感：${mood.name}   ·   美瞳：${lens.name}   ·   口红：${lip.name}(${r.finish === "gloss" ? "水光" : "丝绒"})   ·   衣色：${cloth.name}`);
+    ctx.fillText(line1, 76, 1434);
+
+    // Swatch dots
+    const sws = [hc.swatch_hex, lip.hex, cloth.hex];
+    sws.forEach((hx, i) => { ctx.fillStyle = hx; ctx.beginPath(); ctx.arc(92 + i * 38, 1478, 10, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,0.4)"; ctx.stroke(); });
+
+    // Hairdresser spec wrap (max 2 lines)
+    ctx.fillStyle = "rgba(239,233,220,0.58)"; ctx.font = "300 20px 'Noto Serif SC', 'Songti SC', serif";
+    const specTxt = "理发参数：" + lk.salon_spec;
+    const mid = 46;
+    ctx.fillText(specTxt.slice(0, mid), 76, 1528);
+    if (specTxt.length > mid) ctx.fillText(specTxt.slice(mid, mid * 2), 76, 1562);
+
+    const dataUrl = cv.toDataURL("image/jpeg", 0.92);
+    document.getElementById("look-card-img").src = dataUrl;
+    document.getElementById("btn-download-card").href = dataUrl;
+  }
+
+  /* ==================== OVERLAY & EVENT ROUTING ==================== */
+  function setOverlay(name) {
+    state.activeOverlay = name;
+    ["picker", "notes", "tryon", "rack", "card"].forEach(k => {
+      const el = document.getElementById("overlay-" + k);
+      if (el) { el.classList.toggle("open", name === k); el.setAttribute("aria-hidden", name === k ? "false" : "true"); }
+    });
+    document.body.classList.toggle("overlay-open", Boolean(name));
+    document.body.classList.toggle("full-overlay", Boolean(name && name !== "notes"));
+    if (name === "picker") renderPicker();
+    else if (name === "notes") { state.openAcc = null; renderNotes(); }
+    else if (name === "rack") renderRack();
+    else if (name === "card") generateLookCard();
+  }
+
+  document.querySelectorAll("#cust-tabs .cust-tab").forEach(btn => btn.onclick = () => {
+    state.custTab = btn.getAttribute("data-ctab"); pluckSilk(0.3, 0.2); renderCustomizerBar();
+  });
+  document.getElementById("btn-open-picker").onclick = () => setOverlay("picker");
+  document.getElementById("btn-top-picker").onclick = () => setOverlay("picker");
+  document.getElementById("btn-close-picker").onclick = () => setOverlay(null);
+  document.getElementById("btn-open-notes").onclick = () => setOverlay("notes");
+  document.getElementById("btn-notes-back").onclick = () => setOverlay(null);
+  document.getElementById("btn-close-notes").onclick = () => setOverlay(null);
+  document.getElementById("btn-top-tryon").onclick = () => setOverlay("tryon");
+  document.getElementById("btn-close-tryon").onclick = () => setOverlay(null);
+  document.getElementById("btn-top-rack").onclick = () => setOverlay("rack");
+  document.getElementById("btn-close-rack").onclick = () => setOverlay(null);
+  document.getElementById("btn-open-card").onclick = () => setOverlay("card");
+  document.getElementById("btn-close-card").onclick = () => setOverlay(null);
   document.getElementById("btn-prev").onclick = () => stepLook(-1);
   document.getElementById("btn-next").onclick = () => stepLook(1);
 
-  document.getElementById("btn-compare").onclick = () => {
-    state.compareMode = !state.compareMode;
-    state.activeSlot = state.compareMode ? "b" : "a";
-    pluckSilk(0.55, 0.25);
-    renderStage();
+  document.getElementById("btn-save-recipe").onclick = async () => {
+    const lk = findLook(getActiveId()), r = getActiveRecipe();
+    const hc = findById(DB.hair_colors, r.hair), lp = findById(DB.lip_shades, r.lip);
+    const curSrc = document.getElementById(activeSlotKey() === "b" ? "img-b" : "img-a").getAttribute("src") || imgSrc(lk.image);
+    const thumbUrl = await imageSrcToJpegB64(curSrc, 600);
+    await rackPut({
+      id: "fav_" + Date.now(), kind: "fav", title: lk.name + " · " + hc.name,
+      subtitle: lp.name + (r.finish === "gloss" ? "水光" : "丝绒"),
+      lookId: lk.id, recipe: { ...r }, dataUrl: thumbUrl, ts: Date.now()
+    });
+    showToast("已收藏到试衣架");
   };
 
-  // Portrait swipe to flip OR tap to lightbox / target compare slot
+  document.getElementById("btn-compare").onclick = () => {
+    state.compareMode = !state.compareMode; state.activeSlot = state.compareMode ? "b" : "a"; pluckSilk(0.55, 0.25); renderStage();
+  };
   function bindPortraitGestures(slotId, slotKey) {
-    const el = document.getElementById(slotId);
-    let sx = 0, sy = 0, moved = false;
+    const el = document.getElementById(slotId); let sx = 0, sy = 0, moved = false;
     el.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; moved = false; });
-    el.addEventListener("pointermove", e => {
-      if (Math.abs(e.clientX - sx) > 16 || Math.abs(e.clientY - sy) > 16) moved = true;
-    });
+    el.addEventListener("pointermove", e => { if (Math.abs(e.clientX - sx) > 16 || Math.abs(e.clientY - sy) > 16) moved = true; });
     el.addEventListener("pointerup", e => {
       const dx = e.clientX - sx;
-      if (Math.abs(dx) > 54) {
-        stepLook(dx < 0 ? 1 : -1);
-        return;
-      }
+      if (Math.abs(dx) > 54) { stepLook(dx < 0 ? 1 : -1); return; }
       if (!moved) {
-        if (state.compareMode) {
-          state.activeSlot = slotKey;
-          pluckSilk(slotKey === "a" ? 0.35 : 0.65, 0.3);
-          renderStage();
-        } else {
-          openLightbox(document.getElementById("img-a").getAttribute("src") || imgSrc(findLook(state.slotA).image));
-        }
+        if (state.compareMode) { state.activeSlot = slotKey; pluckSilk(slotKey === "a" ? 0.35 : 0.65, 0.3); renderStage(); }
+        else openLightbox(document.getElementById("img-a").getAttribute("src") || imgSrc(findLook(state.slotA).image));
       }
     });
   }
-  bindPortraitGestures("slot-a", "a");
-  bindPortraitGestures("slot-b", "b");
+  bindPortraitGestures("slot-a", "a"); bindPortraitGestures("slot-b", "b");
 
-  // Click backdrop of picker overlay to close
-  document.getElementById("overlay-picker").addEventListener("click", e => {
-    if (e.target.id === "overlay-picker") closeOverlays();
-  });
-
-  // Wheel flipping when on open main stage
   let lastWheel = 0;
   window.addEventListener("wheel", e => {
-    if (state.pickerOpen || state.notesOpen || !DB) return;
-    const now = performance.now();
-    if (now - lastWheel < 420) return;
-    if (Math.abs(e.deltaY) < 18 && Math.abs(e.deltaX) < 18) return;
-    lastWheel = now;
-    stepLook((e.deltaY + e.deltaX) > 0 ? 1 : -1);
+    if (state.activeOverlay || !DB) return;
+    const now = performance.now(); if (now - lastWheel < 420 || (Math.abs(e.deltaY) < 18 && Math.abs(e.deltaX) < 18)) return;
+    lastWheel = now; stepLook((e.deltaY + e.deltaX) > 0 ? 1 : -1);
   }, { passive: true });
-
-  // Keyboard shortcuts
   window.addEventListener("keydown", e => {
-    if (!document.getElementById("lock-screen").classList.contains("hidden") &&
-        !document.getElementById("lock-screen").classList.contains("instant-hide")) return;
-    if (e.key === "Escape") closeOverlays();
-    else if (!state.pickerOpen && !state.notesOpen) {
+    const ls = document.getElementById("lock-screen");
+    if (!ls.classList.contains("hidden") && !ls.classList.contains("instant-hide")) return;
+    if (e.key === "Escape") setOverlay(null);
+    else if (!state.activeOverlay) {
       if (e.key === "ArrowLeft") stepLook(-1);
       else if (e.key === "ArrowRight") stepLook(1);
       else if (e.key === " ") { e.preventDefault(); togglePlayPause(); }
@@ -2508,110 +2052,57 @@
   function hydrate() {
     if (DB.owner_en) document.getElementById("brand-en").textContent = DB.owner_en;
     if (DB.owner_title) document.title = DB.owner_title + " — Silk Observatory";
-    renderStage();
-    syncMusicUi();
+    renderStage(); syncMusicUi(); rackLoadAll();
   }
-
-  /* ==================== BOOTSTRAP ==================== */
   async function boot() {
-    bindTimelineScrub();
-    startSilkLoom();
-    syncMusicUi();
-
+    bindTimelineScrub(); startSilkLoom(); syncMusicUi();
     if (MODE === "local" && window.__LOCAL_DB__) {
       DB = window.__LOCAL_DB__;
       document.getElementById("lock-screen").classList.add("instant-hide");
       document.getElementById("app-root").classList.remove("hidden");
       document.getElementById("btn-relock").style.display = "none";
-      hydrate();
-      hookFirstGestureAudio();
-      return;
+      hydrate(); hookFirstGestureAudio(); return;
     }
-
-    const lockResp = await fetch("vault/lock.json?v=" + Date.now());
-    const lockMeta = await lockResp.json();
-
+    const lockMeta = await (await fetch("vault/lock.json?v=" + Date.now())).json();
     const saved = localStorage.getItem(STORAGE_MCK);
     if (saved) {
       try {
         await unlockVault(b64ToBytes(saved), lockMeta);
         document.getElementById("lock-screen").classList.add("hidden");
         document.getElementById("app-root").classList.remove("hidden");
-        hydrate();
-        hookFirstGestureAudio();
-      } catch (_) {
-        localStorage.removeItem(STORAGE_MCK);
-      }
+        hydrate(); hookFirstGestureAudio();
+      } catch (_) { localStorage.removeItem(STORAGE_MCK); }
     }
-
-    let pin = "";
-    let busy = false;
-    const pinRow = document.getElementById("pin-slots");
-    const dashes = document.querySelectorAll("#pin-slots .pin-dash");
-    const msgEl = document.getElementById("gate-msg");
-
-    function paintPin() {
-      pinRow.classList.remove("error");
-      dashes.forEach((d, i) => d.classList.toggle("filled", Boolean(pin[i])));
-    }
+    let pin = "", busy = false;
+    const pinRow = document.getElementById("pin-slots"), dashes = document.querySelectorAll("#pin-slots .pin-dash"), msgEl = document.getElementById("gate-msg");
+    function paintPin() { pinRow.classList.remove("error"); dashes.forEach((d, i) => d.classList.toggle("filled", Boolean(pin[i]))); }
     async function verifyPin() {
-      if (pin.length < 4 || busy) return;
-      busy = true;
-      msgEl.className = "gate-msg";
-      msgEl.textContent = "正在解锁...";
+      if (pin.length < 4 || busy) return; busy = true; msgEl.className = "gate-msg"; msgEl.textContent = "正在解锁...";
       try {
-        const raw = await unwrapMasterKey(pin, lockMeta);
-        await unlockVault(raw, lockMeta);
+        const raw = await unwrapMasterKey(pin, lockMeta); await unlockVault(raw, lockMeta);
         localStorage.setItem(STORAGE_MCK, bytesToB64(raw));
-        document.getElementById("lock-screen").classList.add("hidden");
-        document.getElementById("app-root").classList.remove("hidden");
-        hydrate();
-      } catch (_) {
-        msgEl.className = "gate-msg err";
-        msgEl.textContent = "口令不正确，请重试";
-        pinRow.classList.add("error");
-        pin = "";
-        setTimeout(() => paintPin(), 420);
-      } finally { busy = false; }
+        document.getElementById("lock-screen").classList.add("hidden"); document.getElementById("app-root").classList.remove("hidden"); hydrate();
+      } catch (_) { msgEl.className = "gate-msg err"; msgEl.textContent = "口令不正确，请重试"; pinRow.classList.add("error"); pin = ""; setTimeout(() => paintPin(), 420); }
+      finally { busy = false; }
     }
-
     function pressKey(k) {
-      if (busy) return;
-      if (!audio.started && /^\d$/.test(k)) playTrack(audio.trackIdx, 0, true);
-      pluckSilk(((Number(k) || 0) / 10) * 0.8 + 0.1, 0.35);
-      addRipple(((Number(k) || 5) - 4.5) * 0.18, 0.0, 0.85);
+      if (busy) return; if (!audio.started && /^\d$/.test(k)) playTrack(audio.trackIdx, 0, true);
+      pluckSilk(((Number(k) || 0) / 10) * 0.8 + 0.1, 0.35); addRipple(((Number(k) || 5) - 4.5) * 0.18, 0.0, 0.85);
       if (k === "clear") { pin = ""; paintPin(); return; }
       if (k === "back") { pin = pin.slice(0, -1); paintPin(); return; }
-      if (/^\d$/.test(k) && pin.length < 4) {
-        pin += k;
-        paintPin();
-        if (pin.length === 4) verifyPin();
-      }
+      if (/^\d$/.test(k) && pin.length < 4) { pin += k; paintPin(); if (pin.length === 4) verifyPin(); }
     }
-
-    document.querySelectorAll("#keypad .key-btn").forEach(b => {
-      b.addEventListener("click", () => pressKey(b.getAttribute("data-k")));
-    });
+    document.querySelectorAll("#keypad .key-btn").forEach(b => b.addEventListener("click", () => pressKey(b.getAttribute("data-k"))));
     window.addEventListener("keydown", e => {
-      if (document.getElementById("lock-screen").classList.contains("hidden") ||
-          document.getElementById("lock-screen").classList.contains("instant-hide")) return;
-      if (/^\d$/.test(e.key)) pressKey(e.key);
-      else if (e.key === "Backspace") pressKey("back");
-      else if (e.key === "Escape") pressKey("clear");
+      const ls = document.getElementById("lock-screen");
+      if (ls.classList.contains("hidden") || ls.classList.contains("instant-hide")) return;
+      if (/^\d$/.test(e.key)) pressKey(e.key); else if (e.key === "Backspace") pressKey("back"); else if (e.key === "Escape") pressKey("clear");
     });
-
     document.getElementById("btn-relock").onclick = () => {
-      closeOverlays();
-      localStorage.removeItem(STORAGE_MCK);
-      pin = "";
-      paintPin();
-      msgEl.className = "gate-msg";
-      msgEl.textContent = "已锁定，请输入口令";
-      document.getElementById("app-root").classList.add("hidden");
-      document.getElementById("lock-screen").classList.remove("hidden");
+      setOverlay(null); localStorage.removeItem(STORAGE_MCK); pin = ""; paintPin(); msgEl.className = "gate-msg"; msgEl.textContent = "已锁定，请输入口令";
+      document.getElementById("app-root").classList.add("hidden"); document.getElementById("lock-screen").classList.remove("hidden");
     };
   }
-
   boot();
 })();
 </script>
