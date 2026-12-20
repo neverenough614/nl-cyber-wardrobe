@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>N·L // CYBER WARDROBE · 专属全息造型舱</title>
+<style>
+  :root {
+    --bg-deep: #06080f;
+    --bg-mid: #0c1020;
+    --panel: rgba(15, 20, 37, 0.88);
+    --panel-2: rgba(22, 29, 52, 0.78);
+    --cyan: #00f0ff;
+    --cyan-soft: rgba(0, 240, 255, 0.14);
+    --pink: #ff2a85;
+    --pink-soft: rgba(255, 42, 133, 0.16);
+    --amber: #ffb84d;
+    --emerald: #10b981;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(0, 240, 255, 0.24);
+    --radius: 14px;
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg-deep);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 10% 5%, rgba(0, 240, 255, 0.12), transparent 36%),
+      radial-gradient(circle at 90% 12%, rgba(255, 42, 133, 0.13), transparent 38%),
+      linear-gradient(180deg, #06080f 0%, #0a0e1c 100%);
+    background-attachment: fixed;
+  }
+
+  /* Subtle cyber grid background */
+  .cyber-grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 240, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.028) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ================= LOCK GATE SCREEN ================= */
+  #lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+      radial-gradient(circle at 50% 22%, rgba(255, 42, 133, 0.18), transparent 48%),
+      radial-gradient(circle at 50% 78%, rgba(0, 240, 255, 0.14), transparent 50%),
+      rgba(6, 8, 15, 0.97);
+    backdrop-filter: blur(16px);
+  }
+  #lock-screen.hidden { display: none; }
+
+  .gate-card {
+    width: 100%;
+    max-width: 390px;
+    background: rgba(13, 18, 34, 0.94);
+    border: 1px solid rgba(0, 240, 255, 0.38);
+    border-radius: 18px;
+    padding: 26px 22px 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 42, 133, 0.16);
+    text-align: center;
+    position: relative;
+  }
+  .gate-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--cyan);
+    margin-bottom: 6px;
+  }
+  .gate-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    background: linear-gradient(90deg, #ffffff, #7dd3fc, #ff7ab8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gate-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .pin-slots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .pin-slot {
+    width: 48px;
+    height: 54px;
+    border-radius: 10px;
+    background: rgba(0, 240, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cyan);
+    transition: all 0.15s ease;
+  }
+  .pin-slot.filled {
+    border-color: var(--cyan);
+    background: rgba(0, 240, 255, 0.14);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+  }
+  .gate-msg {
+    min-height: 20px;
+    font-size: 12px;
+    color: #ff6b9d;
+    margin-bottom: 10px;
+  }
+  .gate-msg.ok { color: #34d399; }
+
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .key-btn {
+    height: 48px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 240, 255, 0.22);
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .key-btn:hover, .key-btn:active {
+    background: rgba(0, 240, 255, 0.2);
+    border-color: var(--cyan);
+    transform: translateY(-1px);
+  }
+  .key-btn.fn {
+    font-size: 13px;
+    font-family: var(--font-sans);
+    color: var(--muted);
+  }
+
+  /* ================= MAIN APP CONTAINER ================= */
+  #app-root {
+    position: relative;
+    z-index: 1;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 16px 16px 64px;
+  }
+  #app-root.hidden { display: none; }
+
+  /* Header HUD */
+  .top-hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+  .hud-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--cyan);
+  }
+  .hud-brand-title {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 2px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .neon-grad {
+    background: linear-gradient(90deg, #00f0ff, #ff4da6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .true-color-badge {
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.13);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #a7f3d0;
+    font-family: var(--font-mono);
+  }
+  .lock-btn {
+    cursor: pointer;
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 42, 133, 0.14);
+    border: 1px solid rgba(255, 42, 133, 0.45);
+    color: #fbcfe8;
+  }
+  .lock-btn:hover { background: rgba(255, 42, 133, 0.28); }
+
+  /* Main Navigation Tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(15, 20, 37, 0.75);
+    color: #cbd5e1;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: all 0.16s ease;
+  }
+  .nav-tab:hover {
+    border-color: rgba(0, 240, 255, 0.5);
+    color: #fff;
+  }
+  .nav-tab.active {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(255, 42, 133, 0.2));
+    border-color: var(--cyan);
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.22);
+  }
+
+  /* Filter Matrix Panel */
+  .matrix-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .matrix-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  @media (max-width: 680px) {
+    .matrix-row { flex-direction: column; gap: 6px; }
+  }
+  .matrix-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cyan);
+    min-width: 96px;
+    padding-top: 6px;
+    flex-shrink: 0;
+  }
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .chip-btn {
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    color: #cbd5e1;
+    transition: all 0.14s ease;
+  }
+  .chip-btn:hover {
+    border-color: rgba(0, 240, 255, 0.55);
+    color: #fff;
+  }
+  .chip-btn.active {
+    background: rgba(0, 240, 255, 0.19);
+    border-color: var(--cyan);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.24);
+  }
+  .chip-btn.active-pink {
+    background: rgba(255, 42, 133, 0.22);
+    border-color: var(--pink);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 0 12px rgba(255, 42, 133, 0.26);
+  }
+  .chip-btn.active-amber {
+    background: rgba(255, 184, 77, 0.2);
+    border-color: var(--amber);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* Main Matcher Split View */
+  .matcher-stage {
+    display: grid;
+    grid-template-columns: minmax(300px, 410px) 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .matcher-stage { grid-template-columns: 1fr; }
+  }
+
+  /* Left Holo Portrait Card */
+  .holo-card {
+    background: #0b101e;
+    border: 1px solid rgba(0, 240, 255, 0.36);
+    border-radius: var(--radius);
+    padding: 13px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  .holo-meta-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    color: var(--muted);
+  }
+  .src-pill {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--font-sans);
+  }
+  .src-pill.wish {
+    background: rgba(255, 42, 133, 0.24);
+    border: 1px solid #ff2a85;
+    color: #ffd6e8;
+  }
+  .src-pill.ai {
+    background: rgba(168, 85, 247, 0.24);
+    border: 1px solid #c084fc;
+    color: #f3e8ff;
+  }
+  .src-pill.real {
+    background: rgba(0, 240, 255, 0.16);
+    border: 1px solid #00f0ff;
+    color: #cffafe;
+  }
+
+  .hero-img-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #121728;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    cursor: zoom-in;
+  }
+  .hero-img-wrap img {
+    display: block;
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    object-position: center top;
+    filter: none !important; /* Strict true-color skin & lipstick protection */
+  }
+  @media (max-width: 520px) {
+    .hero-img-wrap img { height: 400px; }
+  }
+  .img-overlay-actions {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .overlay-btn {
+    pointer-events: auto;
+    cursor: pointer;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: rgba(8, 11, 20, 0.84);
+    border: 1px solid rgba(0, 240, 255, 0.45);
+    color: #f8fafc;
+    backdrop-filter: blur(6px);
+  }
+  .overlay-btn.fav-active {
+    background: rgba(255, 42, 133, 0.88);
+    border-color: #ff80b5;
+    color: #fff;
+  }
+
+  /* Candidate Carousel Strip under Hero */
+  .cand-section-label {
+    margin-top: 12px;
+    margin-bottom: 7px;
+    font-size: 12px;
+    color: #94a3b8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cand-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .cand-thumb {
+    cursor: pointer;
+    flex-shrink: 0;
+    width: 76px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #13192b;
+    border: 2px solid transparent;
+    opacity: 0.72;
+    transition: all 0.15s ease;
+  }
+  .cand-thumb:hover { opacity: 1; }
+  .cand-thumb.selected {
+    border-color: var(--cyan);
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+  }
+  .cand-thumb img {
+    width: 100%;
+    height: 86px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    filter: none !important;
+  }
+  .cand-thumb-name {
+    font-size: 10.5px;
+    padding: 3px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #e2e8f0;
+    text-align: center;
+  }
+
+  /* Right HUD Styling Blueprint */
+  .blueprint-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .bp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 12px;
+  }
+  .bp-len-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    padding: 2px 9px;
+    border-radius: 5px;
+    background: rgba(0, 240, 255, 0.12);
+    color: #67e8f9;
+    font-family: var(--font-mono);
+    margin-bottom: 6px;
+  }
+  .bp-h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .bp-subtitle {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 3px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+  }
+  @media (max-width: 640px) {
+    .info-grid { grid-template-columns: 1fr; }
+  }
+  .info-box {
+    background: var(--panel-2);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 10px;
+    padding: 12px 13px;
+  }
+  .info-box-h {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 5px;
+  }
+  .info-box p {
+    margin: 0;
+    font-size: 13px;
+    color: #e2e8f0;
+  }
+
+  .secret-banner {
+    background: linear-gradient(90deg, rgba(255, 42, 133, 0.16), rgba(0, 240, 255, 0.08));
+    border-left: 3px solid var(--pink);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13px;
+    color: #fce7f3;
+  }
+  .secret-banner strong { color: #ff80b5; }
+
+  /* Tony Salon Prompt Copy Box */
+  .tony-box {
+    background: rgba(9, 13, 25, 0.9);
+    border: 1px dashed rgba(0, 240, 255, 0.4);
+    border-radius: 10px;
+    padding: 11px 13px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .tony-text {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    flex: 1;
+    min-width: 220px;
+  }
+  .copy-btn {
+    cursor: pointer;
+    padding: 7px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--cyan);
+    background: rgba(0, 240, 255, 0.15);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .copy-btn:hover { background: rgba(0, 240, 255, 0.28); }
+
+  /* True-Color Makeup Section */
+  .makeup-panel {
+    background: #101526;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 13px 14px;
+  }
+  .makeup-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .makeup-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .swatches-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 11px;
+  }
+  .swatch-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 4px 10px 4px 6px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #f1f5f9;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .swatch-circle {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    flex-shrink: 0;
+  }
+  .makeup-steps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  @media (max-width: 600px) {
+    .makeup-steps-grid { grid-template-columns: 1fr; }
+  }
+  .m-step strong { color: #7dd3fc; }
+
+  .tone-patch-bar {
+    background: rgba(255, 184, 77, 0.11);
+    border: 1px solid rgba(255, 184, 77, 0.38);
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 12.5px;
+    color: #fde68a;
+  }
+
+  /* ================= TAB 2: WISHLIST SPOTLIGHT ================= */
+  .wish-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .wish-card {
+    background: var(--panel);
+    border: 1px solid rgba(255, 42, 133, 0.35);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .wish-photos {
+    display: grid;
+    grid-template-columns: 1fr 112px;
+    gap: 10px;
+    align-items: end;
+  }
+  .wish-main-img {
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 240, 255, 0.4);
+    cursor: zoom-in;
+    filter: none !important;
+  }
+  .wish-ref-box {
+    background: #0b0f1c;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 8px;
+    padding: 5px;
+    text-align: center;
+  }
+  .wish-ref-box img {
+    width: 100%;
+    height: 138px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 5px;
+    display: block;
+    cursor: zoom-in;
+    filter: none !important;
+  }
+  .wish-ref-cap {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ================= TAB 3: A/B PK ARENA ================= */
+  .ab-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .ab-custom-bar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .cyber-select {
+    background: #0d1324;
+    color: #fff;
+    border: 1px solid rgba(0, 240, 255, 0.4);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+    max-width: 100%;
+  }
+  .ab-arena {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 700px) {
+    .ab-arena { grid-template-columns: 1fr; }
+  }
+  .ab-col {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .ab-col img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 10px;
+    cursor: zoom-in;
+    filter: none !important;
+  }
+
+  /* ================= TAB 4: FULL GALLERY ================= */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 14px;
+  }
+  .gal-card {
+    background: var(--panel);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .gal-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--cyan);
+  }
+  .gal-card img {
+    width: 100%;
+    height: 265px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    filter: none !important;
+  }
+  .gal-body { padding: 10px 12px; }
+  .gal-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+  .gal-sub { font-size: 12px; color: var(--muted); }
+
+  /* Lightbox Modal */
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(4, 6, 12, 0.94);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 96vw;
+    max-height: 90vh;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 240, 255, 0.45);
+    filter: none !important;
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 250;
+    background: rgba(0, 240, 255, 0.94);
+    color: #041019;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 240, 255, 0.35);
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div class="cyber-grid-bg"></div>
+
+<!-- ==================== PRIVACY LOCK SCREEN ==================== -->
+<div id="lock-screen">
+  <div class="gate-card">
+    <div class="gate-kicker">N·L // PRIVATE HOLOGRAPHIC VAULT</div>
+    <h1 class="gate-title">专属全息造型舱</h1>
+    <div class="gate-desc">照片采用 AES-256 真加密保护，请输入你们的4位纪念日口令开启舱门</div>
+    <div class="pin-slots" id="pin-slots">
+      <div class="pin-slot"></div>
+      <div class="pin-slot"></div>
+      <div class="pin-slot"></div>
+      <div class="pin-slot"></div>
+    </div>
+    <div class="gate-msg" id="gate-msg">输入一次后本机微信将自动记住免重复输入</div>
+    <div class="keypad" id="keypad">
+      <button class="key-btn" data-k="1">1</button>
+      <button class="key-btn" data-k="2">2</button>
+      <button class="key-btn" data-k="3">3</button>
+      <button class="key-btn" data-k="4">4</button>
+      <button class="key-btn" data-k="5">5</button>
+      <button class="key-btn" data-k="6">6</button>
+      <button class="key-btn" data-k="7">7</button>
+      <button class="key-btn" data-k="8">8</button>
+      <button class="key-btn" data-k="9">9</button>
+      <button class="key-btn fn" data-k="clear">清空</button>
+      <button class="key-btn" data-k="0">0</button>
+      <button class="key-btn fn" data-k="back">⌫ 退格</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN WARDROBE APP ==================== -->
+<div id="app-root" class="hidden">
+  <header class="top-hud">
+    <div>
+      <div class="hud-kicker" id="hud-kicker">N·L // PERSONAL STYLING ENGINE v2.0</div>
+      <div class="hud-brand-title">
+        <span id="hud-owner-title">N·L 专属造型舱</span>
+        <span class="neon-grad">CYBER WARDROBE</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <span class="true-color-badge">● 原色无滤镜妆面保护</span>
+      <button class="lock-btn" id="btn-relock" title="锁定隐私舱门">🔒 锁舱</button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" id="main-tabs">
+    <button class="nav-tab active" data-tab="matcher">⚡ 选衣智能配妆舱</button>
+    <button class="nav-tab" data-tab="wishlist">💖 老婆心愿试发舱 (4)</button>
+    <button class="nav-tab" data-tab="abpk">⚖️ 同衣不同发型 PK 台</button>
+    <button class="nav-tab" data-tab="gallery">🧬 全造型基因库 (<span id="total-count">20</span>)</button>
+  </nav>
+
+  <!-- VIEW 1: SMART MATCHER -->
+  <section id="view-matcher">
+    <div class="matrix-panel">
+      <div class="matrix-row">
+        <div class="matrix-label">01 发型范围</div>
+        <div class="chip-list" id="chips-scope"></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-label">02 穿搭场合</div>
+        <div class="chip-list" id="chips-occasion"></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-label">03 衣服领口</div>
+        <div class="chip-list" id="chips-neckline"></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-label">04 衣服色系</div>
+        <div class="chip-list" id="chips-tone"></div>
+      </div>
+    </div>
+
+    <div class="matcher-stage">
+      <div class="holo-card" id="hero-card"></div>
+      <div class="blueprint-card" id="blueprint-card"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: WIFE WISHLIST -->
+  <section id="view-wishlist" style="display:none;">
+    <div class="matrix-panel" style="border-color:rgba(255,42,133,0.38);">
+      <div style="font-size:14px;color:#fce7f3;">
+        <strong>💖 专属钦点心愿造型专场：</strong>把收藏的 3 款小红书心动短发/锁骨发直接换到了本人脸上（附原参考图对比 + 给理发师看的修剪口令），加上穿粉色立领马甲镜前自拍的随性鲨鱼夹盘发！点击任意卡片可看完整妆发拆解或放大。
+      </div>
+    </div>
+    <div class="wish-grid" id="wish-grid"></div>
+  </section>
+
+  <!-- VIEW 3: A/B PK ARENA -->
+  <section id="view-abpk" style="display:none;">
+    <div class="ab-presets" id="ab-presets"></div>
+    <div class="ab-custom-bar">
+      <span style="color:var(--cyan);font-weight:700;">自由同屏对比：</span>
+      <select class="cyber-select" id="ab-sel-left"></select>
+      <span style="color:var(--pink);font-weight:800;">VS</span>
+      <select class="cyber-select" id="ab-sel-right"></select>
+    </div>
+    <div class="ab-arena" id="ab-arena"></div>
+  </section>
+
+  <!-- VIEW 4: FULL GALLERY -->
+  <section id="view-gallery" style="display:none;">
+    <div class="matrix-panel">
+      <div class="chip-list" id="gal-filter-bar"></div>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </section>
+</div>
+
+<!-- Lightbox & Toast -->
+<div id="lightbox"><img id="lightbox-img" src="" alt="高清预览"></div>
+<div id="toast"></div>
+
+<script>window.__WARDROBE_MODE__ = "encrypted";</script>
+<script>
+(function() {
+  const MODE = window.__WARDROBE_MODE__ || "encrypted"; // "encrypted" | "local"
+  const STORAGE_MCK = "nl_cyber_wardrobe_mck_v2";
+  const STORAGE_FAV = "nl_cyber_wardrobe_favs_v2";
+
+  let DB = null;
+  const IMG_URLS = {}; // filename -> blobUrl or relative path
+  let favSet = new Set(JSON.parse(localStorage.getItem(STORAGE_FAV) || "[]"));
+
+  const state = {
+    tab: "matcher",
+    scope: "all",
+    occasion: "any",
+    neckline: "any",
+    tone: "light_pastel",
+    selectedId: null,
+    showSubPhoto: false,
+    abPresetIdx: 0,
+    abLeftId: "real_mid_cafe",
+    abRightId: "real_clawclip",
+    galFilter: "all"
+  };
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(showToast._tid);
+    showToast._tid = setTimeout(() => { t.style.display = "none"; }, 2200);
+  }
+
+  function openLightbox(src) {
+    if (!src) return;
+    document.getElementById("lightbox-img").src = src;
+    document.getElementById("lightbox").classList.add("open");
+  }
+  document.getElementById("lightbox").addEventListener("click", () => {
+    document.getElementById("lightbox").classList.remove("open");
+  });
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToB64(bytes) {
+    let s = "";
+    const u = new Uint8Array(bytes);
+    for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+    return btoa(s);
+  }
+
+  // ================= CRYPTO VAULT UNLOCK =================
+  async function unwrapMasterKey(passcode, lockMeta) {
+    const enc = new TextEncoder();
+    const baseKey = await crypto.subtle.importKey(
+      "raw", enc.encode(passcode.trim()), "PBKDF2", false, ["deriveKey"]
+    );
+    for (const slot of lockMeta.slots) {
+      try {
+        const kek = await crypto.subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt: b64ToBytes(slot.salt),
+            iterations: slot.iterations,
+            hash: "SHA-256"
+          },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+        const rawMck = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64ToBytes(slot.iv) },
+          kek,
+          b64ToBytes(slot.wrapped_mck)
+        );
+        return new Uint8Array(rawMck);
+      } catch (_) {
+        // try next slot
+      }
+    }
+    throw new Error("口令不正确");
+  }
+
+  async function importMck(rawBytes) {
+    return crypto.subtle.importKey("raw", rawBytes, { name: "AES-GCM" }, false, ["decrypt"]);
+  }
+
+  async function fetchAndDecrypt(url, ivB64, mckKey) {
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error("资源加载失败: " + url);
+    const cipherBuf = await resp.arrayBuffer();
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(ivB64) }, mckKey, cipherBuf);
+  }
+
+  async function unlockVaultWithRawMck(rawMckBytes, lockMeta) {
+    const mckKey = await importMck(rawMckBytes);
+    const dbPlain = await fetchAndDecrypt("vault/" + lockMeta.db.file, lockMeta.db.iv, mckKey);
+    DB = JSON.parse(new TextDecoder().decode(dbPlain));
+
+    // Decrypt all images in parallel using manifest inside encrypted DB
+    const entries = Object.entries(DB.images_manifest || {});
+    await Promise.all(entries.map(async ([origName, info]) => {
+      const imgBuf = await fetchAndDecrypt("vault/" + info.file, info.iv, mckKey);
+      const blob = new Blob([imgBuf], { type: "image/jpeg" });
+      IMG_URLS[origName] = URL.createObjectURL(blob);
+    }));
+  }
+
+  function imgSrc(name) {
+    if (!name) return "";
+    return IMG_URLS[name] || ("portraits/" + name);
+  }
+
+  // ================= SCORING & MATCHING =================
+  function scoreLook(look) {
+    let s = look.priority_boost || 10;
+    if (state.scope !== "all" && !look.scopes.includes(state.scope)) {
+      s -= 100;
+    }
+    if (state.occasion !== "any") {
+      s += look.occasions.includes(state.occasion) ? 35 : -12;
+    }
+    if (state.neckline !== "any") {
+      s += look.necklines.includes(state.neckline) ? 48 : -18;
+    }
+    if (look.best_tones && look.best_tones.includes(state.tone)) {
+      s += 10;
+    }
+    return s;
+  }
+
+  function getRankedLooks() {
+    const scored = DB.looks.map(l => ({ look: l, score: scoreLook(l) }));
+    scored.sort((a, b) => b.score - a.score);
+    // Filter by scope strictly if a scope is selected
+    const inScope = state.scope === "all"
+      ? scored
+      : scored.filter(x => x.look.scopes.includes(state.scope));
+    const list = inScope.length > 0 ? inScope : scored;
+    return list;
+  }
+
+  // ================= RENDERERS =================
+  function pillClass(srcType) {
+    if (srcType === "ai_wish" || srcType === "real_wish") return "wish";
+    if (srcType === "ai") return "ai";
+    return "real";
+  }
+
+  function toggleFav(id) {
+    if (favSet.has(id)) {
+      favSet.delete(id);
+      showToast("已移出心仪清单");
+    } else {
+      favSet.add(id);
+      showToast("❤️ 已加入心仪造型清单！");
+    }
+    localStorage.setItem(STORAGE_FAV, JSON.stringify([...favSet]));
+    renderAll();
+  }
+
+  function copyTony(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast("📋 已复制口令！可直接发给理发师/化妆师 ✨"));
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast("📋 已复制口令！");
+    }
+  }
+
+  function renderChips() {
+    const mk = (elId, items, curVal, activeCls, onPick) => {
+      const box = document.getElementById(elId);
+      box.innerHTML = "";
+      items.forEach(it => {
+        const b = document.createElement("button");
+        b.className = "chip-btn" + (curVal === it.id ? (" " + activeCls) : "");
+        b.textContent = it.label;
+        b.onclick = () => onPick(it.id);
+        box.appendChild(b);
+      });
+    };
+
+    mk("chips-scope", DB.categories.hair_scopes, state.scope, "active-pink", id => {
+      state.scope = id; state.selectedId = null; state.showSubPhoto = false; renderMatcher(); renderChips();
+    });
+    mk("chips-occasion", DB.categories.occasions, state.occasion, "active", id => {
+      state.occasion = id; state.selectedId = null; state.showSubPhoto = false; renderMatcher(); renderChips();
+    });
+    mk("chips-neckline", DB.categories.necklines, state.neckline, "active", id => {
+      state.neckline = id; state.selectedId = null; state.showSubPhoto = false; renderMatcher(); renderChips();
+    });
+    mk("chips-tone", DB.categories.color_tones, state.tone, "active-amber", id => {
+      state.tone = id; renderMatcher(); renderChips();
+    });
+  }
+
+  function renderMatcher() {
+    const ranked = getRankedLooks();
+    if (!state.selectedId || !ranked.some(r => r.look.id === state.selectedId)) {
+      state.selectedId = ranked[0].look.id;
+      state.showSubPhoto = false;
+    }
+    const activeEntry = ranked.find(r => r.look.id === state.selectedId) || ranked[0];
+    const look = activeEntry.look;
+    const subImgName = look.alt_image || look.ref_image || null;
+    const subLabel = look.alt_image ? "切换另一角度实拍" : (look.ref_image ? "对比原心愿参考图" : "");
+    const backLabel = "切回造型主图";
+    const shownImg = (state.showSubPhoto && subImgName) ? imgSrc(subImgName) : imgSrc(look.image);
+    const isFav = favSet.has(look.id);
+
+    // Hero Left Card
+    const heroEl = document.getElementById("hero-card");
+    heroEl.innerHTML = `
+      <div class="holo-meta-top">
+        <span>MATCH RANK // #${ranked.findIndex(r => r.look.id === look.id) + 1} 推荐</span>
+        <span class="src-pill ${pillClass(look.source_type)}">${look.source_badge}</span>
+      </div>
+      <div class="hero-img-wrap" id="hero-zoom-box">
+        <img src="${shownImg}" alt="${look.title}">
+        <div class="img-overlay-actions">
+          ${subImgName ? `<button class="overlay-btn" id="btn-toggle-sub">🔄 ${state.showSubPhoto ? backLabel : subLabel}</button>` : `<span></span>`}
+          <button class="overlay-btn ${isFav ? "fav-active" : ""}" id="btn-fav-hero">${isFav ? "❤️ 已收藏" : "🤍 收藏候选"}</button>
+        </div>
+      </div>
+      <div class="cand-section-label">
+        <span>👇 点选切换同衣服下的其他发型样子（共 ${Math.min(ranked.length, 7)} 款候选）</span>
+      </div>
+      <div class="cand-strip" id="cand-strip"></div>
+    `;
+
+    document.getElementById("hero-zoom-box").addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      openLightbox(shownImg);
+    });
+    if (subImgName) {
+      document.getElementById("btn-toggle-sub").onclick = () => {
+        state.showSubPhoto = !state.showSubPhoto;
+        renderMatcher();
+      };
+    }
+    document.getElementById("btn-fav-hero").onclick = () => toggleFav(look.id);
+
+    const strip = document.getElementById("cand-strip");
+    ranked.slice(0, 7).forEach(({ look: item }) => {
+      const d = document.createElement("div");
+      d.className = "cand-thumb" + (item.id === look.id ? " selected" : "");
+      d.innerHTML = `
+        <img src="${imgSrc(item.image)}" alt="${item.title}">
+        <div class="cand-thumb-name">${item.title.slice(0, 6)}</div>
+      `;
+      d.onclick = () => {
+        state.selectedId = item.id;
+        state.showSubPhoto = false;
+        renderMatcher();
+      };
+      strip.appendChild(d);
+    });
+
+    // Right Blueprint Card
+    const toneObj = DB.categories.color_tones.find(t => t.id === state.tone) || DB.categories.color_tones[0];
+    const bpEl = document.getElementById("blueprint-card");
+    bpEl.innerHTML = `
+      <div class="bp-top">
+        <div>
+          <span class="bp-len-tag">✂️ ${look.hair_length_tag}</span>
+          <h2 class="bp-h2">${look.title}</h2>
+          <div class="bp-subtitle">${look.subtitle}</div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-box-h">👗 为什么跟这件衣服绝配</div>
+          <p>${look.why_clothes}</p>
+        </div>
+        <div class="info-box">
+          <div class="info-box-h">💇‍♀️ 发型打理实操手法</div>
+          <p>${look.hair_howto}</p>
+        </div>
+      </div>
+
+      <div class="secret-banner">
+        <strong>✨ ${DB.contour_label || "专属显脸小秘诀"}：</strong>${look.contour_secret}
+      </div>
+
+      <div class="tony-box">
+        <div class="tony-text">${look.tony_prompt}</div>
+        <button class="copy-btn" id="btn-copy-tony">📋 一键复制口令</button>
+      </div>
+
+      <div class="makeup-panel">
+        <div class="makeup-title-row">
+          <span class="makeup-name">💄 推荐妆容：${look.makeup_name}</span>
+          <span style="font-size:11px;color:#94a3b8;">原色无滤镜色卡参照</span>
+        </div>
+        <div class="swatches-row">
+          ${look.swatches.map(sw => `
+            <div class="swatch-chip">
+              <span class="swatch-circle" style="background:${sw.hex};"></span>
+              <span>${sw.label}</span>
+            </div>
+          `).join("")}
+        </div>
+        <div class="makeup-steps-grid">
+          <div class="m-step"><strong>底妆：</strong>${look.makeup_steps.base}</div>
+          <div class="m-step"><strong>眼眉：</strong>${look.makeup_steps.eye}</div>
+          <div class="m-step"><strong>腮红：</strong>${look.makeup_steps.blush}</div>
+          <div class="m-step"><strong>唇妆：</strong>${look.makeup_steps.lip}</div>
+        </div>
+      </div>
+
+      <div class="tone-patch-bar">
+        <strong>🎨 ${toneObj.rule_title}：</strong>${toneObj.rule_tip}
+      </div>
+    `;
+    document.getElementById("btn-copy-tony").onclick = () => copyTony(look.title + " — " + look.tony_prompt);
+  }
+
+  function renderWishlist() {
+    const grid = document.getElementById("wish-grid");
+    grid.innerHTML = "";
+    const wishLooks = DB.looks.filter(l => l.scopes.includes("wish_focus"));
+    wishLooks.forEach(look => {
+      const refFile = look.ref_image || look.alt_image;
+      const refCaption = look.ref_image ? "老婆发来的参考图" : "镜前侧面抓夹特写";
+      const card = document.createElement("div");
+      card.className = "wish-card";
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="src-pill wish">${look.source_badge}</span>
+          <span style="font-size:11.5px;color:#67e8f9;">${look.hair_length_tag}</span>
+        </div>
+        <div class="wish-photos">
+          <img class="wish-main-img" src="${imgSrc(look.image)}" alt="${look.title}">
+          ${refFile ? `
+            <div class="wish-ref-box">
+              <img src="${imgSrc(refFile)}" alt="${refCaption}">
+              <div class="wish-ref-cap">${refCaption}</div>
+            </div>
+          ` : ""}
+        </div>
+        <div>
+          <div style="font-size:17px;font-weight:800;color:#fff;">${look.title}</div>
+          <div style="font-size:12.5px;color:#94a3b8;margin-top:2px;">${look.subtitle}</div>
+        </div>
+        <div class="secret-banner" style="font-size:12.5px;">
+          <strong>显脸小关键：</strong>${look.contour_secret}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="copy-btn btn-jump" style="flex:1;">⚡ 去配妆舱看完整妆发</button>
+          <button class="copy-btn btn-cp" style="background:rgba(255,42,133,0.18);border-color:#ff2a85;">📋 复制剪发口令</button>
+        </div>
+      `;
+      card.querySelector(".wish-main-img").onclick = () => openLightbox(imgSrc(look.image));
+      const refImgEl = card.querySelector(".wish-ref-box img");
+      if (refImgEl) refImgEl.onclick = () => openLightbox(imgSrc(refFile));
+      card.querySelector(".btn-jump").onclick = () => {
+        state.tab = "matcher";
+        state.scope = "all";
+        state.selectedId = look.id;
+        switchTab("matcher");
+      };
+      card.querySelector(".btn-cp").onclick = () => copyTony(look.title + " — " + look.tony_prompt);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderAB() {
+    const pBox = document.getElementById("ab-presets");
+    pBox.innerHTML = "";
+    DB.ab_battles.forEach((b, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "chip-btn" + (state.abPresetIdx === idx ? " active-pink" : "");
+      btn.textContent = "PK " + (idx + 1) + " · " + b.title.split("：")[0];
+      btn.onclick = () => {
+        state.abPresetIdx = idx;
+        state.abLeftId = b.left_id;
+        state.abRightId = b.right_id;
+        renderAB();
+      };
+      pBox.appendChild(btn);
+    });
+
+    const selL = document.getElementById("ab-sel-left");
+    const selR = document.getElementById("ab-sel-right");
+    const optsHtml = DB.looks.map(l => `<option value="${l.id}">${l.title}</option>`).join("");
+    selL.innerHTML = optsHtml;
+    selR.innerHTML = optsHtml;
+    selL.value = state.abLeftId;
+    selR.value = state.abRightId;
+    selL.onchange = () => { state.abPresetIdx = -1; state.abLeftId = selL.value; renderAB(); };
+    selR.onchange = () => { state.abPresetIdx = -1; state.abRightId = selR.value; renderAB(); };
+
+    const leftLook = DB.looks.find(l => l.id === state.abLeftId) || DB.looks[0];
+    const rightLook = DB.looks.find(l => l.id === state.abRightId) || DB.looks[1];
+    const activeBattle = state.abPresetIdx >= 0 ? DB.ab_battles[state.abPresetIdx] : null;
+
+    const arena = document.getElementById("ab-arena");
+    const mkCol = (lk, sideLabel, verdict) => `
+      <div class="ab-col">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--cyan);font-weight:700;">${sideLabel}</span>
+          <span class="src-pill ${pillClass(lk.source_type)}">${lk.source_badge}</span>
+        </div>
+        <img src="${imgSrc(lk.image)}" alt="${lk.title}" data-zoom="${imgSrc(lk.image)}">
+        <h3 style="margin:10px 0 4px;font-size:17px;color:#fff;">${lk.title}</h3>
+        <div style="font-size:12.5px;color:#67e8f9;margin-bottom:8px;">✂️ ${lk.hair_length_tag} ｜ 💄 ${lk.makeup_name}</div>
+        <div class="secret-banner" style="margin-bottom:10px;">
+          <strong>对比建议：</strong>${verdict || lk.why_clothes}
+        </div>
+        <button class="copy-btn" data-pick="${lk.id}" style="width:100%;">✨ 选这款！查看完整妆发步骤</button>
+      </div>
+    `;
+    arena.innerHTML =
+      mkCol(leftLook, "方案 A // LEFT OPTION", activeBattle ? activeBattle.left_verdict : "") +
+      mkCol(rightLook, "方案 B // RIGHT OPTION", activeBattle ? activeBattle.right_verdict : "");
+
+    arena.querySelectorAll("img[data-zoom]").forEach(im => {
+      im.onclick = () => openLightbox(im.getAttribute("data-zoom"));
+    });
+    arena.querySelectorAll("button[data-pick]").forEach(b => {
+      b.onclick = () => {
+        state.selectedId = b.getAttribute("data-pick");
+        state.scope = "all";
+        switchTab("matcher");
+      };
+    });
+  }
+
+  function renderGallery() {
+    const fBar = document.getElementById("gal-filter-bar");
+    const filters = [
+      { id: "all", label: `全部档案 (${DB.looks.length})` },
+      { id: "fav", label: `❤️ 我的心仪收藏 (${favSet.size})` },
+      { id: "wish_focus", label: "💖 老婆心愿款 (4)" },
+      { id: "short_ready", label: "✂️ 短发与锁骨发" },
+      { id: "tied_up", label: "🎀 扎发/马尾/盘发" },
+      { id: "long_flowing", label: "🌊 披肩长发/卷发" },
+      { id: "real_only", label: "📷 只看真实实拍" }
+    ];
+    fBar.innerHTML = "";
+    filters.forEach(f => {
+      const b = document.createElement("button");
+      b.className = "chip-btn" + (state.galFilter === f.id ? " active" : "");
+      b.textContent = f.label;
+      b.onclick = () => { state.galFilter = f.id; renderGallery(); };
+      fBar.appendChild(b);
+    });
+
+    const grid = document.getElementById("gallery-grid");
+    grid.innerHTML = "";
+    const list = DB.looks.filter(l => {
+      if (state.galFilter === "all") return true;
+      if (state.galFilter === "fav") return favSet.has(l.id);
+      if (state.galFilter === "real_only") return l.source_type.startsWith("real");
+      return l.scopes.includes(state.galFilter);
+    });
+
+    if (list.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1;padding:32px;text-align:center;color:#94a3b8;">还没有收藏造型哦～在配妆舱点击图片右下角「🤍 收藏候选」即可加入这里！</div>`;
+      return;
+    }
+
+    list.forEach(l => {
+      const c = document.createElement("div");
+      c.className = "gal-card";
+      c.innerHTML = `
+        <img src="${imgSrc(l.image)}" alt="${l.title}">
+        <div class="gal-body">
+          <div style="margin-bottom:5px;"><span class="src-pill ${pillClass(l.source_type)}">${l.source_badge}</span></div>
+          <div class="gal-title">${l.title}</div>
+          <div class="gal-sub">${l.makeup_name}</div>
+        </div>
+      `;
+      c.onclick = () => {
+        state.selectedId = l.id;
+        state.scope = "all";
+        switchTab("matcher");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      grid.appendChild(c);
+    });
+  }
+
+  function switchTab(tabName) {
+    state.tab = tabName;
+    document.querySelectorAll("#main-tabs .nav-tab").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+    });
+    document.getElementById("view-matcher").style.display = tabName === "matcher" ? "block" : "none";
+    document.getElementById("view-wishlist").style.display = tabName === "wishlist" ? "block" : "none";
+    document.getElementById("view-abpk").style.display = tabName === "abpk" ? "block" : "none";
+    document.getElementById("view-gallery").style.display = tabName === "gallery" ? "block" : "none";
+    renderAll();
+  }
+
+  function renderAll() {
+    if (!DB) return;
+    if (DB.owner_title) document.getElementById("hud-owner-title").textContent = DB.owner_title;
+    if (DB.owner_kicker) document.getElementById("hud-kicker").textContent = DB.owner_kicker;
+    document.getElementById("total-count").textContent = DB.looks.length;
+    renderChips();
+    renderMatcher();
+    renderWishlist();
+    renderAB();
+    renderGallery();
+  }
+
+  document.querySelectorAll("#main-tabs .nav-tab").forEach(b => {
+    b.addEventListener("click", () => switchTab(b.getAttribute("data-tab")));
+  });
+
+  // ================= BOOTSTRAP (LOCAL vs ENCRYPTED) =================
+  async function bootApp() {
+    if (MODE === "local" && window.__LOCAL_DB__) {
+      DB = window.__LOCAL_DB__;
+      document.getElementById("lock-screen").classList.add("hidden");
+      document.getElementById("app-root").classList.remove("hidden");
+      document.getElementById("btn-relock").style.display = "none";
+      renderAll();
+      return;
+    }
+
+    const lockResp = await fetch("vault/lock.json?v=" + Date.now());
+    const lockMeta = await lockResp.json();
+
+    // Try cached MCK first
+    const savedMck = localStorage.getItem(STORAGE_MCK);
+    if (savedMck) {
+      try {
+        document.getElementById("gate-msg").textContent = "正在验证本机授权密钥并加载高清图库...";
+        await unlockVaultWithRawMck(b64ToBytes(savedMck), lockMeta);
+        document.getElementById("lock-screen").classList.add("hidden");
+        document.getElementById("app-root").classList.remove("hidden");
+        renderAll();
+      } catch (_) {
+        localStorage.removeItem(STORAGE_MCK);
+        document.getElementById("gate-msg").textContent = "请输入4位专属纪念日口令开启舱门";
+      }
+    }
+
+    // Keypad logic
+    let pin = "";
+    let busy = false;
+    const slots = document.querySelectorAll("#pin-slots .pin-slot");
+    const msgEl = document.getElementById("gate-msg");
+
+    function updateSlots() {
+      slots.forEach((s, i) => {
+        s.textContent = pin[i] ? "●" : "";
+        s.classList.toggle("filled", Boolean(pin[i]));
+      });
+    }
+
+    async function tryPin() {
+      if (pin.length < 4 || busy) return;
+      busy = true;
+      msgEl.className = "gate-msg ok";
+      msgEl.textContent = "密钥核验中，正在全息解码原色图库...";
+      try {
+        const rawMck = await unwrapMasterKey(pin, lockMeta);
+        await unlockVaultWithRawMck(rawMck, lockMeta);
+        localStorage.setItem(STORAGE_MCK, bytesToB64(rawMck));
+        document.getElementById("lock-screen").classList.add("hidden");
+        document.getElementById("app-root").classList.remove("hidden");
+        renderAll();
+      } catch (err) {
+        msgEl.className = "gate-msg";
+        msgEl.textContent = "口令不对哦～试试你们的结婚日或领证日（4位数字）";
+        pin = "";
+        updateSlots();
+      } finally {
+        busy = false;
+      }
+    }
+
+    function handleKey(k) {
+      if (busy) return;
+      if (k === "clear") { pin = ""; updateSlots(); return; }
+      if (k === "back") { pin = pin.slice(0, -1); updateSlots(); return; }
+      if (/^\d$/.test(k) && pin.length < 4) {
+        pin += k;
+        updateSlots();
+        if (pin.length === 4) tryPin();
+      }
+    }
+
+    document.querySelectorAll("#keypad .key-btn").forEach(btn => {
+      btn.addEventListener("click", () => handleKey(btn.getAttribute("data-k")));
+    });
+    window.addEventListener("keydown", (e) => {
+      if (document.getElementById("lock-screen").classList.contains("hidden")) return;
+      if (/^\d$/.test(e.key)) handleKey(e.key);
+      else if (e.key === "Backspace") handleKey("back");
+      else if (e.key === "Escape") handleKey("clear");
+    });
+
+    document.getElementById("btn-relock").onclick = () => {
+      localStorage.removeItem(STORAGE_MCK);
+      pin = "";
+      updateSlots();
+      msgEl.className = "gate-msg";
+      msgEl.textContent = "舱门已重新锁定，请输入口令解锁";
+      document.getElementById("app-root").classList.add("hidden");
+      document.getElementById("lock-screen").classList.remove("hidden");
+    };
+  }
+
+  bootApp();
+})();
+</script>
+</body>
+</html>

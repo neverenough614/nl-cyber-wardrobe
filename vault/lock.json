@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "cipher": "AES-256-GCM",
+  "kdf": "PBKDF2-HMAC-SHA256",
+  "slots": [
+    {
+      "salt": "cLgxRQ5SWEE4Z36PkQ0kjA==",
+      "iv": "4DzL7tx5ieX39h1l",
+      "iterations": 210000,
+      "wrapped_mck": "eLLaRbmP/W7GnfNEO8c98bp6Xe/VnPOTtjzIXtKOErzdIZiIcwDbLg+cz5e1XSBT"
+    },
+    {
+      "salt": "dXPxx/A4TohzpN0EIUOXFQ==",
+      "iv": "bfG4cn3w4D26+S/4",
+      "iterations": 210000,
+      "wrapped_mck": "QgqAD1DR+pWqq2xttrSI7B+coMj50bjS7drxGhLYpgg6J6GhLZLqTq1dTfCJXMjx"
+    }
+  ],
+  "db": {
+    "file": "db.bin",
+    "iv": "Wj4D3cnZbn+2ODjx"
+  }
+}
