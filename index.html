@@ -4,36 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>N · L — Cyber Styling Atelier</title>
+<title>N · L — Silk Observatory</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Noto+Serif+SC:wght@200;300;400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&family=Noto+Serif+SC:wght@200;300;400&display=swap">
 <style>
   :root {
-    --stage-bg: #07090f;
-    --void-deep: #05060c;
-    --panel-bg: rgba(8, 10, 18, 0.78);
-    --tile-bg: #0c0f1a;
-    --ivory: #f2ede4;
-    --ink-soft: rgba(242, 237, 228, 0.78);
-    --ink-dim: rgba(242, 237, 228, 0.44);
-    --ink-faint: rgba(242, 237, 228, 0.24);
-    --cyan: #00f0ff;
-    --cyan-soft: rgba(0, 240, 255, 0.12);
-    --cyan-edge: rgba(0, 240, 255, 0.48);
-    --violet: #7b42ff;
-    --crimson: #ff2a6d;
-    --crimson-soft: rgba(255, 42, 109, 0.12);
-    --hairline: rgba(242, 237, 228, 0.11);
-    --hairline-hi: rgba(242, 237, 228, 0.34);
-    --prism-grad: linear-gradient(135deg, #00f0ff 0%, #f2ede4 50%, #ff2a6d 100%);
-    --chamfer: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
-    --chamfer-sm: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+    --void: #05060b;
+    --ivory: #efe9dc;
+    --ivory-soft: rgba(239, 233, 220, 0.72);
+    --ivory-dim: rgba(239, 233, 220, 0.44);
+    --ivory-faint: rgba(239, 233, 220, 0.22);
+    --rule: rgba(239, 233, 220, 0.14);
+    --ember: #ff4a26;
+    --ember-soft: rgba(255, 74, 38, 0.38);
     --font-display: "Cormorant Garamond", "Songti SC", "STSong", "NSimSun", "SimSun", Georgia, serif;
-    --font-cn-serif: "Noto Serif SC", "Songti SC", "STSong", "NSimSun", "SimSun", serif;
+    --font-cn: "Noto Serif SC", "Songti SC", "STSong", "NSimSun", "SimSun", serif;
     --font-mono: "DM Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
-    --font-cyber: "Syne", "Cormorant Garamond", Georgia, serif;
-    --font-body: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Noto Serif SC", serif;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -42,13 +29,14 @@
     padding: 0;
     width: 100%;
     height: 100%;
-    background: var(--stage-bg);
+    background: var(--void);
     color: var(--ivory);
-    font-family: var(--font-cn-serif);
+    font-family: var(--font-cn);
     font-weight: 300;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
     overflow: hidden;
+    user-select: none;
   }
   button {
     font-family: inherit;
@@ -57,50 +45,33 @@
     border: none;
     padding: 0;
     cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
   }
 
-  /* ==================== ATMOSPHERIC CANVAS + FILM GRAIN ==================== */
+  /* ==================== FULL-BLEED 3D SILK & FREQUENCY CANVAS ==================== */
   #atelier-canvas {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 0;
-    pointer-events: none;
+    z-index: 1;
+    touch-action: none;
+    cursor: grab;
   }
+  #atelier-canvas.dragging { cursor: grabbing; }
+
   .film-grain {
     position: fixed;
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    opacity: 0.036;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 180px 180px;
   }
 
-  /* ==================== CHAMFERED SHELL UTILITY ==================== */
-  .ch-shell {
-    position: relative;
-    padding: 1px;
-    background: var(--hairline);
-    clip-path: var(--chamfer-sm);
-    transition: background 0.18s ease, transform 0.15s ease;
-  }
-  .ch-shell > .ch-in {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    background: rgba(11, 14, 24, 0.88);
-    clip-path: var(--chamfer-sm);
-    transition: background 0.18s ease, color 0.18s ease;
-  }
-  .ch-shell:hover { background: var(--hairline-hi); }
-  .ch-shell.active { background: linear-gradient(135deg, var(--cyan) 0%, var(--ivory) 55%, var(--crimson) 100%); }
-  .ch-shell.active > .ch-in { background: rgba(10, 22, 32, 0.94); color: #fff; }
-
-  /* ==================== LOCK SCREEN ==================== */
+  /* ==================== BORDERLESS LOCK SCREEN ==================== */
   #lock-screen {
     position: fixed;
     inset: 0;
@@ -110,11 +81,8 @@
     align-items: center;
     justify-content: center;
     padding: 28px 24px;
-    background:
-      radial-gradient(ellipse 68% 58% at 50% 42%, rgba(20, 24, 42, 0.42), rgba(5, 6, 12, 0.94) 70%),
-      linear-gradient(132deg, rgba(0, 240, 255, 0.04) 0%, transparent 42%, rgba(255, 42, 109, 0.04) 100%);
-    transition: opacity 0.5s ease, visibility 0.5s ease;
-    overflow: hidden;
+    background: radial-gradient(ellipse 68% 58% at 50% 48%, rgba(5, 6, 11, 0.42), rgba(5, 6, 11, 0.88) 72%);
+    transition: opacity 0.6s ease, visibility 0.6s ease;
   }
   #lock-screen.hidden {
     opacity: 0;
@@ -124,368 +92,190 @@
   #lock-screen.instant-hide {
     display: none !important;
   }
-  .gate-ghost {
-    position: absolute;
-    top: 16%;
-    font-family: var(--font-cyber);
-    font-weight: 800;
-    font-size: clamp(120px, 28vw, 310px);
-    letter-spacing: 0.08em;
-    line-height: 0.86;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(242, 237, 228, 0.068);
-    user-select: none;
-    pointer-events: none;
-  }
-  .gate-rail {
-    position: absolute;
-    left: 24px;
-    top: 50%;
-    transform: translateY(-50%);
-    writing-mode: vertical-rl;
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.28em;
-    color: rgba(242, 237, 228, 0.24);
-    pointer-events: none;
-  }
-  .gate-content {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
   .gate-brand {
     font-family: var(--font-display);
     font-style: italic;
     font-weight: 300;
-    font-size: clamp(46px, 7vw, 66px);
+    font-size: clamp(46px, 6.5vw, 68px);
     letter-spacing: 0.24em;
     line-height: 1;
     margin: 0 0 12px 0.24em;
     color: var(--ivory);
-    text-shadow: 1.5px 0 rgba(0, 240, 255, 0.26), -1.5px 0 rgba(255, 42, 109, 0.26);
+    text-shadow: 1.2px 0 rgba(255, 86, 48, 0.26), -1.2px 0 rgba(68, 148, 255, 0.26);
   }
   .gate-sub {
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 300;
-    letter-spacing: 0.30em;
+    letter-spacing: 0.28em;
     text-transform: uppercase;
-    color: var(--ink-dim);
-    margin-bottom: 34px;
+    color: var(--ivory-dim);
+    margin-bottom: 36px;
   }
   .pin-row {
     display: flex;
-    gap: 14px;
+    gap: 16px;
     margin-bottom: 18px;
   }
-  .pin-slot {
-    width: 34px;
-    height: 6px;
-    background: rgba(242, 237, 228, 0.14);
-    transform: skewX(-24deg);
-    position: relative;
-    overflow: hidden;
-    transition: background 0.18s ease, box-shadow 0.18s ease;
+  .pin-dash {
+    width: 30px;
+    height: 1.5px;
+    background: rgba(239, 233, 220, 0.24);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   }
-  .pin-slot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, var(--cyan), var(--ivory));
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  .pin-dash.filled {
+    background: var(--ember);
+    box-shadow: 0 0 12px rgba(255, 74, 38, 0.62);
+    transform: scaleY(1.6);
   }
-  .pin-slot.filled::after { transform: scaleX(1); }
-  .pin-slot.filled { box-shadow: 0 0 12px rgba(0, 240, 255, 0.42); }
-  .pin-row.error .pin-slot {
-    background: rgba(255, 42, 109, 0.32);
-    box-shadow: 0 0 10px rgba(255, 42, 109, 0.35);
+  .pin-row.error .pin-dash {
+    background: #ff2d55;
+    box-shadow: 0 0 10px rgba(255, 45, 85, 0.55);
   }
   .gate-msg {
-    min-height: 20px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 300;
-    color: var(--ink-dim);
-    margin-bottom: 28px;
-    letter-spacing: 0.08em;
-  }
-  .gate-msg.err { color: var(--crimson); }
-  .keypad {
-    display: grid;
-    grid-template-columns: repeat(3, 74px);
-    gap: 10px 18px;
-  }
-  .key-btn {
-    height: 52px;
-    clip-path: var(--chamfer-sm);
-    font-family: var(--font-display);
-    font-size: 27px;
-    font-weight: 300;
-    font-variant-numeric: lining-nums tabular-nums;
-    letter-spacing: 0.04em;
-    color: var(--ivory);
-    border: 1px solid transparent;
-    transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
-  }
-  .key-btn:hover {
-    background: rgba(242, 237, 228, 0.06);
-    color: var(--cyan);
-  }
-  .key-btn:active {
-    background: rgba(0, 240, 255, 0.14);
-    transform: scale(0.95);
-  }
-  .key-btn.fn {
+    min-height: 18px;
     font-family: var(--font-mono);
     font-size: 10.5px;
-    letter-spacing: 0.12em;
-    color: var(--ink-dim);
+    font-weight: 300;
+    color: var(--ivory-dim);
+    letter-spacing: 0.10em;
+    margin-bottom: 28px;
   }
-  @media (max-width: 640px) {
-    .gate-rail { display: none; }
-    .keypad { grid-template-columns: repeat(3, 68px); gap: 8px 14px; }
+  .gate-msg.err { color: var(--ember); }
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 76px);
+    gap: 10px 22px;
+  }
+  .key-btn {
+    height: 50px;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 300;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--ivory-soft);
+    transition: color 0.16s ease, transform 0.12s ease;
+  }
+  .key-btn:hover { color: #fff; }
+  .key-btn:active { color: var(--ember); transform: scale(0.92); }
+  .key-btn.fn {
+    font-family: var(--font-cn);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--ivory-dim);
   }
 
-  /* ==================== MAIN ATELIER SHELL ==================== */
+  /* ==================== FULL-BLEED STAGE ROOT ==================== */
   #app-root {
-    position: relative;
+    position: fixed;
+    inset: 0;
     z-index: 3;
     width: 100%;
     height: 100vh;
     height: 100dvh;
-    display: flex;
-    flex-direction: column;
+    pointer-events: none;
     overflow: hidden;
   }
   #app-root.hidden { display: none; }
 
-  /* Editorial Cyber Top Bar */
-  .top-bar {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 13px 26px;
-    border-bottom: 1px solid rgba(242, 237, 228, 0.07);
-    background: linear-gradient(180deg, rgba(5, 6, 12, 0.72), rgba(5, 6, 12, 0));
+  /* Subtle naked text link treatment */
+  .naked-link {
+    position: relative;
+    pointer-events: auto;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--ivory-soft);
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
   }
-  .brand-wrap {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    min-width: 0;
+  .naked-link:hover { color: #fff; border-bottom-color: rgba(239, 233, 220, 0.55); }
+  .naked-link.underlined {
+    color: var(--ivory);
+    border-bottom-color: rgba(239, 233, 220, 0.34);
+  }
+  .naked-link.underlined:hover,
+  .naked-link.active {
+    color: #fff;
+    border-bottom-color: var(--ember);
+  }
+
+  /* ==================== TOP CORNERS (NO BAR, NO BORDER) ==================== */
+  .corner-tl {
+    position: fixed;
+    top: 26px;
+    left: 32px;
+    z-index: 12;
+    pointer-events: none;
   }
   .brand-en {
     font-family: var(--font-display);
     font-style: italic;
-    font-weight: 400;
-    font-size: 25px;
+    font-weight: 300;
+    font-size: 24px;
     line-height: 1;
     letter-spacing: 0.04em;
     color: var(--ivory);
-    white-space: nowrap;
+    text-shadow: 0.8px 0 rgba(255, 86, 48, 0.18), -0.8px 0 rgba(68, 148, 255, 0.18);
   }
-  .brand-title {
-    font-family: var(--font-cn-serif);
-    font-weight: 300;
-    font-size: 15px;
-    letter-spacing: 0.16em;
-    color: var(--ivory);
-    white-space: nowrap;
-  }
-  .brand-tag {
+  .brand-sub {
+    margin-top: 6px;
     font-family: var(--font-mono);
     font-size: 9.5px;
     font-weight: 300;
     letter-spacing: 0.22em;
-    color: var(--ink-dim);
     text-transform: uppercase;
-    white-space: nowrap;
+    color: var(--ivory-dim);
   }
-  .top-actions {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-shrink: 0;
-  }
-  .ctrl-btn {
-    padding: 1px;
-    background: var(--hairline);
-    clip-path: var(--chamfer-sm);
-    transition: background 0.16s ease;
-  }
-  .ctrl-btn:hover { background: var(--hairline-hi); }
-  .ctrl-btn.active {
-    background: linear-gradient(135deg, var(--cyan) 0%, var(--ivory) 55%, var(--crimson) 100%);
-  }
-  .ctrl-in {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    background: rgba(9, 12, 20, 0.86);
-    clip-path: var(--chamfer-sm);
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 300;
-    letter-spacing: 0.08em;
-    color: var(--ink-soft);
-    white-space: nowrap;
-    transition: color 0.15s ease, background 0.15s ease;
-  }
-  .ctrl-btn:hover .ctrl-in { color: #fff; }
-  .ctrl-btn.active .ctrl-in { background: rgba(9, 20, 30, 0.94); color: #fff; }
-  .ctrl-lbl-short { display: none; }
-
-  /* Animated 3-bar waveform equalizer inside BGM control */
-  .eq-bars {
-    display: inline-flex;
-    align-items: flex-end;
-    gap: 2px;
-    height: 9px;
-    width: 10px;
-  }
-  .eq-bars i {
-    display: block;
-    width: 2px;
-    height: 3px;
-    background: var(--ink-dim);
-    transition: background 0.2s ease;
-  }
-  .ctrl-btn.bgm-on .eq-bars i {
-    background: var(--cyan);
-    animation: eqPulse 0.95s ease-in-out infinite alternate;
-  }
-  .ctrl-btn.bgm-on .eq-bars i:nth-child(2) { animation-delay: 0.25s; }
-  .ctrl-btn.bgm-on .eq-bars i:nth-child(3) { animation-delay: 0.52s; }
-  @keyframes eqPulse {
-    0% { height: 2px; }
-    100% { height: 9px; }
-  }
-
-  @media (max-width: 768px) {
-    .top-bar { padding: 9px 12px; gap: 6px; }
-    .brand-en { font-size: 21px; }
-    .brand-title { font-size: 12.5px; letter-spacing: 0.08em; }
-    .brand-tag { display: none; }
-    .top-actions { gap: 4px; }
-    .ctrl-in { padding: 4px 7px; font-size: 10px; letter-spacing: 0.03em; gap: 4px; }
-    .ctrl-lbl-full { display: none; }
-    .ctrl-lbl-short { display: inline; }
-  }
-
-  /* ==================== ASYMMETRIC OPEN STAGE + CONSOLE ==================== */
-  .workspace {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1.22fr) minmax(390px, 480px);
-    overflow: hidden;
-  }
-
-  /* Left Seamless Portrait Stage */
-  .stage-area {
-    position: relative;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 30px 18px 42px;
-    overflow: hidden;
-  }
-
-  /* Peripheral Ghost Numeral & Telemetry Rail (NEVER behind face/head) */
-  .ghost-index {
-    position: absolute;
-    left: 20px;
-    top: 10px;
-    font-family: var(--font-cyber);
-    font-weight: 800;
-    font-size: clamp(90px, 10vw, 136px);
-    line-height: 0.9;
-    letter-spacing: -0.04em;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(242, 237, 228, 0.14);
-    user-select: none;
-    pointer-events: none;
-    z-index: 0;
-    transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .telemetry-rail {
-    position: absolute;
-    left: 14px;
-    bottom: 24px;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
+  .touch-hint {
+    margin-top: 18px;
     font-family: var(--font-mono);
     font-size: 9px;
     font-weight: 300;
-    letter-spacing: 0.24em;
-    color: rgba(242, 237, 228, 0.26);
-    white-space: nowrap;
-    user-select: none;
-    pointer-events: none;
-    z-index: 1;
+    letter-spacing: 0.18em;
+    color: rgba(239, 233, 220, 0.30);
+    line-height: 1.75;
+    transition: opacity 0.8s ease;
   }
-  .telemetry-rail b {
-    font-weight: 400;
-    color: rgba(0, 240, 255, 0.56);
+  .touch-hint.faded { opacity: 0; }
+
+  .corner-tr {
+    position: fixed;
+    top: 28px;
+    right: 32px;
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    pointer-events: auto;
+  }
+  .corner-tr .naked-link {
+    font-family: var(--font-cn);
+    font-size: 12px;
+    letter-spacing: 0.16em;
   }
 
+  /* ==================== GOLDEN-RATIO PORTRAIT STAGE ==================== */
   .portrait-stage {
-    position: relative;
-    z-index: 2;
-    flex: 1;
-    min-height: 0;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-  }
-  /* One-shot laser scan sweep overlay on hairstyle change */
-  .scan-beam {
-    position: absolute;
-    left: 8%;
-    right: 8%;
-    top: -12%;
-    height: 18%;
-    z-index: 5;
+    position: fixed;
+    inset: 0;
+    z-index: 4;
     pointer-events: none;
-    opacity: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(0, 240, 255, 0) 0%,
-      rgba(0, 240, 255, 0.09) 48%,
-      rgba(242, 237, 228, 0.42) 50%,
-      rgba(255, 42, 109, 0.08) 54%,
-      rgba(0, 240, 255, 0) 100%
-    );
   }
-  .scan-beam.run {
-    animation: laserSweep 280ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
-  }
-  @keyframes laserSweep {
-    0% { opacity: 0.95; transform: translateY(0%); }
-    100% { opacity: 0; transform: translateY(620%); }
-  }
-
   .stage-slot {
-    position: relative;
-    height: 100%;
-    max-height: 67vh;
-    max-height: 67dvh;
+    position: fixed;
+    right: clamp(24px, 6.5vw, 108px);
+    bottom: 44px;
+    height: min(84dvh, 760px);
+    max-width: 52vw;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
+    pointer-events: auto;
     cursor: pointer;
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .stage-slot img {
     height: 100%;
@@ -496,632 +286,729 @@
     object-position: center top;
     display: block;
     filter: none !important;
-    -webkit-mask-image: radial-gradient(ellipse 72% 80% at 50% 49%, #000 50%, rgba(0, 0, 0, 0.42) 72%, transparent 95%);
-    mask-image: radial-gradient(ellipse 72% 80% at 50% 49%, #000 50%, rgba(0, 0, 0, 0.42) 72%, transparent 95%);
-    transition: opacity 0.2s ease;
+    /* Seamless edge feather into #05060b void — preserves full shoulders, ZERO hard border */
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 10%, #000 72%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 10%, #000 72%, transparent 100%);
+    mask-composite: intersect;
+    transition: opacity 0.32s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .stage-slot img.swapping { opacity: 0.22; }
+  .stage-slot img.swapping {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
 
-  /* Dual Mirror Compare Mode */
-  .portrait-stage.compare-mode .stage-slot {
-    max-width: 48%;
-    max-height: 57vh;
-    max-height: 57dvh;
+  /* Dual Mirror Compare Mode (still borderless!) */
+  .portrait-stage.compare-mode .stage-slot#slot-a {
+    right: calc(50% + 12px);
+    height: min(68dvh, 580px);
+    max-width: 44vw;
   }
-  .slot-badge {
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 4;
-    padding: 3px 10px;
-    clip-path: var(--chamfer-sm);
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.14em;
-    background: rgba(5, 6, 12, 0.85);
-    border: 1px solid var(--hairline);
-    color: var(--ink-soft);
-    pointer-events: none;
-    white-space: nowrap;
+  .portrait-stage.compare-mode .stage-slot#slot-b {
+    right: auto;
+    left: calc(50% + 12px);
+    height: min(68dvh, 580px);
+    max-width: 44vw;
   }
-  .stage-slot.targeting .slot-badge {
-    background: rgba(0, 240, 255, 0.16);
-    border-color: var(--cyan);
-    color: #fff;
-  }
-  .slot-name-cap {
+  .slot-cap {
+    display: none;
     position: absolute;
     bottom: 6px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 4;
-    font-family: var(--font-cn-serif);
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    color: var(--ivory);
-    text-shadow: 0 2px 12px rgba(5, 6, 12, 0.96);
-    pointer-events: none;
-    white-space: nowrap;
-  }
-
-  /* Floating Stage Caption */
-  .stage-caption {
-    position: relative;
-    z-index: 2;
-    flex-shrink: 0;
-    width: 100%;
-    max-width: 600px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    padding-top: 8px;
-  }
-  .cap-meta-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 4px;
-  }
-  .cap-arch {
     font-family: var(--font-mono);
     font-size: 10px;
-    font-weight: 300;
-    letter-spacing: 0.2em;
-    color: var(--cyan);
-    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ivory-dim);
     white-space: nowrap;
+    text-shadow: 0 2px 12px rgba(5, 6, 11, 0.96);
+    pointer-events: none;
   }
-  .cap-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  /* Slanted prism pigment bars (true un-filtered hex) */
-  .cap-bar {
-    width: 18px;
+  .portrait-stage.compare-mode .slot-cap { display: inline-flex; align-items: center; gap: 6px; }
+  .stage-slot.targeting .slot-cap { color: #fff; }
+  .slot-dot {
+    width: 5px;
     height: 5px;
-    transform: skewX(-24deg);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    filter: none !important;
+    border-radius: 50%;
+    background: var(--ivory-faint);
   }
-  .cap-name {
-    font-family: var(--font-cn-serif);
-    font-size: clamp(28px, 3.2vw, 42px);
+  .stage-slot.targeting .slot-dot { background: var(--ember); box-shadow: 0 0 8px var(--ember); }
+
+  /* Subtle stage fade when overlays open */
+  body.notes-open .portrait-stage .stage-slot#slot-a {
+    opacity: 0.92;
+  }
+  body.picker-open .portrait-stage {
+    opacity: 0.14;
+    transition: opacity 0.35s ease;
+  }
+  body.notes-open .corner-tl,
+  body.notes-open .corner-bl,
+  body.picker-open .corner-tl,
+  body.picker-open .corner-bl,
+  body.picker-open .corner-tr {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ==================== BOTTOM-LEFT HERO TYPOGRAPHY ==================== */
+  .corner-bl {
+    position: fixed;
+    left: 32px;
+    bottom: 58px;
+    z-index: 12;
+    max-width: min(56vw, 680px);
+    pointer-events: auto;
+    transition: opacity 0.3s ease;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-cn);
+    font-size: 12px;
     font-weight: 300;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
+    color: var(--ivory-soft);
+    margin-bottom: 6px;
+    text-shadow: 0 1px 16px rgba(5, 6, 11, 0.9);
+  }
+  .hero-eyebrow .idx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ember);
+    margin-right: 6px;
+  }
+  .hero-eyebrow .sep {
+    color: var(--ivory-faint);
+    margin: 0 8px;
+  }
+  .hero-en {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(42px, 6.2vw, 78px);
+    line-height: 0.96;
+    letter-spacing: -0.015em;
     margin: 0;
     color: var(--ivory);
-    line-height: 1.1;
+    text-shadow: 0 2px 24px rgba(5, 6, 11, 0.85);
+    transition: opacity 0.25s ease;
   }
-  .cap-name.chromatic-in {
-    animation: chromaSettle 320ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+  .hero-en.swapping {
+    opacity: 0.22;
+    text-shadow: 1.8px 0 rgba(255, 86, 48, 0.45), -1.8px 0 rgba(68, 148, 255, 0.45);
   }
-  @keyframes chromaSettle {
-    0% {
-      text-shadow: 3px 0 rgba(0, 240, 255, 0.85), -3px 0 rgba(255, 42, 109, 0.85);
-      opacity: 0.65;
-    }
-    55% {
-      text-shadow: 1.2px 0 rgba(0, 240, 255, 0.35), -1.2px 0 rgba(255, 42, 109, 0.35);
-      opacity: 1;
-    }
-    100% { text-shadow: 0 0 transparent, 0 0 transparent; opacity: 1; }
-  }
-  .cap-en-row {
+  .tick-row {
     display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin-top: 3px;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
   }
-  .cap-en {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 300;
-    font-size: 16.5px;
-    letter-spacing: 0.04em;
-    color: rgba(242, 237, 228, 0.68);
-  }
-  .cap-struct {
-    font-family: var(--font-cn-serif);
-    font-size: 11px;
-    font-weight: 300;
-    color: var(--ink-dim);
-    letter-spacing: 0.08em;
-  }
-  .detail-trigger-shell {
-    flex-shrink: 0;
-    padding: 1px;
-    background: linear-gradient(135deg, var(--hairline-hi) 0%, rgba(0, 240, 255, 0.5) 100%);
-    clip-path: var(--chamfer);
-    transition: background 0.18s ease;
-  }
-  .detail-trigger-shell:hover {
-    background: linear-gradient(135deg, var(--cyan) 0%, var(--ivory) 55%, var(--crimson) 100%);
-  }
-  .detail-trigger {
+  .tick-bars {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 10px 16px;
-    background: rgba(10, 14, 24, 0.90);
-    clip-path: var(--chamfer);
+  }
+  .tick-btn {
+    padding: 6px 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tick-btn i {
+    display: block;
+    width: 1px;
+    height: 9px;
+    background: rgba(239, 233, 220, 0.28);
+    transition: height 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .tick-btn:hover i {
+    height: 13px;
+    background: var(--ivory);
+  }
+  .tick-btn.active i {
+    height: 17px;
+    width: 1.5px;
+    background: var(--ember);
+    box-shadow: 0 0 8px rgba(255, 74, 38, 0.55);
+  }
+  .tick-count {
     font-family: var(--font-mono);
     font-size: 10.5px;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    color: var(--ivory);
+    font-weight: 300;
+    letter-spacing: 0.14em;
+    color: var(--ivory-dim);
     white-space: nowrap;
   }
-  .detail-trigger-shell:hover .detail-trigger {
-    background: rgba(8, 22, 32, 0.95);
-    color: #fff;
+  .arrow-btn {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ivory-soft);
+    padding: 2px 4px;
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+  .arrow-btn:hover { color: var(--ember); }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 16px;
+  }
+  .hero-actions .naked-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    letter-spacing: 0.16em;
+  }
+  .swatch-micro {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 2px;
+  }
+  .swatch-micro i {
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    filter: none !important;
   }
 
-  /* ==================== RIGHT / BOTTOM GAME CONSOLE ==================== */
-  .console-pane {
-    position: relative;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    background: var(--panel-bg);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-left: 1px solid rgba(242, 237, 228, 0.08);
-    overflow: hidden;
+  /* ==================== BOTTOM FULL-WIDTH 1PX MUSIC TIMELINE ==================== */
+  .music-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    pointer-events: auto;
+    background: linear-gradient(180deg, transparent, rgba(5, 6, 11, 0.72) 48%, rgba(5, 6, 11, 0.94));
   }
-  .console-pane::before {
-    content: "";
+  .timeline-hit {
+    position: relative;
+    width: 100%;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .timeline-track {
+    position: relative;
+    width: 100%;
+    height: 1px;
+    background: rgba(239, 233, 220, 0.16);
+  }
+  .timeline-fill {
     position: absolute;
     left: 0;
-    top: 12%;
-    bottom: 12%;
-    width: 1px;
-    background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.35), rgba(255, 42, 109, 0.25), transparent);
+    top: 0;
+    height: 1px;
+    width: 0%;
+    background: rgba(239, 233, 220, 0.62);
+  }
+  .timeline-dot {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ember);
+    box-shadow: 0 0 10px rgba(255, 74, 38, 0.65);
+    transform: translate(-50%, -50%);
     pointer-events: none;
   }
-
-  .console-view {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 16px 20px 16px;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  .console-view.hidden { display: none; }
-
-  .sec-head {
+  .music-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
-  }
-  .sec-label {
+    gap: 12px;
+    padding: 0 32px calc(11px + env(safe-area-inset-bottom, 0px));
     font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 300;
-    letter-spacing: 0.18em;
-    color: var(--ink-dim);
-    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ivory-dim);
   }
-  .sec-label.hi { color: var(--cyan); font-weight: 400; letter-spacing: 0.12em; }
-  .sec-tip {
-    font-family: var(--font-body);
-    font-weight: 300;
-    font-size: 11px;
-    color: var(--ink-soft);
-    margin-bottom: 12px;
-    line-height: 1.55;
-  }
-
-  /* Row 1: Chamfered Collar Silhouette Cards */
-  .collar-row {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 5px;
-    padding-bottom: 4px;
-    margin-bottom: 8px;
-    flex-shrink: 0;
-  }
-  .collar-row::-webkit-scrollbar { display: none; }
-  .collar-shell {
-    padding: 1px;
-    background: var(--hairline);
-    clip-path: var(--chamfer-sm);
-    transition: background 0.15s ease;
-  }
-  .collar-shell:hover { background: var(--hairline-hi); }
-  .collar-shell.active {
-    background: linear-gradient(135deg, var(--cyan) 0%, var(--ivory) 55%, var(--crimson) 100%);
-  }
-  .collar-card {
-    width: 100%;
-    padding: 7px 2px 6px;
-    background: rgba(14, 17, 28, 0.92);
-    clip-path: var(--chamfer-sm);
+  .music-left, .music-right {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 4px;
-    color: var(--ink-soft);
-    transition: all 0.15s ease;
+    gap: 16px;
   }
-  .collar-shell.active .collar-card {
-    background: rgba(8, 22, 32, 0.96);
-    color: #fff;
+  .track-list {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
   }
-  .collar-card svg {
-    width: 23px;
-    height: 23px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.25;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .track-btn {
+    font-family: var(--font-cn);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: var(--ivory-dim);
+    padding-bottom: 1px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
   }
-  .collar-card span {
-    font-family: var(--font-cn-serif);
-    font-size: 9.5px;
-    font-weight: 300;
-    letter-spacing: 0.02em;
+  .track-btn:hover { color: var(--ivory); }
+  .track-btn.active {
+    color: var(--ivory);
+    border-bottom-color: var(--ember);
+  }
+  .track-sep {
+    color: rgba(239, 233, 220, 0.22);
+    font-size: 9px;
+  }
+  .music-ctrl {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--ivory-soft);
+    transition: color 0.15s ease;
     white-space: nowrap;
   }
-  @media (max-width: 899px) {
-    .collar-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .collar-shell {
-      flex-shrink: 0;
-      width: 56px;
-    }
-    .collar-card { padding: 6px 2px 5px; }
+  .music-ctrl:hover { color: #fff; }
+  .play-toggle {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--ivory);
+    min-width: 24px;
+    text-align: right;
   }
 
-  /* Row 2: Hair Group Filter Bar */
-  .group-tabs {
+  /* ==================== OVERLAY 1: FRAMELESS FILM-SHEET PICKER (选造型) ==================== */
+  .overlay-picker {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
     display: flex;
+    flex-direction: column;
+    padding: 28px 36px 70px;
+    background: rgba(5, 6, 11, 0.90);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transition: opacity 0.32s ease, visibility 0.32s ease;
+  }
+  .overlay-picker.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .ov-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 16px;
-    padding: 10px 0 9px;
-    border-top: 1px solid rgba(242, 237, 228, 0.09);
-    border-bottom: 1px solid rgba(242, 237, 228, 0.09);
-    margin-bottom: 12px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    margin-bottom: 22px;
     flex-shrink: 0;
   }
-  .group-tabs::-webkit-scrollbar { display: none; }
-  .gtab {
+  .ov-kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    color: var(--ivory-dim);
+  }
+  .ov-kicker b {
+    font-family: var(--font-cn);
+    font-weight: 300;
+    font-size: 12.5px;
+    color: var(--ivory);
+    margin-right: 10px;
+    letter-spacing: 0.16em;
+  }
+  .ov-close {
+    font-family: var(--font-cn);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--ivory-soft);
+    transition: color 0.15s ease;
+  }
+  .ov-close:hover { color: var(--ember); }
+
+  .collar-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
     flex-shrink: 0;
-    font-family: var(--font-cn-serif);
+  }
+  .collar-btn {
+    font-family: var(--font-cn);
+    font-size: 12.5px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--ivory-dim);
+    padding-bottom: 5px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.16s ease, border-color 0.16s ease;
+    white-space: nowrap;
+  }
+  .collar-btn:hover { color: var(--ivory); }
+  .collar-btn.active {
+    color: #fff;
+    border-bottom-color: var(--ember);
+  }
+  .collar-tip {
+    margin: 12px 0 22px;
     font-size: 12px;
     font-weight: 300;
-    letter-spacing: 0.08em;
-    color: var(--ink-dim);
-    padding-bottom: 4px;
-    border-bottom: 1px solid transparent;
-    white-space: nowrap;
-    transition: all 0.14s ease;
-  }
-  .gtab:hover { color: var(--ivory); }
-  .gtab.active {
-    color: #fff;
-    border-bottom-color: var(--cyan);
-    text-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+    letter-spacing: 0.06em;
+    color: var(--ivory-dim);
+    line-height: 1.6;
+    flex-shrink: 0;
   }
 
-  /* Row 3: Chamfered 4x3 Game Character-Creator Thumbnail Grid */
-  .hair-grid {
+  /* Completely borderless film-sheet portrait grid (6x2 desktop, 4x3 mobile) */
+  .film-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 9px;
-    padding-bottom: 8px;
-  }
-  .hair-tile-shell {
-    padding: 1px;
-    background: rgba(242, 237, 228, 0.12);
-    clip-path: var(--chamfer);
-    transition: transform 0.15s ease, background 0.18s ease, opacity 0.18s ease;
-  }
-  .hair-tile-shell:hover {
-    background: rgba(242, 237, 228, 0.42);
-    transform: translateY(-1px);
-  }
-  .hair-tile-shell.active {
-    background: var(--prism-grad);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
-  }
-  .hair-tile-shell.dimmed { opacity: 0.52; }
-  .hair-tile-shell.dimmed:hover, .hair-tile-shell.dimmed.active { opacity: 1; }
-
-  .hair-tile {
-    position: relative;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px 20px;
+    max-width: 1260px;
     width: 100%;
+    margin: 0 auto;
+    padding-bottom: 24px;
+  }
+  .film-item {
     display: flex;
     flex-direction: column;
-    background: var(--tile-bg);
-    clip-path: var(--chamfer);
-    overflow: hidden;
+    align-items: flex-start;
+    text-align: left;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .hair-tile img {
+  .film-item:hover { transform: translateY(-3px); }
+  .film-item.dimmed { opacity: 0.30; }
+  .film-item.dimmed:hover { opacity: 0.85; }
+  .film-img-wrap {
+    position: relative;
     width: 100%;
     aspect-ratio: 3 / 4;
+    overflow: hidden;
+  }
+  .film-img-wrap img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     object-position: center top;
     display: block;
     filter: none !important;
-    background: #07090f;
+    -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, #000 62%, transparent 99%);
+    mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, #000 62%, transparent 99%);
   }
-  .tile-idx {
-    position: absolute;
-    top: 4px;
-    left: 5px;
+  .film-meta {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+  }
+  .film-idx {
     font-family: var(--font-mono);
-    font-size: 9px;
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    color: rgba(242, 237, 228, 0.85);
-    text-shadow: 0 1px 6px rgba(5, 6, 12, 0.95);
-    pointer-events: none;
+    font-size: 9.5px;
+    color: var(--ivory-dim);
+    flex-shrink: 0;
   }
-  .hair-tile-shell.active .tile-idx { color: var(--cyan); }
-  .tile-rec {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    font-family: var(--font-mono);
-    font-size: 8px;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    line-height: 1;
-    padding: 3px 5px;
-    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 0 100%);
-    background: var(--cyan);
-    color: #051018;
-  }
-  .tile-label {
-    padding: 6px 3px 7px;
-    font-family: var(--font-cn-serif);
-    font-size: 11px;
+  .film-item.active .film-idx { color: var(--ember); }
+  .film-name {
+    font-family: var(--font-cn);
+    font-size: 12px;
     font-weight: 300;
-    line-height: 1.25;
-    letter-spacing: 0.05em;
-    text-align: center;
-    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+    color: var(--ivory-soft);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .hair-tile-shell.active .tile-label {
+  .film-item.active .film-name {
     color: #fff;
-    font-weight: 400;
+    border-bottom: 1px solid var(--ember);
+    padding-bottom: 1px;
+  }
+  .film-rec-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--ember);
+    box-shadow: 0 0 6px var(--ember);
+    flex-shrink: 0;
+    margin-left: auto;
   }
 
-  /* Progressive Details View */
-  .details-header {
+  /* ==================== OVERLAY 2: 1PX HAIRLINE STYLING NOTES (妆造笔记) ==================== */
+  .overlay-notes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(500px, 100vw);
+    z-index: 32;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 36px 76px;
+    background: linear-gradient(90deg, rgba(5, 6, 11, 0.96) 0%, rgba(5, 6, 11, 0.92) 76%, rgba(5, 6, 11, 0) 100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-18px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s ease;
+  }
+  .overlay-notes.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+  .notes-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 14px;
-    margin-bottom: 6px;
-    border-bottom: 1px solid var(--hairline);
-    gap: 10px;
-  }
-  .back-btn-shell {
-    padding: 1px;
-    background: var(--hairline-hi);
-    clip-path: var(--chamfer-sm);
+    margin-bottom: 26px;
     flex-shrink: 0;
   }
-  .back-btn-shell:hover { background: var(--cyan); }
-  .back-btn {
-    padding: 5px 11px;
-    background: rgba(11, 14, 24, 0.92);
-    clip-path: var(--chamfer-sm);
+  .notes-title-block { margin-bottom: 24px; flex-shrink: 0; }
+  .notes-idx {
     font-family: var(--font-mono);
     font-size: 10.5px;
-    letter-spacing: 0.08em;
-    color: var(--cyan);
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+    letter-spacing: 0.2em;
+    color: var(--ember);
+    margin-bottom: 6px;
   }
-  .back-btn:hover { color: #fff; }
-  .det-title {
-    font-family: var(--font-cn-serif);
-    font-size: 24px;
+  .notes-hero-en {
+    font-family: var(--font-display);
     font-weight: 300;
-    letter-spacing: 0.08em;
-    margin: 10px 0 2px;
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1;
+    margin: 0;
     color: var(--ivory);
   }
-  .det-en {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 16px;
-    color: rgba(242, 237, 228, 0.65);
-    margin-bottom: 4px;
+  .notes-cn {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 0.14em;
+    color: var(--ivory-soft);
   }
-  .det-sub {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--ink-dim);
-    margin-bottom: 14px;
-    letter-spacing: 0.04em;
+  .notes-struct {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--ivory-dim);
+    letter-spacing: 0.06em;
   }
 
-  .acc-item { border-top: 1px solid var(--hairline); }
-  .acc-item:last-child { border-bottom: 1px solid var(--hairline); }
+  .acc-item {
+    border-top: 1px solid var(--rule);
+  }
+  .acc-item:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
   .acc-btn {
     width: 100%;
-    padding: 15px 0;
+    padding: 18px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
     text-align: left;
   }
   .acc-left {
     display: flex;
     align-items: center;
-    gap: 9px;
-    font-family: var(--font-cn-serif);
-    font-size: 13.5px;
+    gap: 10px;
+    font-family: var(--font-cn);
+    font-size: 14px;
     font-weight: 300;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.10em;
     color: var(--ivory);
     flex-wrap: wrap;
     min-width: 0;
   }
-  .acc-idx {
+  .acc-num {
     font-family: var(--font-mono);
     font-size: 10.5px;
-    color: var(--cyan);
-    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.12em;
+    color: var(--ember);
   }
   .acc-sign {
     font-family: var(--font-mono);
     font-size: 15px;
-    color: var(--ink-dim);
+    color: var(--ivory-dim);
     flex-shrink: 0;
   }
-  .acc-item.open .acc-sign { color: var(--cyan); }
+  .acc-item.open .acc-sign { color: var(--ember); }
   .acc-body {
     display: none;
-    padding: 0 0 16px;
-    font-family: var(--font-body);
-    font-weight: 300;
+    padding: 0 0 20px;
     font-size: 12.5px;
-    line-height: 1.76;
-    color: var(--ink-soft);
+    font-weight: 300;
+    line-height: 1.82;
+    color: var(--ivory-soft);
+    letter-spacing: 0.03em;
   }
   .acc-item.open .acc-body { display: block; }
-  .acc-p { margin: 0 0 8px; }
+  .acc-p { margin: 0 0 9px; }
   .acc-p:last-child { margin-bottom: 0; }
   .accent-line {
-    border-left: 2px solid var(--cyan);
-    padding-left: 11px;
+    border-left: 1.5px solid var(--ember);
+    padding-left: 12px;
     color: var(--ivory);
-    margin: 9px 0 0;
+    margin: 10px 0 0;
   }
-  .tone-switch {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 12px 0 9px;
-  }
-  .tone-pill-shell {
-    padding: 1px;
-    background: var(--hairline);
-    clip-path: var(--chamfer-sm);
-  }
-  .tone-pill-shell.active { background: var(--cyan); }
-  .tone-pill {
-    padding: 4px 10px;
-    background: rgba(12, 16, 26, 0.92);
-    clip-path: var(--chamfer-sm);
-    font-family: var(--font-cn-serif);
-    font-size: 11px;
-    font-weight: 300;
-    color: var(--ink-soft);
-  }
-  .tone-pill-shell.active .tone-pill { background: rgba(8, 22, 32, 0.96); color: #fff; }
   .swatch-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 9px 12px;
-    margin: 10px 0 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    margin: 12px 0 14px;
   }
   .swatch-it {
     display: flex;
     align-items: center;
     gap: 9px;
-    font-family: var(--font-body);
-    font-weight: 300;
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--ivory);
   }
-  .sw-bar {
-    width: 18px;
-    height: 6px;
-    transform: skewX(-24deg);
-    border: 1px solid rgba(255, 255, 255, 0.4);
+  .sw-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.42);
     flex-shrink: 0;
     filter: none !important;
   }
-  .copy-shell {
+  .tone-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 14px 0 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(239, 233, 220, 0.08);
+  }
+  .tone-btn {
+    font-family: var(--font-cn);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: var(--ivory-dim);
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .tone-btn:hover { color: var(--ivory); }
+  .tone-btn.active {
+    color: #fff;
+    border-bottom-color: var(--ember);
+  }
+  .copy-link {
     display: inline-block;
     margin-top: 10px;
-    padding: 1px;
-    background: var(--hairline-hi);
-    clip-path: var(--chamfer-sm);
-  }
-  .copy-shell:hover { background: var(--cyan); }
-  .copy-btn {
-    padding: 7px 14px;
-    background: rgba(12, 16, 26, 0.92);
-    clip-path: var(--chamfer-sm);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
+    font-family: var(--font-cn);
+    font-size: 12px;
+    letter-spacing: 0.14em;
     color: var(--ivory);
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(239, 233, 220, 0.42);
+    transition: color 0.15s ease, border-color 0.15s ease;
   }
+  .copy-link:hover { color: var(--ember); border-bottom-color: var(--ember); }
 
-  /* ==================== MOBILE LAYOUT (100dvh GAME CREATOR) ==================== */
+  /* ==================== MOBILE LAYOUT (<900px) ==================== */
   @media (max-width: 899px) {
-    .workspace {
-      grid-template-columns: 1fr;
-      grid-template-rows: 45dvh minmax(0, 1fr);
-    }
-    .stage-area {
-      padding: 4px 12px 6px;
-    }
-    .ghost-index {
-      left: 10px;
-      top: 6px;
-      font-size: 54px;
-      -webkit-text-stroke: 1px rgba(242, 237, 228, 0.14);
-    }
-    .telemetry-rail { display: none; }
-    .stage-slot { max-height: 35dvh; }
-    .portrait-stage.compare-mode .stage-slot { max-height: 32dvh; }
-    .stage-caption {
-      padding-top: 2px;
-      align-items: center;
-      gap: 10px;
-    }
-    .cap-meta-row { gap: 8px; margin-bottom: 2px; }
-    .cap-arch { font-size: 8.5px; letter-spacing: 0.12em; }
-    .cap-bar { width: 12px; height: 4px; }
-    .cap-name { font-size: 20px; letter-spacing: 0.05em; }
-    .cap-en-row { display: none; }
-    .detail-trigger { padding: 7px 10px; font-size: 9.5px; letter-spacing: 0.06em; }
+    .corner-tl { top: 18px; left: 18px; }
+    .brand-en { font-size: 20px; }
+    .brand-sub { font-size: 8.5px; letter-spacing: 0.16em; margin-top: 4px; }
+    .touch-hint { display: none; }
 
-    .console-pane {
-      border-left: none;
-      border-top: 1px solid rgba(242, 237, 228, 0.09);
+    .corner-tr { top: 20px; right: 18px; gap: 14px; }
+    .corner-tr .naked-link { font-size: 11.5px; letter-spacing: 0.10em; }
+
+    .stage-slot {
+      top: 56px;
+      bottom: auto;
+      right: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      height: min(49dvh, 430px);
+      max-width: 84vw;
+      align-items: center;
     }
-    .console-pane::before { display: none; }
-    .console-view {
-      padding: 9px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    .portrait-stage.compare-mode .stage-slot#slot-a {
+      top: 76px;
+      bottom: auto;
+      right: auto;
+      left: 26%;
+      transform: translateX(-50%);
+      height: 41dvh;
+      max-width: 46vw;
     }
-    .sec-head { margin-bottom: 6px; }
-    .sec-label { font-size: 9.5px; letter-spacing: 0.12em; }
-    .sec-tip { display: none; }
-    .collar-shell { width: 55px; }
-    .collar-card svg { width: 21px; height: 21px; }
-    .group-tabs { padding: 7px 0 6px; margin-bottom: 8px; gap: 13px; }
-    .gtab { font-size: 11px; }
-    .hair-grid { gap: 7px; }
-    .tile-idx { font-size: 8px; top: 3px; left: 4px; }
-    .tile-rec { font-size: 7px; padding: 2px 3.5px; top: 3px; right: 3px; }
-    .tile-label { font-size: 10px; padding: 5px 2px; line-height: 1.3; letter-spacing: 0.02em; }
+    .portrait-stage.compare-mode .stage-slot#slot-b {
+      top: 76px;
+      bottom: auto;
+      right: auto;
+      left: 74%;
+      transform: translateX(-50%);
+      height: 41dvh;
+      max-width: 46vw;
+    }
+
+    .corner-bl {
+      left: 18px;
+      right: 18px;
+      bottom: 60px;
+      max-width: none;
+    }
+    .hero-eyebrow { font-size: 11px; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .hero-en { font-size: clamp(34px, 10vw, 48px); }
+    .tick-row { margin-top: 12px; gap: 10px; }
+    .tick-bars { gap: 4px; }
+    .tick-btn { padding: 5px 1.5px; }
+    .hero-actions { margin-top: 12px; gap: 20px; }
+
+    .music-row {
+      padding: 0 18px calc(10px + env(safe-area-inset-bottom, 0px));
+      font-size: 9.5px;
+      gap: 8px;
+    }
+    .music-left, .music-right { gap: 10px; }
+    .track-list { gap: 7px; }
+    .track-btn { font-size: 10px; letter-spacing: 0.06em; }
+
+    .overlay-picker { padding: 20px 18px 72px; }
+    .collar-strip {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 16px;
+      padding-bottom: 10px;
+    }
+    .collar-strip::-webkit-scrollbar { display: none; }
+    .collar-tip { margin: 10px 0 16px; font-size: 11.5px; }
+    .film-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px 10px;
+    }
+    .film-meta { gap: 4px; margin-top: 5px; }
+    .film-idx { font-size: 8px; }
+    .film-name { font-size: 10px; letter-spacing: 0.02em; }
+
+    .overlay-notes {
+      width: 100vw;
+      padding: 20px 20px 76px;
+      background: rgba(5, 6, 11, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
   }
 
   /* Lightbox & Toast */
@@ -1129,7 +1016,7 @@
     position: fixed;
     inset: 0;
     z-index: 200;
-    background: rgba(5, 6, 12, 0.96);
+    background: rgba(5, 6, 11, 0.96);
     display: none;
     align-items: center;
     justify-content: center;
@@ -1140,20 +1027,19 @@
   #lightbox img { max-width: 94vw; max-height: 90vh; filter: none !important; }
   #toast {
     position: fixed;
-    top: 16px;
+    top: 24px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 250;
-    background: rgba(8, 12, 22, 0.96);
-    border: 1px solid var(--cyan-edge);
-    clip-path: var(--chamfer-sm);
-    color: var(--ivory);
     font-family: var(--font-mono);
     font-size: 10.5px;
-    letter-spacing: 0.1em;
-    padding: 8px 18px;
+    letter-spacing: 0.16em;
+    color: var(--ivory);
+    border-bottom: 1px solid var(--ember);
+    padding: 4px 2px;
     display: none;
     white-space: nowrap;
+    text-shadow: 0 2px 14px rgba(5, 6, 11, 0.95);
   }
 </style>
 </head>
@@ -1162,133 +1048,122 @@
 <canvas id="atelier-canvas" aria-hidden="true"></canvas>
 <div class="film-grain" aria-hidden="true"></div>
 
-<!-- ==================== LOCK SCREEN ==================== -->
+<!-- ==================== BORDERLESS LOCK SCREEN ==================== -->
 <div id="lock-screen">
-  <div class="gate-ghost" aria-hidden="true">N·L</div>
-  <div class="gate-rail" aria-hidden="true">SYS.ATELIER // ENCRYPTED VAULT</div>
-  <div class="gate-content">
-    <h1 class="gate-brand">N · L</h1>
-    <div class="gate-sub">CYBER · HAUTE STYLING ATELIER</div>
-    <div class="pin-row" id="pin-slots">
-      <div class="pin-slot"></div>
-      <div class="pin-slot"></div>
-      <div class="pin-slot"></div>
-      <div class="pin-slot"></div>
-    </div>
-    <div class="gate-msg" id="gate-msg">ENTER 4-DIGIT PASSCODE // 输入口令</div>
-    <div class="keypad" id="keypad">
-      <button class="key-btn" data-k="1">1</button>
-      <button class="key-btn" data-k="2">2</button>
-      <button class="key-btn" data-k="3">3</button>
-      <button class="key-btn" data-k="4">4</button>
-      <button class="key-btn" data-k="5">5</button>
-      <button class="key-btn" data-k="6">6</button>
-      <button class="key-btn" data-k="7">7</button>
-      <button class="key-btn" data-k="8">8</button>
-      <button class="key-btn" data-k="9">9</button>
-      <button class="key-btn fn" data-k="clear">CLR</button>
-      <button class="key-btn" data-k="0">0</button>
-      <button class="key-btn fn" data-k="back">DEL</button>
-    </div>
+  <h1 class="gate-brand">N · L</h1>
+  <div class="gate-sub">SILK · FREQUENCY ATELIER</div>
+  <div class="pin-row" id="pin-slots">
+    <div class="pin-dash"></div>
+    <div class="pin-dash"></div>
+    <div class="pin-dash"></div>
+    <div class="pin-dash"></div>
+  </div>
+  <div class="gate-msg" id="gate-msg">输入 4 位口令进入</div>
+  <div class="keypad" id="keypad">
+    <button class="key-btn" data-k="1">1</button>
+    <button class="key-btn" data-k="2">2</button>
+    <button class="key-btn" data-k="3">3</button>
+    <button class="key-btn" data-k="4">4</button>
+    <button class="key-btn" data-k="5">5</button>
+    <button class="key-btn" data-k="6">6</button>
+    <button class="key-btn" data-k="7">7</button>
+    <button class="key-btn" data-k="8">8</button>
+    <button class="key-btn" data-k="9">9</button>
+    <button class="key-btn fn" data-k="clear">清空</button>
+    <button class="key-btn" data-k="0">0</button>
+    <button class="key-btn fn" data-k="back">退格</button>
   </div>
 </div>
 
-<!-- ==================== MAIN APP ==================== -->
+<!-- ==================== MAIN BORDERLESS STAGE ==================== -->
 <div id="app-root" class="hidden">
-  <header class="top-bar">
-    <div class="brand-wrap">
-      <span class="brand-en" id="brand-en">N · L</span>
-      <span class="brand-title" id="brand-title">造型台</span>
-      <span class="brand-tag" id="brand-tag">// CYBER ATELIER</span>
-    </div>
-    <div class="top-actions">
-      <div class="ctrl-btn" id="btn-compare-wrap">
-        <button class="ctrl-in" id="btn-compare"><span class="ctrl-lbl-full">DUAL · 双镜</span><span class="ctrl-lbl-short">双镜</span></button>
-      </div>
-      <div class="ctrl-btn" id="btn-bgm-wrap">
-        <button class="ctrl-in" id="btn-bgm-track">
-          <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span id="bgm-label-full" class="ctrl-lbl-full">BGM · 霓虹</span>
-          <span id="bgm-label-short" class="ctrl-lbl-short">霓虹</span>
-        </button>
-      </div>
-      <div class="ctrl-btn">
-        <button class="ctrl-in" id="btn-bgm-vol"><span class="ctrl-lbl-full" id="vol-label-full">VOL · 柔音</span><span class="ctrl-lbl-short" id="vol-label-short">柔音</span></button>
-      </div>
-      <div class="ctrl-btn" id="btn-relock-wrap">
-        <button class="ctrl-in" id="btn-relock"><span class="ctrl-lbl-full">LOCK</span><span class="ctrl-lbl-short">锁</span></button>
-      </div>
-    </div>
+  <!-- Top Left -->
+  <header class="corner-tl">
+    <div class="brand-en" id="brand-en">N · L</div>
+    <div class="brand-sub" id="brand-sub">03 · SILK OBSERVATORY</div>
+    <div class="touch-hint" id="touch-hint">DRAG TO ORBIT · TAP TO PLUCK<br>拖动旋转光丝 · 轻点拨响泛音</div>
   </header>
 
-  <main class="workspace">
-    <!-- Left / Top Seamless Portrait Stage -->
-    <section class="stage-area">
-      <div class="ghost-index" id="ghost-index" aria-hidden="true">03</div>
-      <div class="telemetry-rail" aria-hidden="true">SYS.ATELIER <b>//</b> TRUE-TONE CALIBRATED</div>
+  <!-- Top Right -->
+  <nav class="corner-tr">
+    <button class="naked-link" id="btn-top-picker">选造型</button>
+    <button class="naked-link" id="btn-compare">双镜</button>
+    <button class="naked-link" id="btn-relock">锁定</button>
+  </nav>
 
-      <div class="portrait-stage" id="portrait-stage">
-        <div class="scan-beam" id="scan-beam" aria-hidden="true"></div>
-        <div class="stage-slot" id="slot-a">
-          <span class="slot-badge" id="badge-a" style="display:none;">LOOK A</span>
-          <img id="img-a" src="" alt="">
-          <span class="slot-name-cap" id="cap-a" style="display:none;"></span>
-        </div>
-        <div class="stage-slot" id="slot-b" style="display:none;">
-          <span class="slot-badge" id="badge-b">LOOK B</span>
-          <img id="img-b" src="" alt="">
-          <span class="slot-name-cap" id="cap-b"></span>
-        </div>
+  <!-- Golden-Ratio Portrait Stage -->
+  <div class="portrait-stage" id="portrait-stage">
+    <div class="stage-slot" id="slot-a">
+      <img id="img-a" src="" alt="">
+      <span class="slot-cap" id="cap-a"><i class="slot-dot"></i><span id="cap-a-txt">LOOK A</span></span>
+    </div>
+    <div class="stage-slot" id="slot-b" style="display:none;">
+      <img id="img-b" src="" alt="">
+      <span class="slot-cap" id="cap-b"><i class="slot-dot"></i><span id="cap-b-txt">LOOK B</span></span>
+    </div>
+  </div>
+
+  <!-- Bottom-Left Editorial Hero Typography -->
+  <section class="corner-bl">
+    <div class="hero-eyebrow" id="hero-eyebrow"></div>
+    <h1 class="hero-en" id="hero-en">Hush Clavicle</h1>
+    <div class="tick-row">
+      <div class="tick-bars" id="tick-bars"></div>
+      <span class="tick-count" id="tick-count">03 / 12</span>
+      <button class="arrow-btn" id="btn-prev" aria-label="上一款">←</button>
+      <button class="arrow-btn" id="btn-next" aria-label="下一款">→</button>
+    </div>
+    <div class="hero-actions">
+      <button class="naked-link underlined" id="btn-open-picker">选造型</button>
+      <button class="naked-link underlined" id="btn-open-notes">妆造笔记<span class="swatch-micro" id="hero-swatches"></span></button>
+    </div>
+  </section>
+
+  <!-- Overlay 1: Frameless Film-Sheet Picker -->
+  <section class="overlay-picker" id="overlay-picker" aria-hidden="true">
+    <div class="ov-head">
+      <div class="ov-kicker"><b>选造型</b>ARCHIVE · 12 PORTRAITS</div>
+      <button class="ov-close" id="btn-close-picker">关闭 ×</button>
+    </div>
+    <div class="collar-strip" id="collar-strip"></div>
+    <div class="collar-tip" id="collar-tip"></div>
+    <div class="film-grid" id="film-grid"></div>
+  </section>
+
+  <!-- Overlay 2: 1px Hairline Styling Notes -->
+  <aside class="overlay-notes" id="overlay-notes" aria-hidden="true">
+    <div class="notes-top">
+      <button class="naked-link" id="btn-notes-back">← 返回</button>
+      <button class="ov-close" id="btn-close-notes">关闭 ×</button>
+    </div>
+    <div class="notes-title-block">
+      <div class="notes-idx" id="notes-idx">03 // HUSH · CLAVICLE</div>
+      <h2 class="notes-hero-en" id="notes-hero-en"></h2>
+      <div class="notes-cn" id="notes-cn"></div>
+      <div class="notes-struct" id="notes-struct"></div>
+    </div>
+    <div id="notes-accordions"></div>
+  </aside>
+
+  <!-- Bottom 1px Full-Width Music Timeline -->
+  <footer class="music-bar">
+    <div class="timeline-hit" id="timeline-hit" role="slider" aria-label="音乐进度">
+      <div class="timeline-track">
+        <div class="timeline-fill" id="timeline-fill"></div>
+        <span class="timeline-dot" id="timeline-dot"></span>
       </div>
-
-      <div class="stage-caption">
-        <div style="min-width:0;">
-          <div class="cap-meta-row">
-            <span class="cap-arch" id="stage-arch-tag">HUSH // CLAVICLE</span>
-            <div class="cap-dots" id="stage-dots"></div>
-          </div>
-          <h1 class="cap-name" id="stage-name"></h1>
-          <div class="cap-en-row">
-            <span class="cap-en" id="stage-en-name"></span>
-            <span class="cap-struct" id="stage-struct"></span>
-          </div>
-        </div>
-        <div class="detail-trigger-shell">
-          <button class="detail-trigger" id="btn-open-details"><span class="ctrl-lbl-full">DETAIL · 妆造解析 ↗</span><span class="ctrl-lbl-short">详情 ↗</span></button>
-        </div>
+    </div>
+    <div class="music-row">
+      <div class="music-left">
+        <span id="music-time">0:00 / 1:12</span>
+        <span class="track-list" id="track-list"></span>
       </div>
-    </section>
-
-    <!-- Right / Bottom Game-Style Visual Console -->
-    <aside class="console-pane">
-      <!-- Picker View -->
-      <div class="console-view" id="view-picker">
-        <div class="sec-head">
-          <span class="sec-label">01 // COLLAR SILHOUETTE</span>
-          <span class="sec-label hi" id="active-outfit-label">自由试发</span>
-        </div>
-        <div class="collar-row" id="collar-row"></div>
-        <div class="sec-tip" id="outfit-tip"></div>
-
-        <div class="group-tabs" id="group-tabs"></div>
-        <div class="hair-grid" id="hair-grid"></div>
+      <div class="music-right">
+        <button class="music-ctrl" id="btn-bgm-vol">声音：轻</button>
+        <button class="play-toggle" id="btn-bgm-play" aria-label="播放或暂停">PLAY</button>
       </div>
-
-      <!-- Progressive Details View -->
-      <div class="console-view hidden" id="view-details">
-        <div class="details-header">
-          <div class="back-btn-shell">
-            <button class="back-btn" id="btn-back-picker">← BACK</button>
-          </div>
-          <span class="sec-label hi" id="det-code"></span>
-        </div>
-        <div class="det-title" id="det-title"></div>
-        <div class="det-en" id="det-en"></div>
-        <div class="det-sub" id="det-sub"></div>
-        <div id="det-accordions"></div>
-      </div>
-    </aside>
-  </main>
+    </div>
+  </footer>
 </div>
 
 <div id="lightbox"><img id="lightbox-img" src="" alt="Portrait"></div>
@@ -1300,51 +1175,63 @@
 (function() {
   const MODE = window.__WARDROBE_MODE__ || "encrypted";
   const IS_FILE = window.location.protocol === "file:";
-  const STORAGE_MCK = "nl_atelier_mck_v6";
+  const STORAGE_MCK = "nl_atelier_mck_v7";
 
   let DB = null;
   const IMG_URLS = {};
-  let lastDecodedLookId = null;
-  let scrambleTimer = null;
 
   const state = {
     outfit: "any",
-    group: "all",
     tone: "light",
     slotA: "studio_03",
     slotB: "studio_05",
     compareMode: false,
     activeSlot: "a",
-    showDetails: false,
+    pickerOpen: false,
+    notesOpen: false,
     openAcc: null
   };
 
-  /* ==================== COLLAR LINE-ART SVG ICONS ==================== */
-  const COLLAR_SVGS = {
-    any: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" opacity="0.72"/><circle cx="16" cy="16" r="2.2"/></svg>',
-    off_vneck: '<svg viewBox="0 0 32 32"><path d="M5 12l5-2 6 8 6-8 5 2v14H5z"/><path d="M6 12c4 3 16 3 20 0"/></svg>',
-    crew_tee: '<svg viewBox="0 0 32 32"><path d="M6 10l5-3c1.5 3.5 8.5 3.5 10 0l5 3 2 6-4 1v9H8v-9l-4-1z"/></svg>',
-    halter_strap: '<svg viewBox="0 0 32 32"><path d="M12 6l-2 9-2 11h16l-2-11-2-9"/><path d="M12 6h8"/><path d="M10 15h12"/></svg>',
-    stand_hoodie: '<svg viewBox="0 0 32 32"><path d="M11 6h10v5l6 4v11H5V15l6-4z"/><path d="M16 11v15"/></svg>',
-    shirt_blazer: '<svg viewBox="0 0 32 32"><path d="M7 8l5-2 4 9 4-9 5 2 1 18H6z"/><path d="M12 6l-3 7 7 5 7-5-3-7"/></svg>',
-    gown_qipao: '<svg viewBox="0 0 32 32"><path d="M12 6h8v4l4 3 2 13H6l2-13 4-3z"/><path d="M16 10c2 2 5 3 8 3"/></svg>'
+  /* ==================== 12 DISTINCT 3D SILK-STRAND WAVE PROFILES ==================== */
+  // amp, freqX, freqZ, twist, stepQuant, wing, dualHarm, crown, slope, braid, dome
+  const WAVE_PROFILES = {
+    studio_01: { amp: 0.42, fx: 0.65, fz: 0.35, twist: 0.00, step: 0.0, wing: 0.00, dual: 0.00, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 }, // sleek laminar
+    studio_02: { amp: 1.45, fx: 1.45, fz: 0.90, twist: 0.12, step: 0.0, wing: 0.15, dual: 0.10, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 }, // grand S-waves
+    studio_03: { amp: 0.95, fx: 1.05, fz: 0.85, twist: 0.05, step: 0.0, wing: 1.25, dual: 0.18, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 }, // inward C-wings
+    studio_04: { amp: 0.90, fx: 1.20, fz: 1.15, twist: 0.00, step: 0.0, wing: 0.20, dual: 1.10, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 }, // dual feathered harmonics
+    studio_05: { amp: 0.98, fx: 1.10, fz: 0.45, twist: 0.00, step: 1.0, wing: 0.00, dual: 0.00, crown: 0.00, slope: 0.00, braid: 0.00, dome: 0.00 }, // quantized blunt terraces
+    studio_06: { amp: 0.88, fx: 1.35, fz: 0.72, twist: 0.28, step: 0.0, wing: 0.10, dual: 0.20, crown: 0.00, slope: 1.15, braid: 0.00, dome: 0.00 }, // asymmetric tilt
+    studio_07: { amp: 0.80, fx: 0.95, fz: 0.95, twist: 0.00, step: 0.0, wing: 0.00, dual: 0.12, crown: 1.35, slope: 0.00, braid: 0.00, dome: 0.00 }, // lifted crown peak
+    studio_08: { amp: 1.05, fx: 0.90, fz: 0.65, twist: 0.15, step: 0.0, wing: 0.00, dual: 0.00, crown: 0.40, slope: 0.95, braid: 0.00, dome: 0.00 }, // ascending sweep
+    studio_09: { amp: 0.58, fx: 0.58, fz: 0.50, twist: 0.06, step: 0.0, wing: 0.30, dual: 0.00, crown: 0.00, slope: -0.35, braid: 0.00, dome: 0.00 }, // calm low swell
+    studio_10: { amp: 0.96, fx: 1.15, fz: 1.05, twist: 1.25, step: 0.0, wing: 0.00, dual: 0.10, crown: 0.35, slope: 0.00, braid: 0.00, dome: 0.00 }, // torsioned twist
+    studio_11: { amp: 0.92, fx: 1.55, fz: 0.80, twist: 0.08, step: 0.0, wing: 0.00, dual: 0.00, crown: 0.00, slope: 0.00, braid: 1.25, dome: 0.00 }, // twin phase-braid
+    studio_12: { amp: 0.72, fx: 0.75, fz: 0.75, twist: 0.00, step: 0.0, wing: 0.10, dual: 0.00, crown: 0.00, slope: 0.00, braid: 0.00, dome: 1.35 }  // sculptural dome
   };
+  const PROF_KEYS = Object.keys(WAVE_PROFILES.studio_03);
+  const curProf = { ...WAVE_PROFILES.studio_03 };
+  let targetProf = WAVE_PROFILES.studio_03;
 
-  /* ==================== AMBIENT BGM ENGINE (NEON DEFAULT) ==================== */
+  /* ==================== AMBIENT BGM + SCRUB + TOUCH OVERTONE PLUCK ==================== */
   const TRACKS = [
-    { key: "neon", label: "霓虹" },
     { key: "diurnal", label: "晨雾" },
+    { key: "neon", label: "霓虹" },
     { key: "velvet", label: "夜色" }
   ];
   const VOLS = [
-    { label: "柔音", gain: 0.24 },
-    { label: "饱满", gain: 0.56 },
-    { label: "静音", gain: 0.0 }
+    { label: "轻", gain: 0.24 },
+    { label: "满", gain: 0.54 },
+    { label: "关", gain: 0.0 }
   ];
+  const PENTATONIC = [293.66, 329.63, 349.23, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
+
   const audio = {
     ctx: null,
-    master: null,
+    filter: null,
     analyser: null,
+    master: null,
+    delay: null,
+    delayFb: null,
     freq: null,
     src: null,
     cache: {},
@@ -1352,20 +1239,47 @@
     volIdx: 0,
     playing: false,
     started: false,
+    pausedOffset: 0,
+    playStartCtxTime: 0,
+    duration: 72,
     seq: 0,
     bass: 0,
+    mid: 0,
+    lastPluck: 0,
+    scrubbing: false,
     el: document.getElementById("fallback-audio")
   };
 
-  function syncBgmUi() {
-    const tr = TRACKS[audio.trackIdx];
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  function getTrackTime() {
+    if (IS_FILE) return audio.el.currentTime || 0;
+    if (!audio.playing || !audio.ctx || !audio.duration) return audio.pausedOffset || 0;
+    const raw = audio.ctx.currentTime - audio.playStartCtxTime;
+    return ((raw % audio.duration) + audio.duration) % audio.duration;
+  }
+
+  function syncMusicUi() {
     const vl = VOLS[audio.volIdx];
-    document.getElementById("bgm-label-full").textContent = "BGM · " + tr.label;
-    document.getElementById("bgm-label-short").textContent = tr.label;
-    document.getElementById("btn-bgm-wrap").classList.toggle("bgm-on", audio.playing && vl.gain > 0);
-    document.getElementById("btn-bgm-wrap").classList.toggle("active", audio.playing && vl.gain > 0);
-    document.getElementById("vol-label-full").textContent = "VOL · " + vl.label;
-    document.getElementById("vol-label-short").textContent = vl.label;
+    document.getElementById("btn-bgm-vol").textContent = "声音：" + vl.label;
+    document.getElementById("btn-bgm-play").textContent = audio.playing ? "II" : "PLAY";
+    const list = document.getElementById("track-list");
+    list.innerHTML = TRACKS.map((tr, idx) =>
+      `<button class="track-btn ${idx === audio.trackIdx ? "active" : ""}" data-tidx="${idx}">${tr.label}</button>` +
+      (idx < TRACKS.length - 1 ? '<span class="track-sep">·</span>' : "")
+    ).join("");
+    list.querySelectorAll("[data-tidx]").forEach(btn => {
+      btn.onclick = () => {
+        const i = Number(btn.getAttribute("data-tidx"));
+        pluckSilk(0.2 + i * 0.3, 0.35);
+        playTrack(i, 0, false);
+      };
+    });
   }
 
   function ensureAudioCtx() {
@@ -1374,16 +1288,41 @@
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       const ctx = new AC();
-      const master = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 16000;
+      filter.Q.value = 0.7;
+
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 256;
-      analyser.smoothingTimeConstant = 0.82;
+      analyser.smoothingTimeConstant = 0.84;
+
+      const master = ctx.createGain();
       master.gain.value = 0.0;
+
+      // Soft stereo feedback echo bus for silk overtone plucks
+      const delay = ctx.createDelay(1.0);
+      delay.delayTime.value = 0.26;
+      const delayFb = ctx.createGain();
+      delayFb.gain.value = 0.24;
+      const delayTone = ctx.createBiquadFilter();
+      delayTone.type = "lowpass";
+      delayTone.frequency.value = 2600;
+      delay.connect(delayTone);
+      delayTone.connect(delayFb);
+      delayFb.connect(delay);
+      delayTone.connect(master);
+
+      filter.connect(analyser);
       analyser.connect(master);
       master.connect(ctx.destination);
+
       audio.ctx = ctx;
-      audio.master = master;
+      audio.filter = filter;
       audio.analyser = analyser;
+      audio.master = master;
+      audio.delay = delay;
+      audio.delayFb = delayFb;
       audio.freq = new Uint8Array(analyser.frequencyBinCount);
     }
     if (audio.ctx.state === "suspended") audio.ctx.resume().catch(() => {});
@@ -1400,37 +1339,82 @@
     audio.master.gain.linearRampToValueAtTime(target, now + (sec || 0.25));
   }
 
-  function chime(step) {
-    if (VOLS[audio.volIdx].gain <= 0) return;
-    const ctx = ensureAudioCtx();
-    if (!ctx || !audio.analyser) return;
-    const f = [440.0, 523.25, 659.25, 783.99][step % 4];
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(f, now);
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(0.022, now + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
-    osc.connect(g);
-    g.connect(audio.analyser);
-    osc.start(now);
-    osc.stop(now + 0.36);
+  function bendFilter(freqHz, timeConst) {
+    if (IS_FILE || !audio.ctx || !audio.filter) return;
+    const now = audio.ctx.currentTime;
+    audio.filter.frequency.setTargetAtTime(Math.max(1200, Math.min(16000, freqHz)), now, timeConst || 0.08);
   }
 
-  async function playTrack(idx, fade) {
+  function pluckSilk(normX, normY) {
+    if (VOLS[audio.volIdx].gain <= 0) return;
+    const nowMs = performance.now();
+    if (nowMs - audio.lastPluck < 160) return;
+    audio.lastPluck = nowMs;
+
+    const ctx = ensureAudioCtx();
+    if (!ctx || !audio.master) return;
+    const idx = Math.max(0, Math.min(PENTATONIC.length - 1, Math.floor(normX * PENTATONIC.length)));
+    const f = PENTATONIC[idx];
+    const now = ctx.currentTime;
+    const peak = 0.015 * (0.65 + (1 - Math.max(0, Math.min(1, normY))) * 0.35) / Math.max(0.24, VOLS[audio.volIdx].gain) * VOLS[audio.volIdx].gain;
+
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc1.type = "sine";
+    osc2.type = "sine";
+    osc1.frequency.setValueAtTime(f, now);
+    osc2.frequency.setValueAtTime(f * 2.002, now);
+    const g2 = ctx.createGain();
+    g2.gain.value = 0.22;
+
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(Math.min(0.018, Math.max(0.004, peak)), now + 0.018);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.32);
+
+    osc1.connect(g);
+    osc2.connect(g2);
+    g2.connect(g);
+    g.connect(audio.master);
+    if (audio.delay) g.connect(audio.delay);
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(now + 1.4);
+    osc2.stop(now + 1.4);
+  }
+
+  function startBufferAt(buf, offsetSec) {
+    const ctx = ensureAudioCtx();
+    if (!ctx || !buf) return;
+    if (audio.src) { try { audio.src.stop(); } catch (_) {} audio.src.disconnect(); audio.src = null; }
+    const off = Math.max(0, Math.min(buf.duration - 0.05, offsetSec || 0));
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    src.loopStart = 0;
+    src.loopEnd = buf.duration;
+    src.connect(audio.filter);
+    src.start(0, off);
+    audio.src = src;
+    audio.duration = buf.duration;
+    audio.playStartCtxTime = ctx.currentTime - off;
+    audio.pausedOffset = off;
+    audio.playing = true;
+  }
+
+  async function playTrack(idx, offsetSec, fade) {
     audio.trackIdx = (idx + TRACKS.length) % TRACKS.length;
     const tr = TRACKS[audio.trackIdx];
     const url = "audio/" + tr.key + ".mp3";
     const mySeq = ++audio.seq;
-    syncBgmUi();
+    syncMusicUi();
 
     if (IS_FILE) {
       audio.el.src = url;
       audio.el.volume = VOLS[audio.volIdx].gain;
+      if (offsetSec) { try { audio.el.currentTime = offsetSec; } catch (_) {} }
       try { await audio.el.play(); audio.playing = true; audio.started = true; } catch (_) {}
-      syncBgmUi();
+      syncMusicUi();
       return;
     }
     const ctx = ensureAudioCtx();
@@ -1444,29 +1428,104 @@
         audio.cache[tr.key] = buf;
       }
       if (mySeq !== audio.seq) return;
-      if (audio.src) { try { audio.src.stop(); } catch (_) {} audio.src.disconnect(); }
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      src.loop = true;
-      src.connect(audio.analyser);
-      src.start(0);
-      audio.src = src;
-      audio.playing = true;
+      startBufferAt(buf, offsetSec || 0);
       if (fade || !audio.started) {
         audio.started = true;
         audio.master.gain.setValueAtTime(0.0, ctx.currentTime);
-        rampGain(3.0);
+        rampGain(2.6);
       } else {
-        rampGain(0.4);
+        rampGain(0.35);
       }
-      syncBgmUi();
+      syncMusicUi();
     } catch (_) {}
+  }
+
+  function togglePlayPause() {
+    if (IS_FILE) {
+      if (audio.el.paused) {
+        if (!audio.el.src) playTrack(audio.trackIdx, 0, false);
+        else audio.el.play().then(() => { audio.playing = true; syncMusicUi(); }).catch(() => {});
+      } else {
+        audio.el.pause();
+        audio.playing = false;
+        syncMusicUi();
+      }
+      return;
+    }
+    if (!audio.started) {
+      playTrack(audio.trackIdx, 0, true);
+      return;
+    }
+    if (audio.playing) {
+      audio.pausedOffset = getTrackTime();
+      if (audio.src) { try { audio.src.stop(); } catch (_) {} audio.src.disconnect(); audio.src = null; }
+      audio.playing = false;
+      syncMusicUi();
+    } else {
+      const buf = audio.cache[TRACKS[audio.trackIdx].key];
+      if (buf) {
+        startBufferAt(buf, audio.pausedOffset);
+        rampGain(0.28);
+        syncMusicUi();
+      } else {
+        playTrack(audio.trackIdx, audio.pausedOffset, false);
+      }
+    }
+  }
+
+  function scrubToRatio(ratio) {
+    const r = Math.max(0, Math.min(0.998, ratio));
+    const dur = IS_FILE ? (audio.el.duration || audio.duration || 72) : (audio.duration || 72);
+    const targetSec = r * dur;
+    updateTimelineDom(targetSec, dur);
+    if (IS_FILE) {
+      try { audio.el.currentTime = targetSec; } catch (_) {}
+      return;
+    }
+    audio.pausedOffset = targetSec;
+    if (audio.playing) {
+      const buf = audio.cache[TRACKS[audio.trackIdx].key];
+      if (buf) startBufferAt(buf, targetSec);
+    }
+  }
+
+  function updateTimelineDom(cur, dur) {
+    const pct = dur > 0 ? Math.max(0, Math.min(100, (cur / dur) * 100)) : 0;
+    document.getElementById("timeline-fill").style.width = pct.toFixed(2) + "%";
+    document.getElementById("timeline-dot").style.left = pct.toFixed(2) + "%";
+    document.getElementById("music-time").textContent = fmtTime(cur) + " / " + fmtTime(dur);
+  }
+
+  setInterval(() => {
+    if (audio.scrubbing) return;
+    const dur = IS_FILE ? (audio.el.duration || audio.duration || 72) : (audio.duration || 72);
+    updateTimelineDom(getTrackTime(), dur);
+  }, 180);
+
+  function bindTimelineScrub() {
+    const hit = document.getElementById("timeline-hit");
+    function ratioFromEvt(e) {
+      const rect = hit.getBoundingClientRect();
+      return (e.clientX - rect.left) / (rect.width || 1);
+    }
+    hit.addEventListener("pointerdown", e => {
+      audio.scrubbing = true;
+      hit.setPointerCapture(e.pointerId);
+      scrubToRatio(ratioFromEvt(e));
+    });
+    hit.addEventListener("pointermove", e => {
+      if (!audio.scrubbing) return;
+      scrubToRatio(ratioFromEvt(e));
+    });
+    const end = () => { audio.scrubbing = false; };
+    hit.addEventListener("pointerup", end);
+    hit.addEventListener("pointercancel", end);
   }
 
   function hookFirstGestureAudio() {
     if (audio.started) return;
     const fn = () => {
-      if (!audio.started) playTrack(audio.trackIdx, true);
+      if (!audio.started) playTrack(audio.trackIdx, 0, true);
       window.removeEventListener("pointerdown", fn);
       window.removeEventListener("keydown", fn);
     };
@@ -1474,43 +1533,42 @@
     window.addEventListener("keydown", fn, { once: true });
   }
 
-  document.getElementById("btn-bgm-track").onclick = () => {
-    chime(1);
-    playTrack(audio.trackIdx + 1, false);
-    showToast("BGM // " + TRACKS[audio.trackIdx].label);
-  };
   document.getElementById("btn-bgm-vol").onclick = () => {
     audio.volIdx = (audio.volIdx + 1) % VOLS.length;
-    if (!audio.started && VOLS[audio.volIdx].gain > 0) playTrack(audio.trackIdx, true);
+    if (!audio.started && VOLS[audio.volIdx].gain > 0) playTrack(audio.trackIdx, 0, true);
     else rampGain(0.25);
-    syncBgmUi();
+    syncMusicUi();
+  };
+  document.getElementById("btn-bgm-play").onclick = togglePlayPause;
+
+  /* ==================== 3D SILK & FREQUENCY LOOM CANVAS ==================== */
+  const loom = {
+    yaw: -0.36,
+    pitch: 0.44,
+    targetYaw: -0.36,
+    targetPitch: 0.44,
+    dragging: false,
+    lastX: 0,
+    lastY: 0,
+    ripples: [],
+    lines: Array.from({ length: 6 }, (_, i) => ({
+      yFrac: 0.16 + i * 0.135,
+      xStart: (i % 2 === 0 ? 0.0 : 0.14),
+      xLen: 0.42 + (i * 0.13) % 0.36,
+      phase: i * 1.4,
+      speed: 0.00018 + (i % 3) * 0.00009
+    }))
   };
 
-  /* ==================== PRISM VOLUMETRIC CANVAS (SANCTUARY MASKED) ==================== */
-  const silk = {
-    curRgb: [156, 184, 206],
-    targetRgb: [156, 184, 206],
-    mx: 0,
-    my: 0
-  };
+  function addRipple(nx, nz, power) {
+    loom.ripples.push({ x: nx, z: nz, age: 0, power: power || 1.0 });
+    if (loom.ripples.length > 6) loom.ripples.shift();
+  }
 
-  function startPrismCanvas() {
+  function startSilkLoom() {
     const canvas = document.getElementById("atelier-canvas");
     const ctx = canvas.getContext("2d");
     let w = 0, h = 0, dpr = 1;
-    const motes = Array.from({ length: 32 }, (_, i) => ({
-      x: (i * 0.37) % 1,
-      y: (i * 0.61) % 1,
-      r: 0.75 + (i % 4) * 0.42,
-      s: 0.00014 + (i % 5) * 0.000045,
-      p: i * 1.15,
-      hue: i % 3
-    }));
-
-    window.addEventListener("pointermove", e => {
-      silk.mx = ((e.clientX / (w || 1)) - 0.5) * 18;
-      silk.my = ((e.clientY / (h || 1)) - 0.5) * 12;
-    }, { passive: true });
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1523,146 +1581,215 @@
     resize();
     window.addEventListener("resize", resize);
 
+    // Interactive orbit & touch pluck on open canvas
+    canvas.addEventListener("pointerdown", e => {
+      loom.dragging = true;
+      loom.lastX = e.clientX;
+      loom.lastY = e.clientY;
+      canvas.classList.add("dragging");
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      const nx = e.clientX / (w || 1);
+      const ny = e.clientY / (h || 1);
+      addRipple((nx - 0.36) * 2.2, (ny - 0.52) * 2.2, 1.35);
+      pluckSilk(nx, ny);
+      bendFilter(2600 + (1 - ny) * 10500, 0.06);
+      const hint = document.getElementById("touch-hint");
+      if (hint) hint.classList.add("faded");
+    });
+    canvas.addEventListener("pointermove", e => {
+      if (!loom.dragging) return;
+      const dx = e.clientX - loom.lastX;
+      const dy = e.clientY - loom.lastY;
+      loom.lastX = e.clientX;
+      loom.lastY = e.clientY;
+      loom.targetYaw = Math.max(-1.05, Math.min(0.65, loom.targetYaw + dx * 0.0045));
+      loom.targetPitch = Math.max(0.14, Math.min(0.95, loom.targetPitch + dy * 0.0038));
+      const nx = e.clientX / (w || 1);
+      const ny = e.clientY / (h || 1);
+      if (Math.abs(dx) + Math.abs(dy) > 7) {
+        addRipple((nx - 0.36) * 2.0, (ny - 0.52) * 2.0, 0.72);
+        pluckSilk(nx, ny);
+      }
+      bendFilter(2200 + (1 - ny) * 13800, 0.06);
+    });
+    const endDrag = () => {
+      if (!loom.dragging) return;
+      loom.dragging = false;
+      canvas.classList.remove("dragging");
+      bendFilter(16000, 0.28);
+    };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
     let t = 0;
     function tick() {
       requestAnimationFrame(tick);
       if (document.hidden) return;
 
+      // Audio frequency modulation
       if (audio.analyser && audio.playing && audio.freq) {
         audio.analyser.getByteFrequencyData(audio.freq);
-        let sum = 0;
-        for (let i = 0; i < 12; i++) sum += audio.freq[i];
-        audio.bass += ((sum / (12 * 255)) - audio.bass) * 0.12;
+        let bSum = 0, mSum = 0;
+        for (let i = 0; i < 10; i++) bSum += audio.freq[i];
+        for (let i = 10; i < 36; i++) mSum += audio.freq[i];
+        audio.bass += ((bSum / (10 * 255)) - audio.bass) * 0.14;
+        audio.mid += ((mSum / (26 * 255)) - audio.mid) * 0.12;
       } else {
-        audio.bass *= 0.9;
+        audio.bass *= 0.92;
+        audio.mid *= 0.92;
       }
 
-      for (let c = 0; c < 3; c++) {
-        silk.curRgb[c] += (silk.targetRgb[c] - silk.curRgb[c]) * 0.04;
+      // Smoothly lerp active hairstyle wave profile
+      for (const k of PROF_KEYS) {
+        curProf[k] += (targetProf[k] - curProf[k]) * 0.055;
       }
-      const [R, G, B] = silk.curRgb.map(v => Math.round(v));
 
-      t += 0.0042 + audio.bass * 0.003;
+      // Smooth orbit inertia + gentle idle breathing drift
+      if (!loom.dragging) {
+        loom.targetYaw += Math.sin(t * 0.18) * 0.00025;
+      }
+      loom.yaw += (loom.targetYaw - loom.yaw) * 0.065;
+      loom.pitch += (loom.targetPitch - loom.pitch) * 0.065;
+
+      // Advance localized ripples
+      for (let i = loom.ripples.length - 1; i >= 0; i--) {
+        loom.ripples[i].age += 0.024;
+        if (loom.ripples[i].age > 3.2) loom.ripples.splice(i, 1);
+      }
+
+      t += 0.011 + audio.bass * 0.008;
       ctx.clearRect(0, 0, w, h);
 
-      // 1) Volumetric diagonal cyber-prism light beams drifting in negative space
-      const beamDefs = [
-        { x: w * 0.12 + silk.mx * 0.4 + Math.sin(t * 0.5) * 24, angle: 0.42, width: w * 0.18, color: "0,240,255", alpha: 0.042 + audio.bass * 0.025 },
-        { x: w * 0.58 + silk.mx * 0.25 + Math.cos(t * 0.4) * 32, angle: 0.36, width: w * 0.22, color: "123,66,255", alpha: 0.036 + audio.bass * 0.02 },
-        { x: w * 0.86 - silk.mx * 0.3 + Math.sin(t * 0.6 + 1.4) * 18, angle: -0.34, width: w * 0.16, color: "255,42,109", alpha: 0.038 + audio.bass * 0.022 }
-      ];
-      beamDefs.forEach(b => {
-        ctx.save();
-        ctx.translate(b.x, -h * 0.15 + silk.my * 0.3);
-        ctx.rotate(b.angle);
-        const bg = ctx.createLinearGradient(0, 0, 0, h * 1.45);
-        bg.addColorStop(0, `rgba(${b.color},0)`);
-        bg.addColorStop(0.28, `rgba(${b.color},${b.alpha.toFixed(4)})`);
-        bg.addColorStop(0.75, `rgba(${b.color},${(b.alpha * 0.45).toFixed(4)})`);
-        bg.addColorStop(1, `rgba(${b.color},0)`);
-        ctx.fillStyle = bg;
-        ctx.fillRect(-b.width * 0.5, 0, b.width, h * 1.45);
-        ctx.restore();
-      });
+      const isDesktop = w >= 900;
+      const locked = !document.getElementById("lock-screen").classList.contains("hidden") &&
+                     !document.getElementById("lock-screen").classList.contains("instant-hide");
 
-      // 2) Lower silk-light prism caustic ribbons
-      for (let k = 0; k < 3; k++) {
-        ctx.save();
-        ctx.beginPath();
-        const baseY = h * (0.76 + k * 0.075);
-        const amp = 14 + k * 8 + audio.bass * 16;
-        ctx.moveTo(0, h);
-        for (let x = 0; x <= w; x += Math.max(24, w / 26)) {
-          const y = baseY + Math.sin(x * 0.0032 + t * (1.1 + k * 0.28) + k * 2.1) * amp;
-          ctx.lineTo(x, y);
-        }
-        ctx.lineTo(w, h);
-        ctx.closePath();
-        const grad = ctx.createLinearGradient(0, baseY - 36, 0, h);
-        const cStr = k === 0 ? "0,240,255" : k === 1 ? `${R},${G},${B}` : "255,42,109";
-        grad.addColorStop(0, `rgba(${cStr},${(0.036 - k * 0.007).toFixed(3)})`);
-        grad.addColorStop(0.55, `rgba(${cStr},0.008)`);
-        grad.addColorStop(1, "rgba(7,9,15,0)");
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // 3) Subtle perimeter measurement ticks (far edges only)
+      // 1) Whisper-thin partial horizontal optical lines
       ctx.save();
-      ctx.strokeStyle = "rgba(242,237,228,0.09)";
       ctx.lineWidth = 1;
-      for (let y = 76; y < h - 40; y += 36) {
-        const len = (y % 144 === 4) ? 10 : 5;
+      loom.lines.forEach(ln => {
+        ln.xStart += ln.speed;
+        if (ln.xStart > 0.72) ln.xStart = -0.18;
+        const y = ln.yFrac * h + Math.sin(t * 0.4 + ln.phase) * 2.5;
+        const x0 = ln.xStart * w;
+        const x1 = x0 + ln.xLen * w;
+        const lg = ctx.createLinearGradient(x0, y, x1, y);
+        lg.addColorStop(0, "rgba(239,233,220,0)");
+        lg.addColorStop(0.25, "rgba(239,233,220,0.09)");
+        lg.addColorStop(0.75, "rgba(239,233,220,0.09)");
+        lg.addColorStop(1, "rgba(239,233,220,0)");
+        ctx.strokeStyle = lg;
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(len, y);
+        ctx.moveTo(x0, y);
+        ctx.lineTo(x1, y);
         ctx.stroke();
-      }
-      ctx.restore();
-
-      // 4) Audio-reactive drifting dust motes
-      motes.forEach(m => {
-        m.y -= m.s * (1 + audio.bass * 1.8);
-        if (m.y < -0.02) m.y = 1.02;
-        const mx = (m.x + Math.sin(t * 0.75 + m.p) * 0.014) * w;
-        const my = m.y * h;
-        const alpha = 0.08 + 0.09 * Math.sin(t * 1.6 + m.p) + audio.bass * 0.14;
-        const rgb = m.hue === 0 ? "0,240,255" : m.hue === 1 ? `${R},${G},${B}` : "255,42,109";
-        ctx.beginPath();
-        ctx.arc(mx, my, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb},${Math.min(0.45, alpha).toFixed(3)})`;
-        ctx.fill();
       });
-
-      // 5) Sanctuary radial mask — guarantees ZERO light beams or dust collide behind her face/head!
-      const px = w >= 900 ? w * 0.30 : w * 0.50;
-      const py = w >= 900 ? h * 0.44 : h * 0.23;
-      const pr = Math.min(w, h) * (w >= 900 ? 0.40 : 0.34);
-      ctx.save();
-      ctx.globalCompositeOperation = "destination-out";
-      const hole = ctx.createRadialGradient(px, py, pr * 0.28, px, py, pr);
-      hole.addColorStop(0, "rgba(0,0,0,1)");
-      hole.addColorStop(0.68, "rgba(0,0,0,0.88)");
-      hole.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = hole;
-      ctx.beginPath();
-      ctx.arc(px, py, pr, 0, Math.PI * 2);
-      ctx.fill();
       ctx.restore();
+
+      // 2) Compute 3D silk-strand terrain mesh in open negative space
+      const strands = isDesktop ? 32 : 22;
+      const segs = isDesktop ? 54 : 40;
+      const cx = locked ? w * 0.50 : (isDesktop ? w * 0.35 : w * 0.50);
+      const cy = locked ? h * 0.52 : (isDesktop ? h * 0.53 : h * 0.66);
+      const scale = Math.min(w, h) * (locked ? 0.52 : (isDesktop ? 0.48 : 0.46));
+      const cosY = Math.cos(loom.yaw), sinY = Math.sin(loom.yaw);
+      const cosP = Math.cos(loom.pitch), sinP = Math.sin(loom.pitch);
+      const camZ = 4.2;
+
+      const paths = new Array(strands);
+      for (let s = 0; s < strands; s++) {
+        const zn = (s / (strands - 1)) * 2 - 1; // -1..1
+        const pts = new Array(segs);
+        for (let i = 0; i < segs; i++) {
+          const xn = (i / (segs - 1)) * 2 - 1; // -1..1
+          const r2 = xn * xn + zn * zn;
+
+          // Compose 12 hairstyle-specific geometric silk wave behaviors
+          let hVal = Math.sin(xn * 2.8 * curProf.fx + t * 1.1 + zn * 1.4) * Math.cos(zn * 2.1 * curProf.fz - t * 0.5);
+          hVal += curProf.wing * (Math.abs(xn) * Math.sin(xn * 2.2) * Math.exp(-zn * zn * 0.8) - 0.18 * Math.exp(-xn * xn * 4.0));
+          hVal += curProf.dual * 0.48 * Math.sin(xn * 5.2 - t * 1.5 + zn * 3.1);
+          hVal += curProf.crown * 0.92 * Math.exp(-r2 * 5.2) * (1 + 0.25 * Math.sin(t * 1.8));
+          hVal += curProf.slope * xn * 0.42;
+          hVal += curProf.braid * 0.52 * Math.sin(xn * 6.0 + t * 1.2) * Math.cos(zn * 4.5 + (s % 2) * Math.PI);
+          hVal += curProf.dome * 0.88 * Math.exp(-r2 * 2.6);
+
+          if (curProf.step > 0.01) {
+            const q = Math.round(hVal * 2.4) / 2.4;
+            hVal = hVal * (1 - curProf.step * 0.88) + q * (curProf.step * 0.88);
+          }
+
+          // Audio-reactive breathing uplift
+          const audioBoost = 1 + audio.bass * 0.72 + audio.mid * 0.35 * Math.sin(xn * 4 + zn * 3 + t);
+          let y3 = hVal * 0.26 * curProf.amp * audioBoost;
+
+          // Touch Gaussian ripple impulses
+          for (let rp = 0; rp < loom.ripples.length; rp++) {
+            const rip = loom.ripples[rp];
+            const dist = Math.hypot(xn - rip.x, zn - rip.z);
+            const ring = Math.sin((dist - rip.age * 0.95) * 9.0);
+            y3 += ring * rip.power * 0.18 * Math.exp(-dist * 1.4 - rip.age * 1.15);
+          }
+
+          // Subtle torsional twist around X axis
+          const tw = curProf.twist * xn * 0.55;
+          const x0 = xn * 1.72;
+          const z0 = zn * 1.22 * Math.cos(tw) - y3 * Math.sin(tw);
+          const y0 = y3 * Math.cos(tw) + zn * 0.22 * Math.sin(tw);
+
+          // Rotate Y (yaw) then X (pitch)
+          const rx = x0 * cosY - z0 * sinY;
+          const rz1 = x0 * sinY + z0 * cosY;
+          const ry = y0 * cosP - rz1 * sinP;
+          const rz = y0 * sinP + rz1 * cosP + camZ;
+          const persp = 2.6 / Math.max(0.8, rz);
+          pts[i] = [cx + rx * scale * persp, cy + ry * scale * persp];
+        }
+        paths[s] = pts;
+      }
+
+      // 3-pass optical chromatic dispersion (red -1.2px, blue +1.2px, warm silver-ivory core)
+      const passes = [
+        { ox: -1.25, oy: 0.25, stroke: "rgba(255, 86, 48, 0.24)", lw: 0.75 },
+        { ox: 1.25, oy: -0.25, stroke: "rgba(68, 148, 255, 0.24)", lw: 0.75 },
+        { ox: 0.0, oy: 0.0, stroke: "rgba(239, 233, 220, 0.40)", lw: 0.85 }
+      ];
+      ctx.save();
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      passes.forEach(p => {
+        ctx.strokeStyle = p.stroke;
+        ctx.lineWidth = p.lw;
+        ctx.beginPath();
+        for (let s = 0; s < strands; s++) {
+          const pts = paths[s];
+          ctx.moveTo(pts[0][0] + p.ox, pts[0][1] + p.oy);
+          for (let i = 1; i < segs; i++) {
+            ctx.lineTo(pts[i][0] + p.ox, pts[i][1] + p.oy);
+          }
+        }
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // 3) Sanctuary radial mask — guarantees ZERO silk strands cross behind Nai Ling's face/head!
+      if (!locked && !state.compareMode) {
+        const px = isDesktop ? w * 0.72 : w * 0.50;
+        const py = isDesktop ? h * 0.52 : h * 0.28;
+        const pr = Math.min(w, h) * (isDesktop ? 0.38 : 0.29);
+        ctx.save();
+        ctx.globalCompositeOperation = "destination-out";
+        const hole = ctx.createRadialGradient(px, py, pr * 0.28, px, py, pr);
+        hole.addColorStop(0, "rgba(0,0,0,1)");
+        hole.addColorStop(0.68, "rgba(0,0,0,0.88)");
+        hole.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = hole;
+        ctx.beginPath();
+        ctx.arc(px, py, pr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
     }
     requestAnimationFrame(tick);
-  }
-
-  /* ==================== KINETIC DECODE & SCAN EFFECTS ==================== */
-  const GLYPHS = "01/\\#X+—ABCDEF";
-  function runScramble(el, target) {
-    clearInterval(scrambleTimer);
-    if (!target) { el.textContent = ""; return; }
-    let frame = 0;
-    const total = 8;
-    scrambleTimer = setInterval(() => {
-      frame++;
-      const reveal = Math.floor((frame / total) * target.length);
-      let out = "";
-      for (let i = 0; i < target.length; i++) {
-        const ch = target[i];
-        if (ch === " " || i < reveal) out += ch;
-        else out += GLYPHS[(i * 7 + frame * 3) % GLYPHS.length];
-      }
-      el.textContent = out;
-      if (frame >= total) {
-        clearInterval(scrambleTimer);
-        el.textContent = target;
-      }
-    }, 28);
-  }
-
-  function triggerScanSweep() {
-    const beam = document.getElementById("scan-beam");
-    beam.classList.remove("run");
-    void beam.offsetWidth;
-    beam.classList.add("run");
   }
 
   /* ==================== HELPERS ==================== */
@@ -1696,6 +1823,28 @@
   }
   function imgSrc(fn) { return IMG_URLS[fn] || ("portraits/" + fn); }
   function findLook(id) { return DB.looks.find(l => l.id === id) || DB.looks[0]; }
+  function getActiveId() { return (state.compareMode && state.activeSlot === "b") ? state.slotB : state.slotA; }
+  function setActiveLook(id) {
+    if (state.compareMode && state.activeSlot === "b") state.slotB = id;
+    else state.slotA = id;
+    const prof = WAVE_PROFILES[id];
+    if (prof) targetProf = prof;
+    addRipple(0, 0, 1.05);
+    renderStage();
+    if (state.pickerOpen) renderPicker();
+    if (state.notesOpen) renderNotes();
+  }
+  function stepLook(delta) {
+    const curId = getActiveId();
+    const pool = state.outfit === "any"
+      ? DB.looks
+      : DB.looks.filter(l => l.recommended_for.includes(state.outfit));
+    const list = pool.length ? pool : DB.looks;
+    const idx = list.findIndex(l => l.id === curId);
+    const nextIdx = ((idx < 0 ? 0 : idx) + delta + list.length) % list.length;
+    pluckSilk((nextIdx / list.length), 0.36);
+    setActiveLook(list[nextIdx].id);
+  }
 
   /* ==================== CRYPTO UNLOCK ==================== */
   async function unwrapMasterKey(passcode, lockMeta) {
@@ -1734,7 +1883,7 @@
     }));
   }
 
-  /* ==================== RENDER STAGE & CONSOLE ==================== */
+  /* ==================== RENDER STAGE & OVERLAYS ==================== */
   function swapImage(el, src, alt) {
     if (el.getAttribute("src") === src) return;
     el.classList.add("swapping");
@@ -1742,15 +1891,14 @@
       el.src = src;
       el.alt = alt;
       el.classList.remove("swapping");
-    }, 80);
+    }, 110);
   }
 
   function renderStage() {
     const lookA = findLook(state.slotA);
     const lookB = findLook(state.slotB);
-    const activeLook = state.activeSlot === "b" && state.compareMode ? lookB : lookA;
-
-    if (activeLook.accent_rgb) silk.targetRgb = activeLook.accent_rgb;
+    const activeLook = (state.compareMode && state.activeSlot === "b") ? lookB : lookA;
+    targetProf = WAVE_PROFILES[activeLook.id] || WAVE_PROFILES.studio_03;
 
     const stage = document.getElementById("portrait-stage");
     stage.classList.toggle("compare-mode", state.compareMode);
@@ -1759,146 +1907,115 @@
     const slotBEl = document.getElementById("slot-b");
     slotAEl.classList.toggle("targeting", state.compareMode && state.activeSlot === "a");
     slotBEl.classList.toggle("targeting", state.compareMode && state.activeSlot === "b");
-
-    document.getElementById("badge-a").style.display = state.compareMode ? "inline-block" : "none";
-    document.getElementById("cap-a").style.display = state.compareMode ? "inline-block" : "none";
-    document.getElementById("cap-a").textContent = lookA.name;
     slotBEl.style.display = state.compareMode ? "flex" : "none";
-    document.getElementById("cap-b").textContent = lookB.name;
+
+    document.getElementById("cap-a-txt").textContent = "A · " + lookA.name;
+    document.getElementById("cap-b-txt").textContent = "B · " + lookB.name;
 
     swapImage(document.getElementById("img-a"), imgSrc(lookA.image), lookA.name);
     if (state.compareMode) swapImage(document.getElementById("img-b"), imgSrc(lookB.image), lookB.name);
 
-    const ghostEl = document.getElementById("ghost-index");
-    ghostEl.textContent = activeLook.code;
+    const heroTitle = activeLook.hero_en || activeLook.en_name || activeLook.name;
+    document.getElementById("brand-sub").textContent =
+      activeLook.code + " · " + heroTitle.toUpperCase();
 
-    const archTag = activeLook.arch_tag || ("STYLE // " + activeLook.code);
-    const nameEl = document.getElementById("stage-name");
-    const archEl = document.getElementById("stage-arch-tag");
+    const shortStruct = (activeLook.structure_line || "").split(" · ").slice(0, 2).join(" · ");
+    document.getElementById("hero-eyebrow").innerHTML =
+      `<span class="idx">${activeLook.code}</span>${activeLook.name}<span class="sep">—</span>${shortStruct}`;
 
-    if (lastDecodedLookId !== activeLook.id) {
-      const isInitial = lastDecodedLookId === null;
-      lastDecodedLookId = activeLook.id;
-      nameEl.textContent = activeLook.name;
-      if (!isInitial) {
-        triggerScanSweep();
-        runScramble(archEl, archTag);
-        nameEl.classList.remove("chromatic-in");
-        void nameEl.offsetWidth;
-        nameEl.classList.add("chromatic-in");
-      } else {
-        archEl.textContent = archTag;
-      }
+    const heroEl = document.getElementById("hero-en");
+    if (heroEl.textContent !== heroTitle) {
+      heroEl.classList.add("swapping");
+      setTimeout(() => {
+        heroEl.textContent = heroTitle;
+        heroEl.classList.remove("swapping");
+      }, 90);
     }
 
-    document.getElementById("stage-en-name").textContent = activeLook.en_name || "";
-    document.getElementById("stage-struct").textContent = activeLook.structure_line;
-    document.getElementById("stage-dots").innerHTML = activeLook.swatches.map(sw =>
-      `<span class="cap-bar" style="background:${sw.hex};" title="${sw.label}"></span>`
+    document.getElementById("hero-swatches").innerHTML = activeLook.swatches.slice(0, 4).map(sw =>
+      `<i style="background:${sw.hex};"></i>`
     ).join("");
 
-    document.getElementById("btn-compare-wrap").classList.toggle("active", state.compareMode);
-    document.getElementById("btn-compare").innerHTML = state.compareMode
-      ? '<span class="ctrl-lbl-full">EXIT · 单镜</span><span class="ctrl-lbl-short">单镜</span>'
-      : '<span class="ctrl-lbl-full">DUAL · 双镜</span><span class="ctrl-lbl-short">双镜</span>';
+    // 12 vertical hairline tick indicators
+    const ticks = document.getElementById("tick-bars");
+    ticks.innerHTML = DB.looks.map(lk =>
+      `<button class="tick-btn ${lk.id === activeLook.id ? "active" : ""}" data-tick="${lk.id}" aria-label="${lk.name}"><i></i></button>`
+    ).join("");
+    ticks.querySelectorAll("[data-tick]").forEach(btn => {
+      btn.onclick = () => {
+        const lid = btn.getAttribute("data-tick");
+        pluckSilk((Number(lid.slice(-2)) || 1) / 12, 0.4);
+        setActiveLook(lid);
+      };
+    });
+
+    document.getElementById("tick-count").textContent = activeLook.code + " / 12";
+    document.getElementById("btn-compare").classList.toggle("active", state.compareMode);
+    document.getElementById("btn-compare").textContent = state.compareMode ? "单镜" : "双镜";
   }
 
-  function renderConsolePicker() {
+  function renderPicker() {
     const curOutfit = DB.outfits.find(o => o.id === state.outfit) || DB.outfits[0];
-    document.getElementById("active-outfit-label").textContent = curOutfit.label;
-    document.getElementById("outfit-tip").textContent = curOutfit.tip;
+    document.getElementById("collar-tip").textContent = curOutfit.tip;
 
-    // Collar SVG cards (chamfered)
-    const colRow = document.getElementById("collar-row");
-    colRow.innerHTML = DB.outfits.map(o => `
-      <div class="collar-shell ${state.outfit === o.id ? "active" : ""}">
-        <button class="collar-card" data-outfit="${o.id}">
-          ${COLLAR_SVGS[o.svg_id] || COLLAR_SVGS.any}
-          <span>${o.label}</span>
-        </button>
-      </div>
-    `).join("");
-    colRow.querySelectorAll("[data-outfit]").forEach(btn => {
+    const strip = document.getElementById("collar-strip");
+    strip.innerHTML = DB.outfits.map(o =>
+      `<button class="collar-btn ${state.outfit === o.id ? "active" : ""}" data-outfit="${o.id}">${o.label}</button>`
+    ).join("");
+    strip.querySelectorAll("[data-outfit]").forEach(btn => {
       btn.onclick = () => {
-        const oid = btn.getAttribute("data-outfit");
-        chime(1);
-        state.outfit = oid;
-        if (oid !== "any") {
-          const best = DB.looks.find(l => l.recommended_for.includes(oid));
-          if (best) {
-            if (state.compareMode && state.activeSlot === "b") state.slotB = best.id;
-            else state.slotA = best.id;
-            state.group = "all";
-          }
-        }
-        renderStage();
-        renderConsolePicker();
+        state.outfit = btn.getAttribute("data-outfit");
+        pluckSilk(0.32, 0.28);
+        renderPicker();
       };
     });
 
-    // Hair group tabs
-    const gTabs = document.getElementById("group-tabs");
-    gTabs.innerHTML = DB.hair_groups.map(g => `
-      <button class="gtab ${state.group === g.id ? "active" : ""}" data-grp="${g.id}">${g.label}</button>
-    `).join("");
-    gTabs.querySelectorAll("[data-grp]").forEach(btn => {
-      btn.onclick = () => {
-        chime(0);
-        state.group = btn.getAttribute("data-grp");
-        renderConsolePicker();
-      };
-    });
-
-    // 12 unified studio portrait thumbnail tiles (chamfered prism border)
-    const grid = document.getElementById("hair-grid");
-    const list = state.group === "all" ? DB.looks : DB.looks.filter(l => l.group === state.group);
-    const activeId = state.compareMode && state.activeSlot === "b" ? state.slotB : state.slotA;
-
-    grid.innerHTML = list.map(lk => {
+    const activeId = getActiveId();
+    const grid = document.getElementById("film-grid");
+    grid.innerHTML = DB.looks.map(lk => {
       const isRec = state.outfit !== "any" && lk.recommended_for.includes(state.outfit);
       const isDim = state.outfit !== "any" && !isRec;
       return `
-        <div class="hair-tile-shell ${lk.id === activeId ? "active" : ""} ${isDim ? "dimmed" : ""}">
-          <button class="hair-tile" data-look="${lk.id}">
-            <span class="tile-idx">${lk.code}</span>
-            ${isRec ? `<span class="tile-rec">MATCH</span>` : ""}
+        <button class="film-item ${lk.id === activeId ? "active" : ""} ${isDim ? "dimmed" : ""}" data-pick="${lk.id}">
+          <div class="film-img-wrap">
             <img src="${imgSrc(lk.image)}" alt="${lk.name}">
-            <span class="tile-label">${lk.name}</span>
-          </button>
-        </div>
+          </div>
+          <div class="film-meta">
+            <span class="film-idx">${lk.code}</span>
+            <span class="film-name">${lk.name}</span>
+            ${isRec ? '<i class="film-rec-dot" aria-label="推荐"></i>' : ""}
+          </div>
+        </button>
       `;
     }).join("");
 
-    grid.querySelectorAll("[data-look]").forEach(btn => {
+    grid.querySelectorAll("[data-pick]").forEach(btn => {
       btn.onclick = () => {
-        const lid = btn.getAttribute("data-look");
-        chime(Number(lid.slice(-2)) || 0);
-        if (state.compareMode && state.activeSlot === "b") state.slotB = lid;
-        else state.slotA = lid;
-        renderStage();
-        renderConsolePicker();
+        const lid = btn.getAttribute("data-pick");
+        pluckSilk((Number(lid.slice(-2)) || 1) / 12, 0.25);
+        setActiveLook(lid);
+        closeOverlays(); // Auto-close back to pure full-screen stage!
       };
     });
   }
 
-  function renderDetails() {
-    const activeId = state.compareMode && state.activeSlot === "b" ? state.slotB : state.slotA;
-    const lk = findLook(activeId);
+  function renderNotes() {
+    const lk = findLook(getActiveId());
     const toneObj = DB.color_tones.find(t => t.id === state.tone) || DB.color_tones[0];
 
-    document.getElementById("det-code").textContent = "STYLE // " + lk.code;
-    document.getElementById("det-title").textContent = lk.name;
-    document.getElementById("det-en").textContent = lk.en_name || "";
-    document.getElementById("det-sub").textContent = lk.structure_line;
+    document.getElementById("notes-idx").textContent = lk.code + " // " + (lk.arch_tag || "STYLE");
+    document.getElementById("notes-hero-en").textContent = lk.hero_en || lk.en_name || "";
+    document.getElementById("notes-cn").textContent = lk.name;
+    document.getElementById("notes-struct").textContent = lk.structure_line;
 
-    const bars = lk.swatches.map(s => `<span class="sw-bar" style="width:12px;height:4px;background:${s.hex};"></span>`).join("");
+    const dots = lk.swatches.map(s => `<span class="sw-dot" style="width:7px;height:7px;background:${s.hex};"></span>`).join("");
 
     const acc = (key, titleHtml, innerHtml) => {
       const open = state.openAcc === key;
       return `
         <div class="acc-item ${open ? "open" : ""}">
           <button class="acc-btn" data-acc="${key}">
-            <span class="acc-left"><span class="acc-idx">${key} //</span>${titleHtml}</span>
+            <span class="acc-left"><span class="acc-num">${key}</span>${titleHtml}</span>
             <span class="acc-sign">${open ? "−" : "+"}</span>
           </button>
           <div class="acc-body">${innerHtml}</div>
@@ -1906,113 +2023,180 @@
       `;
     };
 
-    const box = document.getElementById("det-accordions");
+    const box = document.getElementById("notes-accordions");
     box.innerHTML =
-      acc("01", "发型结构与日常打理",
+      acc("01", "发型结构与轮廓修饰",
         `<p class="acc-p">${lk.hair_detail}</p>
          <p class="accent-line">${lk.contour_point}</p>`) +
-      acc("02", `配套妆容色卡与衣色微调 <span style="display:inline-flex;gap:4px;align-items:center;">${bars}</span>`,
-        `<div style="font-family:var(--font-cn-serif);font-size:15px;color:#fff;margin-bottom:4px;letter-spacing:0.06em;">${lk.makeup_name}</div>
+      acc("02", `配套妆容色卡与衣色微调 <span style="display:inline-flex;gap:4px;align-items:center;">${dots}</span>`,
+        `<div style="font-size:14px;color:#fff;margin-bottom:4px;letter-spacing:0.08em;">${lk.makeup_name}</div>
          <div class="swatch-grid">
-           ${lk.swatches.map(s => `<div class="swatch-it"><span class="sw-bar" style="background:${s.hex};"></span><span>${s.label}</span></div>`).join("")}
+           ${lk.swatches.map(s => `<div class="swatch-it"><span class="sw-dot" style="background:${s.hex};"></span><span>${s.label}</span></div>`).join("")}
          </div>
          <p class="acc-p"><strong>底妆：</strong>${lk.makeup_steps.base}</p>
          <p class="acc-p"><strong>眼眉：</strong>${lk.makeup_steps.eye}</p>
          <p class="acc-p"><strong>腮红：</strong>${lk.makeup_steps.blush}</p>
          <p class="acc-p"><strong>唇妆：</strong>${lk.makeup_steps.lip}</p>
-         <div class="tone-switch">
-           ${DB.color_tones.map(t => `<div class="tone-pill-shell ${state.tone === t.id ? "active" : ""}"><button class="tone-pill" data-tone="${t.id}">${t.label}</button></div>`).join("")}
+         <div class="tone-row">
+           ${DB.color_tones.map(t => `<button class="tone-btn ${state.tone === t.id ? "active" : ""}" data-tone="${t.id}">${t.label}</button>`).join("")}
          </div>
          <p class="accent-line">${toneObj.tip}</p>`) +
       acc("03", "理发师修剪沟通参数",
         `<p class="acc-p">${lk.salon_spec}</p>
-         <div class="copy-shell"><button class="copy-btn" id="btn-copy-spec">COPY SPEC // 复制参数</button></div>`);
+         <button class="copy-link" id="btn-copy-spec">复制参数 ↗</button>`);
 
     box.querySelectorAll("[data-acc]").forEach(btn => {
       btn.onclick = () => {
-        chime(1);
         const k = btn.getAttribute("data-acc");
         state.openAcc = state.openAcc === k ? null : k;
-        renderDetails();
+        pluckSilk(0.45, 0.3);
+        renderNotes();
       };
     });
     box.querySelectorAll("[data-tone]").forEach(btn => {
       btn.onclick = () => {
-        chime(2);
         state.tone = btn.getAttribute("data-tone");
-        renderDetails();
+        pluckSilk(0.62, 0.35);
+        renderNotes();
       };
     });
     const cp = document.getElementById("btn-copy-spec");
     if (cp) cp.onclick = () => {
-      const text = lk.name + " (" + (lk.en_name || lk.code) + ") — " + lk.salon_spec;
+      const text = lk.name + " (" + (lk.hero_en || lk.code) + ") — " + lk.salon_spec;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("COPIED // 已复制修剪参数"));
+        navigator.clipboard.writeText(text).then(() => showToast("已复制修剪参数"));
       } else {
         const ta = document.createElement("textarea");
         ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
-        showToast("COPIED // 已复制修剪参数");
+        showToast("已复制修剪参数");
       }
     };
   }
 
-  function syncConsoleView() {
-    document.getElementById("view-picker").classList.toggle("hidden", state.showDetails);
-    document.getElementById("view-details").classList.toggle("hidden", !state.showDetails);
-    if (state.showDetails) renderDetails();
-    else renderConsolePicker();
+  function openPicker() {
+    state.notesOpen = false;
+    state.pickerOpen = true;
+    document.body.classList.remove("notes-open");
+    document.body.classList.add("picker-open");
+    document.getElementById("overlay-notes").classList.remove("open");
+    document.getElementById("overlay-notes").setAttribute("aria-hidden", "true");
+    document.getElementById("overlay-picker").classList.add("open");
+    document.getElementById("overlay-picker").setAttribute("aria-hidden", "false");
+    renderPicker();
+  }
+  function openNotes() {
+    state.pickerOpen = false;
+    state.notesOpen = true;
+    state.openAcc = null;
+    document.body.classList.remove("picker-open");
+    document.body.classList.add("notes-open");
+    document.getElementById("overlay-picker").classList.remove("open");
+    document.getElementById("overlay-picker").setAttribute("aria-hidden", "true");
+    document.getElementById("overlay-notes").classList.add("open");
+    document.getElementById("overlay-notes").setAttribute("aria-hidden", "false");
+    renderNotes();
+  }
+  function closeOverlays() {
+    state.pickerOpen = false;
+    state.notesOpen = false;
+    document.body.classList.remove("picker-open", "notes-open");
+    document.getElementById("overlay-picker").classList.remove("open");
+    document.getElementById("overlay-picker").setAttribute("aria-hidden", "true");
+    document.getElementById("overlay-notes").classList.remove("open");
+    document.getElementById("overlay-notes").setAttribute("aria-hidden", "true");
   }
 
-  /* ==================== EVENTS ==================== */
+  /* ==================== STAGE INTERACTIONS ==================== */
+  document.getElementById("btn-open-picker").onclick = openPicker;
+  document.getElementById("btn-top-picker").onclick = openPicker;
+  document.getElementById("btn-close-picker").onclick = closeOverlays;
+  document.getElementById("btn-open-notes").onclick = openNotes;
+  document.getElementById("btn-notes-back").onclick = closeOverlays;
+  document.getElementById("btn-close-notes").onclick = closeOverlays;
+  document.getElementById("btn-prev").onclick = () => stepLook(-1);
+  document.getElementById("btn-next").onclick = () => stepLook(1);
+
   document.getElementById("btn-compare").onclick = () => {
-    chime(2);
     state.compareMode = !state.compareMode;
-    if (state.compareMode) state.activeSlot = "b";
-    else state.activeSlot = "a";
+    state.activeSlot = state.compareMode ? "b" : "a";
+    pluckSilk(0.55, 0.25);
     renderStage();
-    syncConsoleView();
   };
-  document.getElementById("slot-a").onclick = () => {
-    if (state.compareMode) { state.activeSlot = "a"; renderStage(); syncConsoleView(); }
-    else openLightbox(imgSrc(findLook(state.slotA).image));
-  };
-  document.getElementById("slot-b").onclick = () => {
-    if (state.compareMode) { state.activeSlot = "b"; renderStage(); syncConsoleView(); }
-  };
-  document.getElementById("btn-open-details").onclick = () => {
-    chime(1);
-    state.showDetails = true;
-    state.openAcc = null;
-    syncConsoleView();
-  };
-  document.getElementById("btn-back-picker").onclick = () => {
-    chime(0);
-    state.showDetails = false;
-    syncConsoleView();
-  };
+
+  // Portrait swipe to flip OR tap to lightbox / target compare slot
+  function bindPortraitGestures(slotId, slotKey) {
+    const el = document.getElementById(slotId);
+    let sx = 0, sy = 0, moved = false;
+    el.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; moved = false; });
+    el.addEventListener("pointermove", e => {
+      if (Math.abs(e.clientX - sx) > 16 || Math.abs(e.clientY - sy) > 16) moved = true;
+    });
+    el.addEventListener("pointerup", e => {
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 54) {
+        stepLook(dx < 0 ? 1 : -1);
+        return;
+      }
+      if (!moved) {
+        if (state.compareMode) {
+          state.activeSlot = slotKey;
+          pluckSilk(slotKey === "a" ? 0.35 : 0.65, 0.3);
+          renderStage();
+        } else {
+          openLightbox(imgSrc(findLook(state.slotA).image));
+        }
+      }
+    });
+  }
+  bindPortraitGestures("slot-a", "a");
+  bindPortraitGestures("slot-b", "b");
+
+  // Click backdrop of picker overlay to close
+  document.getElementById("overlay-picker").addEventListener("click", e => {
+    if (e.target.id === "overlay-picker") closeOverlays();
+  });
+
+  // Wheel flipping when on open main stage
+  let lastWheel = 0;
+  window.addEventListener("wheel", e => {
+    if (state.pickerOpen || state.notesOpen || !DB) return;
+    const now = performance.now();
+    if (now - lastWheel < 420) return;
+    if (Math.abs(e.deltaY) < 18 && Math.abs(e.deltaX) < 18) return;
+    lastWheel = now;
+    stepLook((e.deltaY + e.deltaX) > 0 ? 1 : -1);
+  }, { passive: true });
+
+  // Keyboard shortcuts
+  window.addEventListener("keydown", e => {
+    if (!document.getElementById("lock-screen").classList.contains("hidden") &&
+        !document.getElementById("lock-screen").classList.contains("instant-hide")) return;
+    if (e.key === "Escape") closeOverlays();
+    else if (!state.pickerOpen && !state.notesOpen) {
+      if (e.key === "ArrowLeft") stepLook(-1);
+      else if (e.key === "ArrowRight") stepLook(1);
+      else if (e.key === " ") { e.preventDefault(); togglePlayPause(); }
+    }
+  });
 
   function hydrate() {
     if (DB.owner_en) document.getElementById("brand-en").textContent = DB.owner_en;
-    if (DB.owner_title) {
-      document.title = DB.owner_title + " — Cyber Atelier";
-      document.getElementById("brand-title").textContent = DB.owner_title.replace("造型台", " · 造型台");
-    }
-    document.getElementById("brand-tag").textContent = "// CYBER ATELIER";
+    if (DB.owner_title) document.title = DB.owner_title + " — Silk Observatory";
     renderStage();
-    syncConsoleView();
-    syncBgmUi();
+    syncMusicUi();
   }
 
   /* ==================== BOOTSTRAP ==================== */
   async function boot() {
-    startPrismCanvas();
-    syncBgmUi();
+    bindTimelineScrub();
+    startSilkLoom();
+    syncMusicUi();
 
     if (MODE === "local" && window.__LOCAL_DB__) {
       DB = window.__LOCAL_DB__;
       document.getElementById("lock-screen").classList.add("instant-hide");
       document.getElementById("app-root").classList.remove("hidden");
-      document.getElementById("btn-relock-wrap").style.display = "none";
+      document.getElementById("btn-relock").style.display = "none";
       hydrate();
       hookFirstGestureAudio();
       return;
@@ -2037,18 +2221,18 @@
     let pin = "";
     let busy = false;
     const pinRow = document.getElementById("pin-slots");
-    const slots = document.querySelectorAll("#pin-slots .pin-slot");
+    const dashes = document.querySelectorAll("#pin-slots .pin-dash");
     const msgEl = document.getElementById("gate-msg");
 
     function paintPin() {
       pinRow.classList.remove("error");
-      slots.forEach((s, i) => s.classList.toggle("filled", Boolean(pin[i])));
+      dashes.forEach((d, i) => d.classList.toggle("filled", Boolean(pin[i])));
     }
     async function verifyPin() {
       if (pin.length < 4 || busy) return;
       busy = true;
       msgEl.className = "gate-msg";
-      msgEl.textContent = "DECRYPTING VAULT // 解锁中";
+      msgEl.textContent = "正在解锁...";
       try {
         const raw = await unwrapMasterKey(pin, lockMeta);
         await unlockVault(raw, lockMeta);
@@ -2058,7 +2242,7 @@
         hydrate();
       } catch (_) {
         msgEl.className = "gate-msg err";
-        msgEl.textContent = "ACCESS DENIED // 口令不正确";
+        msgEl.textContent = "口令不正确，请重试";
         pinRow.classList.add("error");
         pin = "";
         setTimeout(() => paintPin(), 420);
@@ -2067,8 +2251,9 @@
 
     function pressKey(k) {
       if (busy) return;
-      if (!audio.started && /^\d$/.test(k)) playTrack(audio.trackIdx, true);
-      chime(Number(k) || 0);
+      if (!audio.started && /^\d$/.test(k)) playTrack(audio.trackIdx, 0, true);
+      pluckSilk(((Number(k) || 0) / 10) * 0.8 + 0.1, 0.35);
+      addRipple(((Number(k) || 5) - 4.5) * 0.18, 0.0, 0.85);
       if (k === "clear") { pin = ""; paintPin(); return; }
       if (k === "back") { pin = pin.slice(0, -1); paintPin(); return; }
       if (/^\d$/.test(k) && pin.length < 4) {
@@ -2082,18 +2267,20 @@
       b.addEventListener("click", () => pressKey(b.getAttribute("data-k")));
     });
     window.addEventListener("keydown", e => {
-      if (document.getElementById("lock-screen").classList.contains("hidden")) return;
+      if (document.getElementById("lock-screen").classList.contains("hidden") ||
+          document.getElementById("lock-screen").classList.contains("instant-hide")) return;
       if (/^\d$/.test(e.key)) pressKey(e.key);
       else if (e.key === "Backspace") pressKey("back");
       else if (e.key === "Escape") pressKey("clear");
     });
 
     document.getElementById("btn-relock").onclick = () => {
+      closeOverlays();
       localStorage.removeItem(STORAGE_MCK);
       pin = "";
       paintPin();
       msgEl.className = "gate-msg";
-      msgEl.textContent = "LOCKED // 请输入口令";
+      msgEl.textContent = "已锁定，请输入口令";
       document.getElementById("app-root").classList.add("hidden");
       document.getElementById("lock-screen").classList.remove("hidden");
     };
