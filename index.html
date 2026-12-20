@@ -4,25 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>N · L — Styling Observatory</title>
+<title>N · L — Styling Atelier</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=DM+Mono:wght@300;400&family=Noto+Serif+SC:wght@300;400&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=DM+Mono:wght@300;400&family=Noto+Serif+SC:wght@300;400&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"></noscript>
 <style>
   :root {
-    --obsidian: #05060c;
-    --ivory: #efe9dc;
-    --ink-read: rgba(239, 233, 220, 0.80);
-    --ink-mid: rgba(239, 233, 220, 0.56);
-    --ink-mute: rgba(239, 233, 220, 0.42);
-    --line: rgba(239, 233, 220, 0.14);
-    --line-strong: rgba(239, 233, 220, 0.34);
-    --vermilion: #ff4a26;
-    --cobalt: #3b6cff;
-    --font-serif: "Cormorant Garamond", "Noto Serif SC", "Zen Old Mincho", "Songti SC", "STSong", Georgia, serif;
-    --font-mono: "DM Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
-    --font-body: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --stage-bg: #07090f;
+    --panel-bg: rgba(12, 15, 24, 0.72);
+    --tile-bg: rgba(18, 22, 34, 0.86);
+    --champagne: #e8e4dc;
+    --ink-soft: rgba(232, 228, 220, 0.74);
+    --ink-dim: rgba(232, 228, 220, 0.44);
+    --ice: #7dd3fc;
+    --ice-soft: rgba(125, 211, 252, 0.14);
+    --hairline: rgba(232, 228, 220, 0.10);
+    --hairline-hi: rgba(232, 228, 220, 0.28);
+    --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -31,57 +30,34 @@
     padding: 0;
     width: 100%;
     height: 100%;
-    background: var(--obsidian);
-    color: var(--ivory);
-    font-family: var(--font-body);
-    font-weight: 300;
+    background: var(--stage-bg);
+    color: var(--champagne);
+    font-family: var(--font-sans);
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
     overflow: hidden;
   }
-
-  button, select { font-family: inherit; color: inherit; }
-  button { background: none; border: none; padding: 0; cursor: pointer; }
-
-  /* ==================== AMBIENT & ARMILLARY LAYERS ==================== */
-  #ambient-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-    background: var(--obsidian);
-  }
-  #ambient-photo {
-    position: absolute;
-    inset: -4%;
-    width: 108%;
-    height: 108%;
-    object-fit: cover;
-    object-position: center 20%;
-    opacity: 0;
-    filter: grayscale(0.8) brightness(0.22) blur(28px);
-    transform: translateZ(0) scale(1.06);
-    transition: opacity 0.55s ease;
-  }
-  #ambient-photo.visible { opacity: 0.48; }
-  #ambient-vignette {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 44%, rgba(5, 6, 12, 0.14) 15%, rgba(5, 6, 12, 0.88) 78%, var(--obsidian) 100%);
+  button {
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
   }
 
-  #observatory-canvas {
+  /* ==================== SILK-LIGHT AMBIENT CANVAS ==================== */
+  #atelier-canvas {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 1;
+    z-index: 0;
     pointer-events: none;
   }
 
-  /* ==================== LOCK SCREEN (FLOATING, NO BOX) ==================== */
+  /* ==================== LOCK SCREEN ==================== */
   #lock-screen {
     position: fixed;
     inset: 0;
@@ -91,8 +67,8 @@
     align-items: center;
     justify-content: center;
     padding: 28px 24px;
-    background: rgba(5, 6, 12, 0.44);
-    transition: opacity 0.6s ease, visibility 0.6s ease;
+    background: radial-gradient(circle at 50% 42%, rgba(20, 26, 42, 0.55), rgba(7, 9, 15, 0.94) 68%);
+    transition: opacity 0.5s ease, visibility 0.5s ease;
   }
   #lock-screen.hidden {
     opacity: 0;
@@ -100,938 +76,655 @@
     pointer-events: none;
   }
   .gate-brand {
-    font-family: var(--font-serif);
-    font-style: italic;
+    font-size: 26px;
     font-weight: 300;
-    font-size: 36px;
-    letter-spacing: 0.08em;
-    color: var(--ivory);
-    margin: 0 0 10px;
+    letter-spacing: 0.28em;
+    margin: 0 0 8px;
+    color: var(--champagne);
   }
-  .gate-kicker {
-    font-family: var(--font-mono);
-    font-weight: 300;
-    font-size: 9.5px;
+  .gate-sub {
+    font-size: 11px;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--ink-mute);
+    color: var(--ink-dim);
     margin-bottom: 34px;
-    text-align: center;
   }
-  .pin-slots {
+  .pin-row {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    margin-bottom: 18px;
+    gap: 16px;
+    margin-bottom: 16px;
   }
   .pin-slot {
-    width: 36px;
-    height: 36px;
-    border-bottom: 1px solid var(--line-strong);
+    width: 38px;
+    height: 38px;
+    border-bottom: 1.5px solid rgba(232, 228, 220, 0.24);
     display: flex;
     align-items: center;
     justify-content: center;
     transition: border-color 0.2s ease;
   }
-  .pin-slot.filled { border-bottom-color: var(--vermilion); }
+  .pin-slot.filled { border-bottom-color: var(--ice); }
   .pin-dot {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: var(--vermilion);
+    background: var(--ice);
     opacity: 0;
     transform: scale(0.4);
-    transition: opacity 0.18s ease, transform 0.18s ease;
+    transition: opacity 0.16s ease, transform 0.16s ease;
   }
   .pin-slot.filled .pin-dot { opacity: 1; transform: scale(1); }
   .gate-msg {
     min-height: 20px;
-    font-family: var(--font-mono);
-    font-weight: 300;
-    font-size: 9.5px;
-    letter-spacing: 0.16em;
-    color: var(--ink-mute);
-    margin-bottom: 28px;
-    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-dim);
+    margin-bottom: 26px;
+    letter-spacing: 0.04em;
   }
-  .gate-msg.err { color: var(--vermilion); }
-  .gate-msg.ok { color: var(--ivory); }
+  .gate-msg.err { color: #fda4af; }
   .keypad {
     display: grid;
-    grid-template-columns: repeat(3, 76px);
-    gap: 6px 20px;
-    justify-content: center;
+    grid-template-columns: repeat(3, 72px);
+    gap: 8px 18px;
   }
   .key-btn {
     height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-serif);
+    border-radius: 10px;
+    font-size: 20px;
     font-weight: 300;
-    font-size: 26px;
-    color: var(--ivory);
-    opacity: 0.86;
-    transition: opacity 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    color: var(--champagne);
+    transition: background-color 0.14s ease, transform 0.1s ease;
   }
-  .key-btn:hover { opacity: 1; color: #fff; }
-  .key-btn:active { color: var(--vermilion); transform: scale(0.92); }
-  .key-btn.fn {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.18em;
-    color: var(--ink-mute);
-  }
-  .key-btn.fn:hover { color: var(--ivory); }
+  .key-btn:hover { background: rgba(232, 228, 220, 0.06); }
+  .key-btn:active { background: rgba(125, 211, 252, 0.16); transform: scale(0.95); }
+  .key-btn.fn { font-size: 12px; color: var(--ink-dim); }
 
-  /* ==================== PURE SINGLE-SCREEN MAIN STAGE ==================== */
+  /* ==================== MAIN ATELIER SHELL ==================== */
   #app-root {
     position: relative;
-    z-index: 2;
+    z-index: 1;
     width: 100%;
     height: 100vh;
     height: 100dvh;
     display: flex;
     flex-direction: column;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 0 36px;
     overflow: hidden;
   }
   #app-root.hidden { display: none; }
-  @media (max-width: 768px) {
-    #app-root { padding: 0 20px; }
-  }
 
-  /* Top Floating Header */
-  .obs-header {
+  /* Minimal Top Bar */
+  .top-bar {
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 18px 0 12px;
+    gap: 12px;
+    padding: 14px 28px;
+    border-bottom: 1px solid rgba(232, 228, 220, 0.06);
   }
-  .brand-lockup { display: flex; flex-direction: column; gap: 2px; }
-  .brand-en {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: 21px;
-    line-height: 1.05;
-    letter-spacing: 0.04em;
-    color: var(--ivory);
-  }
-  .brand-sub {
-    font-family: var(--font-mono);
-    font-weight: 300;
-    font-size: 8.5px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--ink-mute);
-  }
-  .obs-nav {
+  .brand-wrap {
     display: flex;
-    align-items: center;
-    gap: 20px;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
   }
-  .nav-link {
-    font-family: var(--font-mono);
-    font-weight: 300;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-mid);
-    padding: 4px 0;
-    border-bottom: 1px solid transparent;
-    transition: color 0.16s ease, border-color 0.16s ease;
+  .brand-title {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--champagne);
     white-space: nowrap;
   }
-  .nav-link:hover { color: var(--ivory); }
-  .nav-link.active { color: var(--ivory); border-bottom-color: var(--ivory); }
-  .nav-link.lock-link { color: rgba(255, 74, 38, 0.8); }
-  .nav-link.lock-link:hover { color: var(--vermilion); }
-  @media (max-width: 768px) {
-    .obs-header { padding: 14px 0 8px; gap: 10px; }
-    .obs-nav { gap: 12px; }
-    .nav-link { font-size: 9.5px; letter-spacing: 0.08em; }
-    .brand-sub { font-size: 8px; letter-spacing: 0.14em; }
-  }
-
-  /* Center Portrait Stage */
-  .stage-main {
-    flex: 1;
-    min-height: 0;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 6px 0 12px;
-  }
-
-  .stage-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    font-family: var(--font-mono);
-    font-size: 18px;
-    color: var(--ink-mute);
-    padding: 16px 14px;
-    transition: color 0.18s ease, transform 0.18s ease;
-    z-index: 4;
-  }
-  .stage-arrow:hover { color: var(--ivory); }
-  .stage-arrow.prev { left: 4px; }
-  .stage-arrow.next { right: 4px; }
-  @media (max-width: 768px) {
-    .stage-arrow { display: none; }
-  }
-
-  .plate-center {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    max-width: 100%;
-    touch-action: pan-y;
-    cursor: pointer;
-  }
-  .plate-frame {
-    position: relative;
-    display: inline-block;
-    line-height: 0;
-  }
-  .plate-frame::before,
-  .plate-frame::after,
-  .plate-corners::before,
-  .plate-corners::after {
-    content: "";
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    pointer-events: none;
-    border-color: rgba(239, 233, 220, 0.38);
-    border-style: solid;
-    border-width: 0;
-    z-index: 3;
-  }
-  .plate-frame::before { top: -6px; left: -6px; border-top-width: 1px; border-left-width: 1px; }
-  .plate-frame::after { top: -6px; right: -6px; border-top-width: 1px; border-right-width: 1px; }
-  .plate-corners::before { bottom: -6px; left: -6px; border-bottom-width: 1px; border-left-width: 1px; }
-  .plate-corners::after { bottom: -6px; right: -6px; border-bottom-width: 1px; border-right-width: 1px; }
-
-  .true-plate {
-    display: block;
-    border-radius: 0;
-    filter: none !important;
-    object-fit: cover;
-    object-position: center top;
-    background: #0c0e18;
-  }
-  #hero-img {
-    height: 54vh;
-    height: 54dvh;
-    max-height: 520px;
-    width: auto;
-    aspect-ratio: 3 / 4;
-    max-width: min(82vw, 420px);
-    transition: opacity 0.24s ease;
-  }
-  #hero-img.swapping { opacity: 0.16; }
-  @media (max-width: 768px) {
-    .stage-main { justify-content: flex-start; padding-top: 10px; }
-    #hero-img {
-      height: 45vh;
-      height: 45dvh;
-      max-height: 400px;
-      max-width: 76vw;
-    }
-  }
-
-  /* Bottom-Left Editorial Title Block */
-  .stage-editorial {
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding-bottom: 16px;
-    width: 100%;
-  }
-  @media (min-width: 900px) {
-    .stage-editorial {
-      padding-bottom: 18px;
-      position: relative;
-    }
-    .editorial-flex {
-      width: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 32px;
-    }
-  }
-  @media (max-width: 899px) {
-    .editorial-flex {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .stage-editorial { padding-bottom: 12px; }
-  }
-
-  .status-line {
-    font-family: var(--font-mono);
-    font-weight: 300;
-    font-size: 9.5px;
-    letter-spacing: 0.18em;
+  .brand-tag {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--ink-dim);
     text-transform: uppercase;
-    color: rgba(239, 233, 220, 0.58);
+    white-space: nowrap;
+  }
+  .top-actions {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 5px;
-  }
-  .status-dot { color: var(--vermilion); font-size: 8px; line-height: 1; }
-  .en-sub {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: 16px;
-    color: rgba(239, 233, 220, 0.58);
-    margin: 0 0 2px;
-  }
-  @media (max-width: 768px) {
-    .en-sub { display: none; }
-  }
-  .hero-title {
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-size: clamp(25px, 3vw, 38px);
-    line-height: 1.18;
-    letter-spacing: 0.02em;
-    color: var(--ivory);
-    margin: 0;
-  }
-  @media (max-width: 768px) {
-    .hero-title {
-      font-size: 24px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-  }
-
-  .editorial-controls {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  @media (min-width: 900px) {
-    .editorial-controls { align-items: flex-end; }
-  }
-
-  /* Compact Tick Scrubber */
-  .scrubber-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .ticks { display: flex; align-items: center; }
-  .tick-btn {
-    width: 13px;
-    height: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .tick-bar {
-    display: block;
-    width: 1.5px;
-    height: 8px;
-    background: rgba(239, 233, 220, 0.30);
-    transition: height 0.2s ease, background-color 0.2s ease;
-  }
-  .tick-btn:hover .tick-bar { background: var(--ivory); height: 12px; }
-  .tick-btn.active .tick-bar { height: 18px; background: var(--vermilion); }
-  .scrubber-counter {
-    font-family: var(--font-mono);
-    font-weight: 300;
-    font-size: 9.5px;
-    letter-spacing: 0.16em;
-    color: var(--ink-mid);
-  }
-  .scrubber-arrows { display: flex; align-items: center; gap: 8px; }
-  .arr-btn {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--ink-mid);
-    padding: 2px 3px;
-  }
-  .arr-btn:hover { color: var(--ivory); }
-
-  /* Two Clean Action Triggers */
-  .trigger-row {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    margin-top: 2px;
-  }
-  .stage-trigger {
-    font-family: var(--font-mono);
-    font-weight: 400;
-    font-size: 10.5px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ivory);
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--line-strong);
-    transition: color 0.16s ease, border-color 0.16s ease;
-    white-space: nowrap;
-  }
-  .stage-trigger:hover {
-    color: var(--vermilion);
-    border-bottom-color: var(--vermilion);
-  }
-  .stage-trigger.primary {
-    border-bottom-color: var(--ivory);
-  }
-
-  /* Bottom Horizon BGM Bar */
-  .horizon-bar {
     flex-shrink: 0;
-    border-top: 1px solid var(--line);
-    padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-family: var(--font-mono);
-    font-weight: 300;
-    font-size: 9.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-mute);
   }
-  .horizon-left, .horizon-right {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: nowrap;
+  .pill-btn {
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    background: rgba(16, 20, 32, 0.56);
+    font-size: 11.5px;
+    color: var(--ink-soft);
     white-space: nowrap;
+    transition: all 0.15s ease;
   }
-  .hz-btn {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.12em;
-    color: var(--ink-mid);
-    padding-bottom: 1px;
-    border-bottom: 1px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease;
+  .pill-btn:hover { border-color: var(--hairline-hi); color: #fff; }
+  .pill-btn.active {
+    border-color: var(--ice);
+    background: var(--ice-soft);
+    color: #fff;
   }
-  .hz-btn:hover { color: var(--ivory); border-bottom-color: var(--line-strong); }
-  .hz-btn.saved { color: var(--vermilion); }
-  .hz-btn.playing-dot::before {
+  .pill-btn.bgm-on::before {
     content: "";
     display: inline-block;
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: var(--vermilion);
+    background: var(--ice);
     margin-right: 6px;
     vertical-align: middle;
-    opacity: 0.85;
   }
+
   @media (max-width: 768px) {
-    .horizon-bar { font-size: 9px; gap: 8px; padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px)); }
-    .horizon-left, .horizon-right { gap: 10px; }
-    .hz-btn { font-size: 9px; letter-spacing: 0.08em; }
+    .top-bar { padding: 10px 14px; gap: 6px; }
+    .brand-tag { display: none; }
+    .brand-title { font-size: 14.5px; }
+    .top-actions { gap: 5px; }
+    .pill-btn { padding: 5px 8px; font-size: 10.5px; }
   }
 
-  /* ==================== PROGRESSIVE GLASS DRAWERS ==================== */
-  .drawer-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    background: rgba(5, 6, 12, 0.45);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.25s ease, visibility 0.25s ease;
+  /* ==================== ASYMMETRIC OPEN STAGE + CONSOLE ==================== */
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(380px, 470px);
+    overflow: hidden;
   }
-  .drawer-backdrop.open { opacity: 1; visibility: visible; }
 
-  .glass-drawer {
-    position: fixed;
-    z-index: 50;
-    background: rgba(5, 6, 12, 0.90);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid var(--line);
-    color: var(--ivory);
+  /* Left Seamless Portrait Stage */
+  .stage-area {
+    position: relative;
+    min-height: 0;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px 18px;
     overflow: hidden;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
-    opacity: 0;
-    pointer-events: none;
   }
-  .glass-drawer.open { opacity: 1; pointer-events: auto; }
-
-  /* Outfit Drawer: desktop left side-sheet, mobile bottom sheet */
-  #drawer-outfit {
-    top: 0; left: 0; bottom: 0;
-    width: min(410px, 100vw);
-    border-right: 1px solid var(--line);
-    border-top: none; border-bottom: none; border-left: none;
-    transform: translateX(-100%);
-  }
-  #drawer-outfit.open { transform: translateX(0); }
-
-  /* Details Drawer: desktop right side-sheet, mobile bottom sheet */
-  #drawer-details {
-    top: 0; right: 0; bottom: 0;
-    width: min(400px, 100vw);
-    border-left: 1px solid var(--line);
-    border-top: none; border-bottom: none; border-right: none;
-    transform: translateX(100%);
-  }
-  #drawer-details.open { transform: translateX(0); }
-
-  @media (max-width: 768px) {
-    #drawer-outfit, #drawer-details {
-      top: auto; left: 0; right: 0; bottom: 0;
-      width: 100vw;
-      max-height: 66vh;
-      max-height: 66dvh;
-      border: none;
-      border-top: 1px solid var(--line-strong);
-      transform: translateY(100%);
-    }
-    #drawer-outfit.open, #drawer-details.open { transform: translateY(0); }
-  }
-
-  .drawer-head {
-    flex-shrink: 0;
+  .portrait-stage {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+  .stage-slot {
+    position: relative;
+    height: 100%;
+    max-height: 68vh;
+    max-height: 68dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .stage-slot img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    filter: none !important;
+    /* Seamless blend into #07090f with ZERO rectangular borders or corner hooks */
+    -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 47%, #000 62%, transparent 98%);
+    mask-image: radial-gradient(ellipse 84% 88% at 50% 47%, #000 62%, transparent 98%);
+    transition: opacity 0.22s ease;
+  }
+  .stage-slot img.swapping { opacity: 0.2; }
+
+  /* Dual Mirror Compare Mode */
+  .portrait-stage.compare-mode .stage-slot {
+    max-width: 48%;
+    max-height: 58vh;
+    max-height: 58dvh;
+    border-radius: 10px;
+    transition: box-shadow 0.18s ease;
+  }
+  .slot-badge {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    background: rgba(7, 9, 15, 0.80);
+    border: 1px solid var(--hairline);
+    color: var(--ink-soft);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .stage-slot.targeting .slot-badge {
+    border-color: var(--ice);
+    color: #fff;
+    background: rgba(14, 30, 48, 0.85);
+  }
+  .slot-name-cap {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--champagne);
+    text-shadow: 0 2px 10px rgba(7, 9, 15, 0.95);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Minimal Floating Caption Below Portrait */
+  .stage-caption {
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 16px;
-    padding: 20px 24px 16px;
-    border-bottom: 1px solid var(--line);
+    padding-top: 8px;
   }
-  .drawer-head > div {
-    min-width: 0;
+  .cap-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cap-name {
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    margin: 0;
+    color: var(--champagne);
+    line-height: 1.15;
+  }
+  .cap-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .cap-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .cap-struct {
+    font-size: 12px;
+    color: var(--ink-dim);
+    margin-top: 4px;
+  }
+  .detail-trigger {
+    flex-shrink: 0;
+    padding: 9px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-hi);
+    background: rgba(16, 20, 32, 0.65);
+    font-size: 12px;
+    color: var(--champagne);
+    white-space: nowrap;
+    transition: all 0.16s ease;
+  }
+  .detail-trigger:hover {
+    border-color: var(--ice);
+    background: var(--ice-soft);
+    color: #fff;
+  }
+
+  /* ==================== RIGHT/BOTTOM GAME CONSOLE ==================== */
+  .console-pane {
+    position: relative;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-left: 1px solid var(--hairline);
+    overflow: hidden;
+  }
+
+  .console-view {
     flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 20px 16px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
-  .drawer-kicker {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.2em;
-    color: var(--ink-mute);
+  .console-view.hidden { display: none; }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .sec-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--ink-dim);
     text-transform: uppercase;
   }
-  .drawer-title {
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-size: 20px;
-    line-height: 1.25;
-    margin: 4px 0 0;
-    color: var(--ivory);
+  .sec-tip {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  /* Row 1: Visual Collar Silhouette Cards */
+  .collar-row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+  .collar-row::-webkit-scrollbar { display: none; }
+  .collar-card {
+    width: auto;
+    padding: 7px 2px 6px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--ink-soft);
+    transition: all 0.15s ease;
+  }
+  .collar-card:hover {
+    border-color: var(--hairline-hi);
+    color: #fff;
+  }
+  .collar-card.active {
+    border-color: var(--ice);
+    background: var(--ice-soft);
+    color: #fff;
+  }
+  .collar-card svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .collar-card span {
+    font-size: 9.5px;
+    white-space: nowrap;
+  }
+  @media (max-width: 899px) {
+    .collar-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .collar-card {
+      flex-shrink: 0;
+      width: 56px;
+      padding: 6px 3px 5px;
+    }
+  }
+
+  /* Row 2: Hair Group Filter Bar */
+  .group-tabs {
+    display: flex;
+    gap: 14px;
+    padding: 10px 0 9px;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex-shrink: 0;
+  }
+  .group-tabs::-webkit-scrollbar { display: none; }
+  .gtab {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--ink-dim);
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid transparent;
+    white-space: nowrap;
+    transition: all 0.14s ease;
+  }
+  .gtab:hover { color: var(--champagne); }
+  .gtab.active { color: #fff; border-bottom-color: var(--champagne); }
+
+  /* Row 3: Game Character-Creator Thumbnail Grid (4x3!) */
+  .hair-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding-bottom: 6px;
+  }
+  .hair-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 9px;
+    overflow: hidden;
+    background: var(--tile-bg);
+    border: 1.5px solid rgba(232, 228, 220, 0.08);
+    transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .hair-tile:hover {
+    border-color: rgba(232, 228, 220, 0.35);
+    transform: translateY(-1px);
+  }
+  .hair-tile.active {
+    border-color: rgba(232, 228, 220, 0.92);
+    box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.35), 0 8px 20px rgba(0, 0, 0, 0.45);
+  }
+  .hair-tile.dimmed { opacity: 0.56; }
+  .hair-tile.dimmed:hover, .hair-tile.dimmed.active { opacity: 1; }
+  .hair-tile img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    filter: none !important;
+    background: #07090f;
+  }
+  .tile-rec {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    font-size: 9.5px;
+    line-height: 1;
+    padding: 3px 4px;
+    border-radius: 4px;
+    background: rgba(125, 211, 252, 0.92);
+    color: #071019;
+    font-weight: 600;
+  }
+  .tile-label {
+    padding: 6px 4px;
+    font-size: 11px;
+    text-align: center;
+    color: var(--ink-soft);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .close-btn {
-    flex-shrink: 0;
-    white-space: nowrap;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    color: var(--ink-mid);
-    padding: 4px 0;
-    border-bottom: 1px solid transparent;
-  }
-  .close-btn:hover { color: var(--ivory); border-bottom-color: var(--ivory); }
+  .hair-tile.active .tile-label { color: #fff; font-weight: 500; }
 
-  .drawer-body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 18px 24px 24px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .drawer-foot {
-    flex-shrink: 0;
-    padding: 14px 24px calc(16px + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid var(--line);
-  }
-  .drawer-done-btn {
-    width: 100%;
-    padding: 12px 0;
-    border: 1px solid var(--line-strong);
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.18em;
-    color: var(--ivory);
-    transition: border-color 0.16s ease, color 0.16s ease;
-  }
-  .drawer-done-btn:hover { border-color: var(--vermilion); color: var(--vermilion); }
-
-  /* Neckline Primary List in Outfit Drawer */
-  .neck-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 4px 16px;
-    margin-bottom: 20px;
-  }
-  .neck-item {
-    text-align: left;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 13px;
-    font-weight: 300;
-    color: var(--ink-mid);
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-  .neck-item:hover { color: var(--ivory); }
-  .neck-item.active {
-    color: var(--ivory);
-    border-bottom-color: var(--vermilion);
-  }
-
-  /* Collapsed Accordions (shared by Outfit & Details drawers) */
-  .acc-item {
-    border-top: 1px solid var(--line);
-  }
-  .acc-item:last-child { border-bottom: 1px solid var(--line); }
-  .acc-head {
-    width: 100%;
+  /* Progressive Details View Inside Console */
+  .details-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 15px 0;
-    text-align: left;
-    color: var(--ivory);
-    transition: color 0.15s ease;
+    padding-bottom: 14px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--hairline);
   }
-  .acc-head:hover { color: #fff; }
-  .acc-label {
-    font-size: 13px;
-    font-weight: 300;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .acc-num {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.14em;
-    color: var(--vermilion);
-  }
-  .acc-val {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.08em;
-    color: var(--ink-mute);
-  }
-  .acc-dots {
+  .back-btn {
+    font-size: 12px;
+    color: var(--ice);
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    margin-left: 4px;
   }
-  .acc-tiny-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.45);
+  .back-btn:hover { color: #fff; }
+  .det-title {
+    font-size: 19px;
+    font-weight: 500;
+    margin: 10px 0 4px;
+    color: var(--champagne);
+  }
+  .det-sub {
+    font-size: 12px;
+    color: var(--ink-dim);
+    margin-bottom: 14px;
+  }
+
+  .acc-item { border-top: 1px solid var(--hairline); }
+  .acc-item:last-child { border-bottom: 1px solid var(--hairline); }
+  .acc-btn {
+    width: 100%;
+    padding: 15px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+  }
+  .acc-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    color: var(--champagne);
+    flex-wrap: wrap;
+  }
+  .acc-idx {
+    font-size: 11px;
+    color: var(--ice);
+    font-variant-numeric: tabular-nums;
   }
   .acc-sign {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--ink-mute);
-    flex-shrink: 0;
+    font-size: 15px;
+    color: var(--ink-dim);
   }
-  .acc-panel {
+  .acc-item.open .acc-sign { color: var(--ice); }
+  .acc-body {
     display: none;
-    padding: 0 0 18px;
+    padding: 0 0 16px;
+    font-size: 12.5px;
+    line-height: 1.72;
+    color: var(--ink-soft);
   }
-  .acc-item.open .acc-panel { display: block; }
-  .acc-item.open .acc-sign { color: var(--vermilion); }
-
-  .acc-opts {
+  .acc-item.open .acc-body { display: block; }
+  .acc-p { margin: 0 0 8px; }
+  .acc-p:last-child { margin-bottom: 0; }
+  .accent-line {
+    border-left: 2px solid var(--ice);
+    padding-left: 11px;
+    color: var(--champagne);
+    margin: 8px 0 0;
+  }
+  .tone-switch {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 18px;
-    padding-top: 2px;
+    gap: 6px;
+    margin: 10px 0 8px;
   }
-  .acc-opt {
-    font-size: 12.5px;
-    font-weight: 300;
-    color: var(--ink-mid);
-    padding-bottom: 3px;
-    border-bottom: 1px solid transparent;
+  .tone-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    font-size: 11px;
+    color: var(--ink-soft);
   }
-  .acc-opt:hover { color: var(--ivory); }
-  .acc-opt.active { color: var(--ivory); border-bottom-color: var(--vermilion); }
-
-  /* Note content inside Details Accordion */
-  .note-p {
-    margin: 0;
-    font-size: 13px;
-    font-weight: 300;
-    line-height: 1.78;
-    color: var(--ink-read);
+  .tone-pill.active {
+    border-color: var(--ice);
+    background: var(--ice-soft);
+    color: #fff;
   }
-  .note-p + .note-p { margin-top: 10px; }
-  .note-tag {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.14em;
-    color: var(--ink-mute);
-    margin-right: 7px;
-  }
-  .contour-rule {
-    border-left: 1px solid var(--vermilion);
-    padding-left: 13px;
-    margin: 0;
-    font-size: 13px;
-    font-weight: 300;
-    line-height: 1.78;
-    color: var(--ivory);
-  }
-  .pigment-grid {
+  .swatch-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 9px 14px;
-    margin: 12px 0;
+    gap: 8px 12px;
+    margin: 10px 0 12px;
   }
-  .pigment-item {
+  .swatch-it {
     display: flex;
     align-items: center;
     gap: 8px;
     font-size: 11.5px;
-    color: var(--ink-read);
+    color: var(--champagne);
   }
-  .pigment-dot {
+  .sw-dot {
     width: 12px;
     height: 12px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.45);
     flex-shrink: 0;
   }
-  .makeup-lines {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 12.5px;
-    line-height: 1.7;
-    color: var(--ink-read);
-  }
-  .palette-line {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--line);
+  .copy-btn {
+    margin-top: 10px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--hairline-hi);
     font-size: 12px;
-    line-height: 1.65;
-    color: var(--ink-mid);
+    color: var(--champagne);
   }
-  .hairline-act {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.16em;
-    color: var(--ivory);
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: 2px;
-    white-space: nowrap;
-  }
-  .hairline-act:hover { color: var(--vermilion); border-bottom-color: var(--vermilion); }
-  .cand-mini-row {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-top: 12px;
-    scrollbar-width: none;
-  }
-  .cand-mini-row::-webkit-scrollbar { display: none; }
-  .cand-mini {
-    flex-shrink: 0;
-    width: 48px;
-    padding-top: 3px;
-    border-top: 1px solid transparent;
-    opacity: 0.5;
-  }
-  .cand-mini:hover { opacity: 0.9; }
-  .cand-mini.active { opacity: 1; border-top-color: var(--vermilion); }
-  .cand-mini img { width: 48px; height: 64px; }
+  .copy-btn:hover { border-color: var(--ice); color: #fff; }
 
-  /* ==================== FULL-SCREEN GLASS OVERLAYS ==================== */
-  .overlay-page {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    background: rgba(5, 6, 12, 0.95);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: 0 36px 64px;
-    display: none;
-  }
-  .overlay-page.open { display: block; }
-  @media (max-width: 768px) {
-    .overlay-page { padding: 0 20px 56px; }
-  }
-  .overlay-inner { max-width: 1280px; margin: 0 auto; }
-  .overlay-head {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: rgba(5, 6, 12, 0.92);
-    backdrop-filter: blur(12px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 0 16px;
-    border-bottom: 1px solid var(--line);
-  }
-  .ov-h1 {
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-size: clamp(24px, 3vw, 34px);
-    margin: 2px 0 0;
-    color: var(--ivory);
-  }
+  /* ==================== MOBILE LAYOUT (100dvh GAME CREATOR) ==================== */
+  @media (max-width: 899px) {
+    .workspace {
+      grid-template-columns: 1fr;
+      grid-template-rows: 45dvh minmax(0, 1fr);
+    }
+    .stage-area {
+      padding: 6px 14px 8px;
+    }
+    .stage-slot {
+      max-height: 36dvh;
+    }
+    .portrait-stage.compare-mode .stage-slot {
+      max-height: 34dvh;
+    }
+    .stage-caption {
+      padding-top: 4px;
+      align-items: center;
+    }
+    .cap-name { font-size: 19px; }
+    .cap-struct { display: none; }
+    .detail-trigger { padding: 6px 11px; font-size: 11px; }
 
-  /* Wishlist */
-  .wish-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 40px 44px;
-    padding-top: 30px;
-  }
-  @media (max-width: 780px) {
-    .wish-grid { grid-template-columns: 1fr; gap: 36px; }
-  }
-  .wish-item {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid var(--line);
-  }
-  .wish-plates {
-    display: grid;
-    grid-template-columns: 1fr 82px;
-    gap: 12px;
-    align-items: end;
-  }
-  .wish-main-img { width: 100%; aspect-ratio: 3 / 4; max-height: 360px; cursor: zoom-in; }
-  .wish-ref-img { width: 82px; height: 109px; cursor: zoom-in; border: 1px solid var(--line); }
-  .wish-ref-cap {
-    font-family: var(--font-mono);
-    font-size: 8px;
-    letter-spacing: 0.12em;
-    color: var(--ink-mute);
-    margin-top: 4px;
-  }
-  .wish-title {
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-size: 23px;
-    margin: 0;
-    color: var(--ivory);
-  }
-  .ov-details summary {
-    cursor: pointer;
-    list-style: none;
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.14em;
-    color: var(--ink-mid);
-    padding: 4px 0;
-  }
-  .ov-details summary::-webkit-details-marker { display: none; }
-  .ov-details summary:hover { color: var(--ivory); }
-  .ov-details[open] summary { color: var(--vermilion); margin-bottom: 8px; }
-
-  /* Diptych */
-  .dip-ctrl {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 22px;
-  }
-  .hairline-select {
-    background: transparent;
-    color: var(--ivory);
-    border: none;
-    border-bottom: 1px solid var(--line-strong);
-    padding: 4px 16px 4px 0;
-    font-size: 12px;
-    outline: none;
-    max-width: 220px;
-  }
-  .hairline-select option { background: #0c1020; color: var(--ivory); }
-  .dip-stage {
-    display: grid;
-    grid-template-columns: 1fr 1px 1fr;
-    gap: 28px;
-    padding-top: 28px;
-    align-items: start;
-  }
-  .dip-axis { width: 1px; background: var(--line); min-height: 320px; }
-  @media (max-width: 720px) {
-    .dip-stage { grid-template-columns: 1fr; gap: 32px; }
-    .dip-axis { display: none; }
-  }
-  .dip-img { width: 100%; aspect-ratio: 3 / 4; max-height: 460px; cursor: zoom-in; }
-  .dip-title {
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-size: 22px;
-    margin: 12px 0 6px;
-    color: var(--ivory);
-  }
-
-  /* Archive Index */
-  .archive-filter-bar {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 20px;
-  }
-  .archive-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px 20px;
-    padding-top: 26px;
-  }
-  @media (max-width: 980px) { .archive-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 640px) { .archive-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 12px; } }
-  .arch-item { cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
-  .arch-item img { width: 100%; aspect-ratio: 3 / 4; transition: opacity 0.2s ease; }
-  .arch-item:hover img { opacity: 0.86; }
-  .arch-code {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    letter-spacing: 0.14em;
-    color: var(--vermilion);
-  }
-  .arch-title {
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-size: 18px;
-    line-height: 1.25;
-    color: var(--ivory);
+    .console-pane {
+      border-left: none;
+      border-top: 1px solid var(--hairline);
+    }
+    .console-view {
+      padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+    .sec-head { margin-bottom: 6px; }
+    .sec-tip { display: none; }
+    .collar-card { width: 54px; padding: 6px 3px 5px; }
+    .collar-card svg { width: 22px; height: 22px; }
+    .collar-card span { font-size: 9.5px; }
+    .group-tabs { padding: 7px 0 6px; margin-bottom: 8px; gap: 12px; }
+    .gtab { font-size: 11.5px; }
+    .hair-grid { gap: 7px; }
+    .tile-label { font-size: 10px; padding: 4px 2px; }
   }
 
   /* Lightbox & Toast */
@@ -1039,7 +732,7 @@
     position: fixed;
     inset: 0;
     z-index: 200;
-    background: rgba(5, 6, 12, 0.96);
+    background: rgba(7, 9, 15, 0.96);
     display: none;
     align-items: center;
     justify-content: center;
@@ -1047,20 +740,19 @@
     cursor: zoom-out;
   }
   #lightbox.open { display: flex; }
-  #lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 0; filter: none !important; }
+  #lightbox img { max-width: 94vw; max-height: 90vh; filter: none !important; border-radius: 6px; }
   #toast {
     position: fixed;
-    top: 20px;
+    top: 16px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 250;
-    background: rgba(5, 6, 12, 0.94);
-    border: 1px solid var(--line-strong);
-    color: var(--ivory);
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    padding: 9px 18px;
+    background: rgba(14, 18, 30, 0.94);
+    border: 1px solid var(--hairline-hi);
+    color: #fff;
+    font-size: 11.5px;
+    padding: 8px 16px;
+    border-radius: 999px;
     display: none;
     white-space: nowrap;
   }
@@ -1068,23 +760,19 @@
 </head>
 <body>
 
-<div id="ambient-backdrop">
-  <img id="ambient-photo" src="" alt="" aria-hidden="true">
-  <div id="ambient-vignette"></div>
-</div>
-<canvas id="observatory-canvas" aria-hidden="true"></canvas>
+<canvas id="atelier-canvas" aria-hidden="true"></canvas>
 
 <!-- ==================== LOCK SCREEN ==================== -->
 <div id="lock-screen">
   <h1 class="gate-brand">N · L</h1>
-  <div class="gate-kicker">PRIVATE STYLING OBSERVATORY · ENTER ARCHIVE KEY</div>
-  <div class="pin-slots" id="pin-slots">
+  <div class="gate-sub">STYLING ATELIER</div>
+  <div class="pin-row" id="pin-slots">
     <div class="pin-slot"><span class="pin-dot"></span></div>
     <div class="pin-slot"><span class="pin-dot"></span></div>
     <div class="pin-slot"><span class="pin-dot"></span></div>
     <div class="pin-slot"><span class="pin-dot"></span></div>
   </div>
-  <div class="gate-msg" id="gate-msg">AES-256 VAULT · REMEMBERED ONCE UNLOCKED</div>
+  <div class="gate-msg" id="gate-msg">输入 4 位口令进入造型室</div>
   <div class="keypad" id="keypad">
     <button class="key-btn" data-k="1">1</button>
     <button class="key-btn" data-k="2">2</button>
@@ -1095,158 +783,85 @@
     <button class="key-btn" data-k="7">7</button>
     <button class="key-btn" data-k="8">8</button>
     <button class="key-btn" data-k="9">9</button>
-    <button class="key-btn fn" data-k="clear">CLEAR</button>
+    <button class="key-btn fn" data-k="clear">清空</button>
     <button class="key-btn" data-k="0">0</button>
-    <button class="key-btn fn" data-k="back">←</button>
+    <button class="key-btn fn" data-k="back">退格</button>
   </div>
 </div>
 
-<!-- ==================== PURE SINGLE-SCREEN MAIN STAGE ==================== -->
+<!-- ==================== MAIN APP ==================== -->
 <div id="app-root" class="hidden">
-  <header class="obs-header">
-    <div class="brand-lockup">
-      <div class="brand-en" id="hud-owner-en">N · L</div>
-      <div class="brand-sub" id="hud-kicker">STYLING OBSERVATORY</div>
+  <header class="top-bar">
+    <div class="brand-wrap">
+      <div class="brand-title" id="brand-title">N · L 造型室</div>
+      <div class="brand-tag" id="brand-tag">STYLING ATELIER</div>
     </div>
-    <nav class="obs-nav">
-      <button class="nav-link" data-ov="wishlist">心愿单</button>
-      <button class="nav-link" data-ov="abpk">双联对比</button>
-      <button class="nav-link" data-ov="gallery">全图鉴</button>
-      <button class="nav-link lock-link" id="btn-relock">LOCK</button>
-    </nav>
+    <div class="top-actions">
+      <button class="pill-btn" id="btn-compare">双造型对比</button>
+      <button class="pill-btn" id="btn-bgm-track">BGM · 晨雾</button>
+      <button class="pill-btn" id="btn-bgm-vol">柔音</button>
+      <button class="pill-btn" id="btn-relock">锁定</button>
+    </div>
   </header>
 
-  <main class="stage-main">
-    <button class="stage-arrow prev" id="stage-prev" aria-label="Previous look">←</button>
-    <div class="plate-center" id="plate-center">
-      <div class="plate-frame">
-        <div class="plate-corners">
-          <img class="true-plate" id="hero-img" src="" alt="">
+  <main class="workspace">
+    <!-- Left / Top Seamless Portrait Stage -->
+    <section class="stage-area">
+      <div class="portrait-stage" id="portrait-stage">
+        <div class="stage-slot" id="slot-a">
+          <span class="slot-badge" id="badge-a" style="display:none;">造型 A</span>
+          <img id="img-a" src="" alt="">
+          <span class="slot-name-cap" id="cap-a" style="display:none;"></span>
+        </div>
+        <div class="stage-slot" id="slot-b" style="display:none;">
+          <span class="slot-badge" id="badge-b">造型 B</span>
+          <img id="img-b" src="" alt="">
+          <span class="slot-name-cap" id="cap-b"></span>
         </div>
       </div>
-    </div>
-    <button class="stage-arrow next" id="stage-next" aria-label="Next look">→</button>
-  </main>
 
-  <section class="stage-editorial">
-    <div class="editorial-flex">
-      <div>
-        <div class="status-line">
-          <span class="status-dot">●</span>
-          <span id="active-filter-summary">全部衣领 · 锁骨中短发</span>
-        </div>
-        <div class="en-sub" id="hero-en-sub"></div>
-        <h1 class="hero-title" id="hero-title"></h1>
-      </div>
-      <div class="editorial-controls">
-        <div class="scrubber-row">
-          <div class="ticks" id="tick-bar"></div>
-          <span class="scrubber-counter" id="scrubber-counter">01 / 07</span>
-          <div class="scrubber-arrows">
-            <button class="arr-btn" id="btn-prev" aria-label="Previous">←</button>
-            <button class="arr-btn" id="btn-next" aria-label="Next">→</button>
+      <div class="stage-caption">
+        <div>
+          <div class="cap-title-row">
+            <h1 class="cap-name" id="stage-name"></h1>
+            <div class="cap-dots" id="stage-dots"></div>
           </div>
+          <div class="cap-struct" id="stage-struct"></div>
         </div>
-        <div class="trigger-row">
-          <button class="stage-trigger primary" id="btn-open-outfit">换件衣服 · OUTFIT</button>
-          <button class="stage-trigger" id="btn-open-details">查看妆发 · DETAILS</button>
+        <button class="detail-trigger" id="btn-open-details">妆容与打理详情 →</button>
+      </div>
+    </section>
+
+    <!-- Right / Bottom Game-Style Visual Console -->
+    <aside class="console-pane">
+      <!-- Picker View -->
+      <div class="console-view" id="view-picker">
+        <div class="sec-head">
+          <span class="sec-label">选择衣领款式</span>
+          <span class="sec-label" id="active-outfit-label" style="color:var(--ice);">自由试发</span>
         </div>
-      </div>
-    </div>
-  </section>
+        <div class="collar-row" id="collar-row"></div>
+        <div class="sec-tip" id="outfit-tip"></div>
 
-  <footer class="horizon-bar">
-    <div class="horizon-left">
-      <button class="hz-btn" id="btn-toggle-sub" style="display:none;">[原图对比]</button>
-      <button class="hz-btn" id="btn-fav-hero">[收藏]</button>
-      <button class="hz-btn" id="btn-zoom-hero">[放大]</button>
-    </div>
-    <div class="horizon-right">
-      <button class="hz-btn" id="btn-bgm-track">BGM: 晨雾</button>
-      <button class="hz-btn" id="btn-bgm-vol">SOUND: SOFT</button>
-      <button class="hz-btn" id="btn-bgm-play">PLAY</button>
-    </div>
-  </footer>
+        <div class="group-tabs" id="group-tabs"></div>
+        <div class="hair-grid" id="hair-grid"></div>
+      </div>
+
+      <!-- Progressive Details View -->
+      <div class="console-view hidden" id="view-details">
+        <div class="details-header">
+          <button class="back-btn" id="btn-back-picker">← 返回选发型</button>
+          <span class="sec-label" id="det-code"></span>
+        </div>
+        <div class="det-title" id="det-title"></div>
+        <div class="det-sub" id="det-sub"></div>
+        <div id="det-accordions"></div>
+      </div>
+    </aside>
+  </main>
 </div>
 
-<!-- ==================== PROGRESSIVE DRAWERS ==================== -->
-<div class="drawer-backdrop" id="drawer-backdrop"></div>
-
-<aside class="glass-drawer" id="drawer-outfit" aria-label="选择衣服款式">
-  <div class="drawer-head">
-    <div>
-      <div class="drawer-kicker">STEP 01 · OUTFIT</div>
-      <div class="drawer-title">选择今天穿的衣服</div>
-    </div>
-    <button class="close-btn" data-close-drawer>CLOSE ×</button>
-  </div>
-  <div class="drawer-body" id="outfit-drawer-body"></div>
-  <div class="drawer-foot">
-    <button class="drawer-done-btn" data-close-drawer>完成选衣，看推荐造型 →</button>
-  </div>
-</aside>
-
-<aside class="glass-drawer" id="drawer-details" aria-label="造型妆发处方">
-  <div class="drawer-head">
-    <div>
-      <div class="drawer-kicker">STYLING NOTES · 逐项点开</div>
-      <div class="drawer-title" id="details-drawer-title">造型处方</div>
-    </div>
-    <button class="close-btn" data-close-drawer>CLOSE ×</button>
-  </div>
-  <div class="drawer-body" id="details-drawer-body"></div>
-</aside>
-
-<!-- ==================== FULL-SCREEN GLASS OVERLAYS ==================== -->
-<div class="overlay-page" id="ov-wishlist">
-  <div class="overlay-inner">
-    <div class="overlay-head">
-      <div>
-        <div class="drawer-kicker">CURATED WISHLIST</div>
-        <h2 class="ov-h1">心愿单上脸实测</h2>
-      </div>
-      <button class="close-btn" data-close-ov>CLOSE ×</button>
-    </div>
-    <div class="wish-grid" id="wish-grid"></div>
-  </div>
-</div>
-
-<div class="overlay-page" id="ov-abpk">
-  <div class="overlay-inner">
-    <div class="overlay-head">
-      <div>
-        <div class="drawer-kicker">EDITORIAL DIPTYCH</div>
-        <h2 class="ov-h1">双联对比</h2>
-      </div>
-      <button class="close-btn" data-close-ov>CLOSE ×</button>
-    </div>
-    <div class="dip-ctrl">
-      <div id="ab-presets" style="display:flex;flex-wrap:wrap;gap:10px 18px;"></div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;">
-        <select class="hairline-select" id="ab-sel-left"></select>
-        <span class="drawer-kicker" style="color:var(--vermilion);">VS</span>
-        <select class="hairline-select" id="ab-sel-right"></select>
-      </div>
-    </div>
-    <div class="dip-stage" id="ab-arena"></div>
-  </div>
-</div>
-
-<div class="overlay-page" id="ov-gallery">
-  <div class="overlay-inner">
-    <div class="overlay-head">
-      <div>
-        <div class="drawer-kicker">COMPLETE ARCHIVE</div>
-        <h2 class="ov-h1">全图鉴 (<span id="total-count">20</span>)</h2>
-      </div>
-      <button class="close-btn" data-close-ov>CLOSE ×</button>
-    </div>
-    <div class="archive-filter-bar" id="gal-filter-bar"></div>
-    <div class="archive-grid" id="gallery-grid"></div>
-  </div>
-</div>
-
-<div id="lightbox"><img id="lightbox-img" src="" alt="原色高清图幅"></div>
+<div id="lightbox"><img id="lightbox-img" src="" alt="高清原图"></div>
 <div id="toast"></div>
 <audio id="fallback-audio" loop preload="none" style="display:none;"></audio>
 
@@ -1255,279 +870,205 @@
 (function() {
   const MODE = window.__WARDROBE_MODE__ || "encrypted";
   const IS_FILE = window.location.protocol === "file:";
-  const STORAGE_MCK = "nl_cyber_wardrobe_mck_v2";
-  const STORAGE_FAV = "nl_cyber_wardrobe_favs_v2";
+  const STORAGE_MCK = "nl_atelier_mck_v5";
 
   let DB = null;
   const IMG_URLS = {};
-  let favSet = new Set(JSON.parse(localStorage.getItem(STORAGE_FAV) || "[]"));
 
   const state = {
-    scope: "all",
-    occasion: "any",
-    neckline: "any",
-    tone: "light_pastel",
-    selectedId: null,
-    showSubPhoto: false,
-    openDrawer: null,      // null | "outfit" | "details"
-    outfitAccOpen: null,   // null | "scope" | "occasion" | "tone"
-    detailsAccOpen: null,  // null | "01" | "02" | "03" | "04"
-    openOverlay: null,     // null | "wishlist" | "abpk" | "gallery"
-    abPresetIdx: 0,
-    abLeftId: "real_mid_cafe",
-    abRightId: "real_clawclip",
-    galFilter: "all"
+    outfit: "any",
+    group: "all",
+    tone: "light",
+    slotA: "studio_03",
+    slotB: "studio_05",
+    compareMode: false,
+    activeSlot: "a",
+    showDetails: false,
+    openAcc: null  // null | "01" | "02" | "03"
   };
 
-  /* ==================== AMBIENT BGM ENGINE (WEB AUDIO + FILE:// FALLBACK) ==================== */
+  /* ==================== COLLAR LINE-ART SVG ICONS ==================== */
+  const COLLAR_SVGS = {
+    any: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" opacity="0.75"/><circle cx="16" cy="16" r="2.2"/></svg>',
+    off_vneck: '<svg viewBox="0 0 32 32"><path d="M5 12l5-2 6 8 6-8 5 2v14H5z"/><path d="M6 12c4 3 16 3 20 0"/></svg>',
+    crew_tee: '<svg viewBox="0 0 32 32"><path d="M6 10l5-3c1.5 3.5 8.5 3.5 10 0l5 3 2 6-4 1v9H8v-9l-4-1z"/></svg>',
+    halter_strap: '<svg viewBox="0 0 32 32"><path d="M12 6l-2 9-2 11h16l-2-11-2-9"/><path d="M12 6h8"/><path d="M10 15h12"/></svg>',
+    stand_hoodie: '<svg viewBox="0 0 32 32"><path d="M11 6h10v5l6 4v11H5V15l6-4z"/><path d="M16 11v15"/></svg>',
+    shirt_blazer: '<svg viewBox="0 0 32 32"><path d="M7 8l5-2 4 9 4-9 5 2 1 18H6z"/><path d="M12 6l-3 7 7 5 7-5-3-7"/></svg>',
+    gown_qipao: '<svg viewBox="0 0 32 32"><path d="M12 6h8v4l4 3 2 13H6l2-13 4-3z"/><path d="M16 10c2 2 5 3 8 3"/></svg>'
+  };
+
+  /* ==================== AMBIENT BGM ENGINE ==================== */
   const TRACKS = [
     { key: "diurnal", label: "晨雾" },
     { key: "velvet", label: "夜色" }
   ];
   const VOLS = [
-    { label: "SOFT", gain: 0.26 },
-    { label: "FULL", gain: 0.58 },
-    { label: "OFF",  gain: 0.0 }
+    { label: "柔音", gain: 0.24 },
+    { label: "饱满", gain: 0.56 },
+    { label: "静音", gain: 0.0 }
   ];
-  const audioState = {
+  const audio = {
     ctx: null,
     master: null,
-    filter: null,
     analyser: null,
-    freqData: null,
-    srcNode: null,
+    freq: null,
+    src: null,
     cache: {},
     trackIdx: 0,
     volIdx: 0,
     playing: false,
-    startedOnce: false,
-    reqSeq: 0,
-    bassLevel: 0,
-    highLevel: 0,
-    fallbackEl: document.getElementById("fallback-audio")
+    started: false,
+    seq: 0,
+    bass: 0,
+    el: document.getElementById("fallback-audio")
   };
 
-  function updateBgmUi() {
-    const tr = TRACKS[audioState.trackIdx];
-    const vl = VOLS[audioState.volIdx];
-    document.getElementById("btn-bgm-track").textContent = "BGM: " + tr.label;
-    document.getElementById("btn-bgm-vol").textContent = "SOUND: " + vl.label;
-    const playBtn = document.getElementById("btn-bgm-play");
-    playBtn.textContent = audioState.playing ? "II" : "PLAY";
-    playBtn.classList.toggle("playing-dot", audioState.playing && vl.gain > 0);
+  function syncBgmUi() {
+    const tr = TRACKS[audio.trackIdx];
+    const vl = VOLS[audio.volIdx];
+    const tBtn = document.getElementById("btn-bgm-track");
+    const vBtn = document.getElementById("btn-bgm-vol");
+    tBtn.textContent = "BGM · " + tr.label;
+    tBtn.classList.toggle("bgm-on", audio.playing && vl.gain > 0);
+    vBtn.textContent = vl.label;
   }
 
-  function ensureWebAudio() {
+  function ensureAudioCtx() {
     if (IS_FILE) return null;
-    if (!audioState.ctx) {
+    if (!audio.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       const ctx = new AC();
       const master = ctx.createGain();
-      const filter = ctx.createBiquadFilter();
       const analyser = ctx.createAnalyser();
-      filter.type = "lowpass";
-      filter.frequency.value = 18000;
-      filter.Q.value = 2.2;
-      analyser.fftSize = 512;
-      analyser.smoothingTimeConstant = 0.8;
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.82;
       master.gain.value = 0.0;
-      filter.connect(analyser);
       analyser.connect(master);
       master.connect(ctx.destination);
-      audioState.ctx = ctx;
-      audioState.master = master;
-      audioState.filter = filter;
-      audioState.analyser = analyser;
-      audioState.freqData = new Uint8Array(analyser.frequencyBinCount);
+      audio.ctx = ctx;
+      audio.master = master;
+      audio.analyser = analyser;
+      audio.freq = new Uint8Array(analyser.frequencyBinCount);
     }
-    if (audioState.ctx.state === "suspended") {
-      audioState.ctx.resume().catch(() => {});
-    }
-    return audioState.ctx;
+    if (audio.ctx.state === "suspended") audio.ctx.resume().catch(() => {});
+    return audio.ctx;
   }
 
-  function applyGain(rampSeconds) {
-    const target = VOLS[audioState.volIdx].gain;
-    if (IS_FILE) {
-      audioState.fallbackEl.volume = target;
-      return;
-    }
-    if (!audioState.ctx || !audioState.master) return;
-    const now = audioState.ctx.currentTime;
-    audioState.master.gain.cancelScheduledValues(now);
-    audioState.master.gain.setValueAtTime(audioState.master.gain.value, now);
-    audioState.master.gain.linearRampToValueAtTime(target, now + (rampSeconds || 0.25));
+  function rampGain(sec) {
+    const target = VOLS[audio.volIdx].gain;
+    if (IS_FILE) { audio.el.volume = target; return; }
+    if (!audio.ctx || !audio.master) return;
+    const now = audio.ctx.currentTime;
+    audio.master.gain.cancelScheduledValues(now);
+    audio.master.gain.setValueAtTime(audio.master.gain.value, now);
+    audio.master.gain.linearRampToValueAtTime(target, now + (sec || 0.25));
   }
 
-  function setFilterCutoff(hz, tau) {
-    if (!audioState.ctx || !audioState.filter) return;
-    audioState.filter.frequency.setTargetAtTime(hz, audioState.ctx.currentTime, tau || 0.08);
-  }
-
-  function playTouchChime(idx) {
-    if (VOLS[audioState.volIdx].gain <= 0) return;
-    const ctx = ensureWebAudio();
-    if (!ctx || !audioState.filter) return;
-    const freqs = [523.25, 659.25, 783.99];
-    const f = freqs[(idx || 0) % freqs.length];
+  function chime(step) {
+    if (VOLS[audio.volIdx].gain <= 0) return;
+    const ctx = ensureAudioCtx();
+    if (!ctx || !audio.analyser) return;
+    const f = [523.25, 587.33, 659.25, 783.99][step % 4];
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
     osc.type = "sine";
     osc.frequency.setValueAtTime(f, now);
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(0.032, now + 0.015);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+    g.gain.linearRampToValueAtTime(0.025, now + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
     osc.connect(g);
-    g.connect(audioState.filter);
+    g.connect(audio.analyser);
     osc.start(now);
-    osc.stop(now + 0.48);
+    osc.stop(now + 0.4);
   }
 
-  async function startTrack(idx, isInitialFade) {
-    audioState.trackIdx = (idx + TRACKS.length) % TRACKS.length;
-    const tr = TRACKS[audioState.trackIdx];
+  async function playTrack(idx, fade) {
+    audio.trackIdx = (idx + TRACKS.length) % TRACKS.length;
+    const tr = TRACKS[audio.trackIdx];
     const url = "audio/" + tr.key + ".mp3";
-    const mySeq = ++audioState.reqSeq;
-    updateBgmUi();
+    const mySeq = ++audio.seq;
+    syncBgmUi();
 
     if (IS_FILE) {
-      audioState.fallbackEl.src = url;
-      audioState.fallbackEl.volume = VOLS[audioState.volIdx].gain;
-      try {
-        await audioState.fallbackEl.play();
-        audioState.playing = true;
-        audioState.startedOnce = true;
-      } catch (_) {
-        audioState.playing = false;
-      }
-      updateBgmUi();
+      audio.el.src = url;
+      audio.el.volume = VOLS[audio.volIdx].gain;
+      try { await audio.el.play(); audio.playing = true; audio.started = true; } catch (_) {}
+      syncBgmUi();
       return;
     }
-
-    const ctx = ensureWebAudio();
+    const ctx = ensureAudioCtx();
     if (!ctx) return;
-
     try {
-      let buf = audioState.cache[tr.key];
+      let buf = audio.cache[tr.key];
       if (!buf) {
-        const resp = await fetch(url);
-        if (!resp.ok) throw new Error("AUDIO_FETCH_FAIL");
-        const arr = await resp.arrayBuffer();
-        buf = await ctx.decodeAudioData(arr);
-        audioState.cache[tr.key] = buf;
+        const res = await fetch(url);
+        if (!res.ok) return;
+        buf = await ctx.decodeAudioData(await res.arrayBuffer());
+        audio.cache[tr.key] = buf;
       }
-      if (mySeq !== audioState.reqSeq) return;
-
-      if (audioState.srcNode) {
-        try { audioState.srcNode.stop(); } catch (_) {}
-        audioState.srcNode.disconnect();
-      }
+      if (mySeq !== audio.seq) return;
+      if (audio.src) { try { audio.src.stop(); } catch (_) {} audio.src.disconnect(); }
       const src = ctx.createBufferSource();
       src.buffer = buf;
       src.loop = true;
-      src.connect(audioState.filter);
+      src.connect(audio.analyser);
       src.start(0);
-      audioState.srcNode = src;
-      audioState.playing = true;
-      if (isInitialFade || !audioState.startedOnce) {
-        audioState.startedOnce = true;
-        audioState.master.gain.setValueAtTime(0.0, ctx.currentTime);
-        applyGain(3.2);
+      audio.src = src;
+      audio.playing = true;
+      if (fade || !audio.started) {
+        audio.started = true;
+        audio.master.gain.setValueAtTime(0.0, ctx.currentTime);
+        rampGain(3.0);
       } else {
-        applyGain(0.45);
+        rampGain(0.4);
       }
-      updateBgmUi();
-    } catch (_) {
-      audioState.playing = false;
-      updateBgmUi();
-    }
+      syncBgmUi();
+    } catch (_) {}
   }
 
-  function togglePlayPause() {
-    if (!audioState.startedOnce || (!audioState.playing && !audioState.srcNode && !IS_FILE)) {
-      startTrack(audioState.trackIdx, true);
-      return;
-    }
-    if (IS_FILE) {
-      if (audioState.playing) {
-        audioState.fallbackEl.pause();
-        audioState.playing = false;
-      } else {
-        audioState.fallbackEl.play().catch(() => {});
-        audioState.playing = true;
-      }
-      updateBgmUi();
-      return;
-    }
-    const ctx = ensureWebAudio();
-    if (!ctx) return;
-    if (audioState.playing) {
-      ctx.suspend().catch(() => {});
-      audioState.playing = false;
-    } else {
-      ctx.resume().catch(() => {});
-      audioState.playing = true;
-    }
-    updateBgmUi();
-  }
-
-  function cycleVolume() {
-    audioState.volIdx = (audioState.volIdx + 1) % VOLS.length;
-    if (!audioState.startedOnce && VOLS[audioState.volIdx].gain > 0) {
-      startTrack(audioState.trackIdx, true);
-    } else {
-      applyGain(0.3);
-    }
-    updateBgmUi();
-    showToast("SOUND · " + VOLS[audioState.volIdx].label);
-  }
-
-  function cycleTrack() {
-    playTouchChime(1);
-    startTrack(audioState.trackIdx + 1, false);
-    showToast("BGM · " + TRACKS[audioState.trackIdx].label);
-  }
-
-  function ensureGestureBgmStart() {
-    if (audioState.startedOnce) return;
-    const onFirst = () => {
-      if (!audioState.startedOnce) startTrack(audioState.trackIdx, true);
-      window.removeEventListener("pointerdown", onFirst);
-      window.removeEventListener("keydown", onFirst);
+  function hookFirstGestureAudio() {
+    if (audio.started) return;
+    const fn = () => {
+      if (!audio.started) playTrack(audio.trackIdx, true);
+      window.removeEventListener("pointerdown", fn);
+      window.removeEventListener("keydown", fn);
     };
-    window.addEventListener("pointerdown", onFirst, { once: true });
-    window.addEventListener("keydown", onFirst, { once: true });
+    window.addEventListener("pointerdown", fn, { once: true });
+    window.addEventListener("keydown", fn, { once: true });
   }
 
-  document.getElementById("btn-bgm-track").onclick = cycleTrack;
-  document.getElementById("btn-bgm-vol").onclick = cycleVolume;
-  document.getElementById("btn-bgm-play").onclick = togglePlayPause;
-
-  /* ==================== ARMILLARY OBSERVATORY CANVAS ==================== */
-  const armillary = {
-    yaw: 0.24,
-    pitch: 0.34,
-    targetYaw: 0.24,
-    targetPitch: 0.34,
-    ripple: 0,
-    dragging: false,
-    dragStartX: 0,
-    dragBaseYaw: 0
+  document.getElementById("btn-bgm-track").onclick = () => {
+    chime(1);
+    playTrack(audio.trackIdx + 1, false);
+    showToast("已切换背景音乐：" + TRACKS[audio.trackIdx].label);
+  };
+  document.getElementById("btn-bgm-vol").onclick = () => {
+    audio.volIdx = (audio.volIdx + 1) % VOLS.length;
+    if (!audio.started && VOLS[audio.volIdx].gain > 0) playTrack(audio.trackIdx, true);
+    else rampGain(0.25);
+    syncBgmUi();
   };
 
-  function pulseArmillary(yawDelta, pitchTarget, rippleStrength) {
-    armillary.targetYaw += yawDelta;
-    if (typeof pitchTarget === "number") armillary.targetPitch = pitchTarget;
-    armillary.ripple = Math.min(1.4, armillary.ripple + (rippleStrength || 0.55));
-  }
+  /* ==================== ORIGINAL AURORA-SILK CANVAS (ZERO PORTRAIT COLLISION) ==================== */
+  const silk = {
+    curRgb: [156, 184, 206],
+    targetRgb: [156, 184, 206]
+  };
 
-  function startObservatoryCanvas() {
-    const canvas = document.getElementById("observatory-canvas");
-    if (!canvas) return;
+  function startSilkCanvas() {
+    const canvas = document.getElementById("atelier-canvas");
     const ctx = canvas.getContext("2d");
     let w = 0, h = 0, dpr = 1;
+    const motes = Array.from({ length: 28 }, (_, i) => ({
+      x: (i * 0.37) % 1,
+      y: (i * 0.61) % 1,
+      r: 0.9 + (i % 4) * 0.45,
+      s: 0.00012 + (i % 5) * 0.00004,
+      p: i * 1.1
+    }));
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1535,101 +1076,85 @@
       h = window.innerHeight;
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
-      canvas.style.width = w + "px";
-      canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
     window.addEventListener("resize", resize);
 
-    function drawChromaticEllipse(cx, cy, rx, ry, rot, ticks, phase, dashed, boost) {
-      const aAdd = boost * 0.22;
-      const passes = [
-        { dx: -1.4, dy: 0.35, color: `rgba(59, 108, 255, ${(0.32 + aAdd).toFixed(2)})` },
-        { dx: 0, dy: 0, color: `rgba(239, 233, 220, ${(0.20 + aAdd * 0.7).toFixed(2)})` },
-        { dx: 1.4, dy: -0.35, color: `rgba(255, 74, 38, ${(0.32 + aAdd).toFixed(2)})` }
-      ];
-      passes.forEach(p => {
-        ctx.save();
-        ctx.translate(cx + p.dx, cy + p.dy);
-        ctx.rotate(rot);
-        ctx.beginPath();
-        ctx.strokeStyle = p.color;
-        ctx.lineWidth = 0.75;
-        ctx.setLineDash(dashed ? [4, 8] : []);
-        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-        ctx.stroke();
-
-        if (ticks > 0) {
-          ctx.setLineDash([]);
-          ctx.beginPath();
-          for (let i = 0; i < ticks; i++) {
-            const a = (i / ticks) * Math.PI * 2 + phase;
-            const len = (i % 6 === 0) ? (10 + boost * 5) : (4.5 + boost * 2.5);
-            ctx.moveTo(Math.cos(a) * rx, Math.sin(a) * ry);
-            ctx.lineTo(Math.cos(a) * (rx + len), Math.sin(a) * (ry + len));
-          }
-          ctx.strokeStyle = p.color;
-          ctx.lineWidth = 0.65;
-          ctx.stroke();
-        }
-        ctx.restore();
-      });
-    }
-
     let t = 0;
-    function frame() {
-      requestAnimationFrame(frame);
+    function tick() {
+      requestAnimationFrame(tick);
       if (document.hidden) return;
 
-      // Sample music energy for subtle breathing
-      if (audioState.analyser && audioState.playing && audioState.freqData) {
-        audioState.analyser.getByteFrequencyData(audioState.freqData);
-        let bass = 0, high = 0;
-        for (let i = 0; i < 14; i++) bass += audioState.freqData[i];
-        for (let i = 28; i < 90; i++) high += audioState.freqData[i];
-        audioState.bassLevel += ((bass / (14 * 255)) - audioState.bassLevel) * 0.14;
-        audioState.highLevel += ((high / (62 * 255)) - audioState.highLevel) * 0.14;
+      if (audio.analyser && audio.playing && audio.freq) {
+        audio.analyser.getByteFrequencyData(audio.freq);
+        let sum = 0;
+        for (let i = 0; i < 12; i++) sum += audio.freq[i];
+        audio.bass += ((sum / (12 * 255)) - audio.bass) * 0.12;
       } else {
-        audioState.bassLevel *= 0.92;
-        audioState.highLevel *= 0.92;
+        audio.bass *= 0.9;
       }
 
-      t += 0.0042 + audioState.bassLevel * 0.003;
-      armillary.yaw += (armillary.targetYaw - armillary.yaw) * 0.055 + 0.00065;
-      armillary.pitch += (armillary.targetPitch - armillary.pitch) * 0.05;
-      armillary.ripple *= 0.94;
+      for (let c = 0; c < 3; c++) {
+        silk.curRgb[c] += (silk.targetRgb[c] - silk.curRgb[c]) * 0.04;
+      }
+      const [R, G, B] = silk.curRgb.map(v => Math.round(v));
 
+      t += 0.004 + audio.bass * 0.0025;
       ctx.clearRect(0, 0, w, h);
 
-      const cx = w * 0.5;
-      const cy = h * 0.45;
-      const baseR = Math.min(w, h) * (w < 760 ? 0.44 : 0.39) + armillary.ripple * 16 + audioState.bassLevel * 14;
-
-      ctx.save();
-      ctx.strokeStyle = "rgba(239, 233, 220, 0.065)";
-      ctx.lineWidth = 0.7;
-      [0.24, 0.45, 0.79].forEach((frac, i) => {
-        const y = h * frac + Math.sin(t + i * 1.4) * 3;
+      // Draw 3 soft translucent silk light ribbons in lower/peripheral negative space
+      for (let k = 0; k < 3; k++) {
+        ctx.save();
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.stroke();
-      });
-      ctx.strokeStyle = "rgba(255, 74, 38, 0.15)";
-      ctx.beginPath();
-      ctx.moveTo(cx, 0); ctx.lineTo(cx, h * 0.11);
-      ctx.moveTo(cx, h * 0.89); ctx.lineTo(cx, h);
-      ctx.stroke();
-      ctx.restore();
+        const baseY = h * (0.72 + k * 0.085);
+        const amp = 18 + k * 10 + audio.bass * 18;
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += Math.max(24, w / 26)) {
+          const y = baseY + Math.sin(x * 0.003 + t * (1.1 + k * 0.25) + k * 2.1) * amp;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, baseY - 40, 0, h);
+        grad.addColorStop(0, `rgba(${R},${G},${B},${(0.055 - k * 0.012).toFixed(3)})`);
+        grad.addColorStop(0.6, `rgba(${R},${G},${B},0.012)`);
+        grad.addColorStop(1, "rgba(7,9,15,0)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.restore();
+      }
 
-      const shimmer = audioState.highLevel;
-      drawChromaticEllipse(cx, cy, baseR * 1.24, baseR * (0.38 + Math.abs(Math.sin(armillary.pitch)) * 0.46), armillary.yaw * 0.55 - 0.18, 48, t * 0.4, false, shimmer);
-      drawChromaticEllipse(cx, cy, baseR * 0.98, baseR * (0.58 + Math.cos(armillary.pitch) * 0.28), -armillary.yaw * 0.35 + 0.42, 36, -t * 0.5, true, shimmer * 0.7);
-      drawChromaticEllipse(cx, cy, baseR * 0.74, baseR * (0.44 + Math.sin(armillary.yaw * 0.6) * 0.18), armillary.yaw * 0.8 + 0.95, 24, t * 0.6, false, audioState.bassLevel);
-      drawChromaticEllipse(cx, cy, baseR * 1.46, baseR * (0.25 + Math.abs(Math.cos(armillary.pitch * 1.3)) * 0.24), -0.14 + armillary.yaw * 0.22, 0, 0, true, 0);
+      // Soft drifting micro-bokeh motes
+      motes.forEach(m => {
+        m.y -= m.s;
+        if (m.y < -0.02) m.y = 1.02;
+        const mx = (m.x + Math.sin(t * 0.8 + m.p) * 0.012) * w;
+        const my = m.y * h;
+        const alpha = 0.08 + 0.08 * Math.sin(t * 1.6 + m.p);
+        ctx.beginPath();
+        ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${R},${G},${B},${alpha.toFixed(3)})`;
+        ctx.fill();
+      });
+
+      // Explicitly mask out the center of the character portrait so background graphics NEVER collide with her face/head!
+      const px = w >= 900 ? w * 0.28 : w * 0.50;
+      const py = w >= 900 ? h * 0.44 : h * 0.24;
+      const pr = Math.min(w, h) * (w >= 900 ? 0.34 : 0.30);
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-out";
+      const hole = ctx.createRadialGradient(px, py, pr * 0.25, px, py, pr);
+      hole.addColorStop(0, "rgba(0,0,0,1)");
+      hole.addColorStop(0.7, "rgba(0,0,0,0.85)");
+      hole.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = hole;
+      ctx.beginPath();
+      ctx.arc(px, py, pr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
-    requestAnimationFrame(frame);
+    requestAnimationFrame(tick);
   }
 
   /* ==================== HELPERS ==================== */
@@ -1637,10 +1162,9 @@
     const t = document.getElementById("toast");
     t.textContent = msg;
     t.style.display = "block";
-    clearTimeout(showToast._tid);
-    showToast._tid = setTimeout(() => { t.style.display = "none"; }, 2000);
+    clearTimeout(showToast._id);
+    showToast._id = setTimeout(() => { t.style.display = "none"; }, 1900);
   }
-
   function openLightbox(src) {
     if (!src) return;
     document.getElementById("lightbox-img").src = src;
@@ -1662,9 +1186,10 @@
     for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
     return btoa(s);
   }
-  function pad2(n) { return String(n).padStart(2, "0"); }
+  function imgSrc(fn) { return IMG_URLS[fn] || ("portraits/" + fn); }
+  function findLook(id) { return DB.looks.find(l => l.id === id) || DB.looks[0]; }
 
-  /* ==================== CRYPTO VAULT UNLOCK ==================== */
+  /* ==================== CRYPTO UNLOCK ==================== */
   async function unwrapMasterKey(passcode, lockMeta) {
     const enc = new TextEncoder();
     const baseKey = await crypto.subtle.importKey("raw", enc.encode(passcode.trim()), "PBKDF2", false, ["deriveKey"]);
@@ -1677,638 +1202,293 @@
           false,
           ["decrypt"]
         );
-        const rawMck = await crypto.subtle.decrypt(
+        const raw = await crypto.subtle.decrypt(
           { name: "AES-GCM", iv: b64ToBytes(slot.iv) },
           kek,
           b64ToBytes(slot.wrapped_mck)
         );
-        return new Uint8Array(rawMck);
+        return new Uint8Array(raw);
       } catch (_) {}
     }
-    throw new Error("INVALID_KEY");
+    throw new Error("BAD_PIN");
   }
 
-  async function importMck(rawBytes) {
-    return crypto.subtle.importKey("raw", rawBytes, { name: "AES-GCM" }, false, ["decrypt"]);
-  }
-
-  async function fetchAndDecrypt(url, ivB64, mckKey) {
-    const resp = await fetch(url);
-    if (!resp.ok) throw new Error("FETCH_FAILED");
-    return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(ivB64) }, mckKey, await resp.arrayBuffer());
-  }
-
-  async function unlockVaultWithRawMck(rawMckBytes, lockMeta) {
-    const mckKey = await importMck(rawMckBytes);
-    const dbPlain = await fetchAndDecrypt("vault/" + lockMeta.db.file, lockMeta.db.iv, mckKey);
+  async function unlockVault(rawBytes, lockMeta) {
+    const key = await crypto.subtle.importKey("raw", rawBytes, { name: "AES-GCM" }, false, ["decrypt"]);
+    const dbRes = await fetch("vault/" + lockMeta.db.file);
+    const dbPlain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(lockMeta.db.iv) }, key, await dbRes.arrayBuffer());
     DB = JSON.parse(new TextDecoder().decode(dbPlain));
     const entries = Object.entries(DB.images_manifest || {});
-    await Promise.all(entries.map(async ([origName, info]) => {
-      const imgBuf = await fetchAndDecrypt("vault/" + info.file, info.iv, mckKey);
-      IMG_URLS[origName] = URL.createObjectURL(new Blob([imgBuf], { type: "image/jpeg" }));
+    await Promise.all(entries.map(async ([name, info]) => {
+      const r = await fetch("vault/" + info.file);
+      const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(info.iv) }, key, await r.arrayBuffer());
+      IMG_URLS[name] = URL.createObjectURL(new Blob([plain], { type: "image/jpeg" }));
     }));
   }
 
-  function imgSrc(name) {
-    if (!name) return "";
-    return IMG_URLS[name] || ("portraits/" + name);
+  /* ==================== RENDER STAGE & CONSOLE ==================== */
+  function swapImage(el, src, alt) {
+    if (el.getAttribute("src") === src) return;
+    el.classList.add("swapping");
+    setTimeout(() => {
+      el.src = src;
+      el.alt = alt;
+      el.classList.remove("swapping");
+    }, 80);
   }
 
-  function updateAmbient(name) {
-    const el = document.getElementById("ambient-photo");
-    if (!el || !name) return;
-    const src = imgSrc(name);
-    if (el.src !== src) {
-      el.classList.remove("visible");
-      setTimeout(() => { el.src = src; el.classList.add("visible"); }, 100);
-    } else {
-      el.classList.add("visible");
-    }
+  function renderStage() {
+    const lookA = findLook(state.slotA);
+    const lookB = findLook(state.slotB);
+    const activeLook = state.activeSlot === "b" && state.compareMode ? lookB : lookA;
+
+    if (activeLook.accent_rgb) silk.targetRgb = activeLook.accent_rgb;
+
+    const stage = document.getElementById("portrait-stage");
+    stage.classList.toggle("compare-mode", state.compareMode);
+
+    const slotAEl = document.getElementById("slot-a");
+    const slotBEl = document.getElementById("slot-b");
+    slotAEl.classList.toggle("targeting", state.compareMode && state.activeSlot === "a");
+    slotBEl.classList.toggle("targeting", state.compareMode && state.activeSlot === "b");
+
+    document.getElementById("badge-a").style.display = state.compareMode ? "inline-block" : "none";
+    document.getElementById("cap-a").style.display = state.compareMode ? "inline-block" : "none";
+    document.getElementById("cap-a").textContent = lookA.name;
+    slotBEl.style.display = state.compareMode ? "flex" : "none";
+    document.getElementById("cap-b").textContent = lookB.name;
+
+    swapImage(document.getElementById("img-a"), imgSrc(lookA.image), lookA.name);
+    if (state.compareMode) swapImage(document.getElementById("img-b"), imgSrc(lookB.image), lookB.name);
+
+    document.getElementById("stage-name").textContent = activeLook.name;
+    document.getElementById("stage-struct").textContent = activeLook.structure_line;
+    document.getElementById("stage-dots").innerHTML = activeLook.swatches.map(sw =>
+      `<span class="cap-dot" style="background:${sw.hex};" title="${sw.label}"></span>`
+    ).join("");
+
+    document.getElementById("btn-compare").classList.toggle("active", state.compareMode);
+    document.getElementById("btn-compare").textContent = state.compareMode ? "退出对比" : "双造型对比";
   }
 
-  /* ==================== MATCHING & SCORING ==================== */
-  function scoreLook(look) {
-    let s = look.priority_boost || 10;
-    if (state.scope !== "all" && !look.scopes.includes(state.scope)) s -= 100;
-    if (state.occasion !== "any") s += look.occasions.includes(state.occasion) ? 35 : -12;
-    if (state.neckline !== "any") s += look.necklines.includes(state.neckline) ? 48 : -18;
-    if (look.best_tones && look.best_tones.includes(state.tone)) s += 10;
-    return s;
-  }
+  function renderConsolePicker() {
+    const curOutfit = DB.outfits.find(o => o.id === state.outfit) || DB.outfits[0];
+    document.getElementById("active-outfit-label").textContent = curOutfit.label;
+    document.getElementById("outfit-tip").textContent = curOutfit.tip;
 
-  function getPool() {
-    const scored = DB.looks.map(l => ({ look: l, score: scoreLook(l) }));
-    scored.sort((a, b) => b.score - a.score);
-    const inScope = state.scope === "all" ? scored : scored.filter(x => x.look.scopes.includes(state.scope));
-    const arr = inScope.length > 0 ? inScope : scored;
-    return arr.slice(0, Math.min(arr.length, 7));
-  }
-
-  function getCurrentLookContext() {
-    const pool = getPool();
-    if (!state.selectedId || !pool.some(r => r.look.id === state.selectedId)) {
-      state.selectedId = pool[0].look.id;
-      state.showSubPhoto = false;
-    }
-    const idx = pool.findIndex(r => r.look.id === state.selectedId);
-    return { pool, idx, look: pool[idx].look };
-  }
-
-  function stepLook(delta) {
-    const { pool, idx } = getCurrentLookContext();
-    const next = (idx + delta + pool.length) % pool.length;
-    state.selectedId = pool[next].look.id;
-    state.showSubPhoto = false;
-    playTouchChime(next);
-    pulseArmillary(delta * 0.42, undefined, 0.72);
-    renderMainStage();
-    if (state.openDrawer === "details") renderDetailsDrawer();
-  }
-
-  function toggleFav(id) {
-    playTouchChime(2);
-    if (favSet.has(id)) {
-      favSet.delete(id);
-      showToast("已移出收藏");
-    } else {
-      favSet.add(id);
-      showToast("已加入收藏");
-    }
-    localStorage.setItem(STORAGE_FAV, JSON.stringify([...favSet]));
-    renderMainStage();
-    if (state.openOverlay === "gallery") renderGallery();
-  }
-
-  function copySpec(text) {
-    playTouchChime(1);
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast("口令已复制"));
-    } else {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-      showToast("口令已复制");
-    }
-  }
-
-  /* ==================== RENDER: PURE MAIN STAGE ==================== */
-  function renderMainStage() {
-    const { pool, idx, look } = getCurrentLookContext();
-    const subImgName = look.alt_image || look.ref_image || null;
-    const subLabel = look.alt_image ? "[换角度]" : (look.ref_image ? "[原图对比]" : "");
-    const shownImg = (state.showSubPhoto && subImgName) ? imgSrc(subImgName) : imgSrc(look.image);
-    const isFav = favSet.has(look.id);
-
-    const heroEl = document.getElementById("hero-img");
-    if (heroEl.getAttribute("src") !== shownImg) {
-      heroEl.classList.add("swapping");
-      setTimeout(() => {
-        heroEl.src = shownImg;
-        heroEl.alt = look.title;
-        heroEl.classList.remove("swapping");
-      }, 90);
-    }
-
-    updateAmbient(look.image);
-
-    const neckObj = DB.categories.necklines.find(n => n.id === state.neckline);
-    document.getElementById("active-filter-summary").textContent =
-      (neckObj ? neckObj.label : "全部领型") + " · " + look.hair_length_tag;
-    document.getElementById("hero-en-sub").textContent = look.en_title || "";
-    document.getElementById("hero-title").textContent = look.title;
-
-    const tickBar = document.getElementById("tick-bar");
-    tickBar.innerHTML = pool.map((r, i) => `
-      <button class="tick-btn ${i === idx ? "active" : ""}" data-tick="${i}" aria-label="${r.look.title}">
-        <span class="tick-bar"></span>
+    // Collar SVG cards
+    const colRow = document.getElementById("collar-row");
+    colRow.innerHTML = DB.outfits.map(o => `
+      <button class="collar-card ${state.outfit === o.id ? "active" : ""}" data-outfit="${o.id}">
+        ${COLLAR_SVGS[o.svg_id] || COLLAR_SVGS.any}
+        <span>${o.label}</span>
       </button>
     `).join("");
-    tickBar.querySelectorAll("[data-tick]").forEach(btn => {
+    colRow.querySelectorAll("[data-outfit]").forEach(btn => {
       btn.onclick = () => {
-        const i = Number(btn.getAttribute("data-tick"));
-        state.selectedId = pool[i].look.id;
-        state.showSubPhoto = false;
-        playTouchChime(i);
-        pulseArmillary((i - idx) * 0.35, undefined, 0.55);
-        renderMainStage();
-        if (state.openDrawer === "details") renderDetailsDrawer();
+        const oid = btn.getAttribute("data-outfit");
+        chime(1);
+        state.outfit = oid;
+        if (oid !== "any") {
+          const best = DB.looks.find(l => l.recommended_for.includes(oid));
+          if (best) {
+            if (state.compareMode && state.activeSlot === "b") state.slotB = best.id;
+            else state.slotA = best.id;
+            state.group = "all";
+          }
+        }
+        renderStage();
+        renderConsolePicker();
       };
     });
-    document.getElementById("scrubber-counter").textContent = pad2(idx + 1) + " / " + pad2(pool.length);
 
-    const subBtn = document.getElementById("btn-toggle-sub");
-    if (subImgName) {
-      subBtn.style.display = "inline-block";
-      subBtn.textContent = state.showSubPhoto ? "[回主图]" : subLabel;
-      subBtn.onclick = () => {
-        playTouchChime(0);
-        state.showSubPhoto = !state.showSubPhoto;
-        renderMainStage();
-      };
-    } else {
-      subBtn.style.display = "none";
-    }
-
-    const favBtn = document.getElementById("btn-fav-hero");
-    favBtn.textContent = isFav ? "[已收藏]" : "[收藏]";
-    favBtn.classList.toggle("saved", isFav);
-    favBtn.onclick = () => toggleFav(look.id);
-
-    document.getElementById("btn-zoom-hero").onclick = () => openLightbox(shownImg);
-  }
-
-  /* ==================== DRAWERS: PROGRESSIVE DISCLOSURE ==================== */
-  function openDrawer(name) {
-    playTouchChime(name === "outfit" ? 0 : 1);
-    state.openDrawer = name;
-    if (name === "outfit") {
-      state.outfitAccOpen = null;
-      renderOutfitDrawer();
-    } else if (name === "details") {
-      state.detailsAccOpen = null; // ALL 4 chapters collapsed by default!
-      renderDetailsDrawer();
-    }
-    document.getElementById("drawer-backdrop").classList.add("open");
-    document.getElementById("drawer-outfit").classList.toggle("open", name === "outfit");
-    document.getElementById("drawer-details").classList.toggle("open", name === "details");
-  }
-
-  function closeDrawers() {
-    state.openDrawer = null;
-    document.getElementById("drawer-backdrop").classList.remove("open");
-    document.getElementById("drawer-outfit").classList.remove("open");
-    document.getElementById("drawer-details").classList.remove("open");
-  }
-
-  function renderOutfitDrawer() {
-    const body = document.getElementById("outfit-drawer-body");
-    const curScope = DB.categories.hair_scopes.find(x => x.id === state.scope);
-    const curOcc = DB.categories.occasions.find(x => x.id === state.occasion);
-    const curTone = DB.categories.color_tones.find(x => x.id === state.tone);
-
-    const optAcc = (key, title, curLabel, items, activeId, onPick) => `
-      <div class="acc-item ${state.outfitAccOpen === key ? "open" : ""}" data-oacc="${key}">
-        <button class="acc-head" data-toggle-oacc="${key}">
-          <span class="acc-label">${title} <span class="acc-val">· ${curLabel}</span></span>
-          <span class="acc-sign">${state.outfitAccOpen === key ? "−" : "+"}</span>
-        </button>
-        <div class="acc-panel">
-          <div class="acc-opts">
-            ${items.map(it => `<button class="acc-opt ${activeId === it.id ? "active" : ""}" data-oval="${it.id}" data-okey="${key}">${it.label}</button>`).join("")}
-          </div>
-        </div>
-      </div>
-    `;
-
-    body.innerHTML = `
-      <div class="drawer-kicker" style="margin-bottom:8px;">衣领款式 · 点选即换推荐</div>
-      <div class="neck-grid">
-        ${DB.categories.necklines.map(n => `
-          <button class="neck-item ${state.neckline === n.id ? "active" : ""}" data-neck="${n.id}">${n.label}</button>
-        `).join("")}
-      </div>
-      <div class="drawer-kicker" style="margin:22px 0 8px;">更多筛选 · 按需点开</div>
-      ${optAcc("scope", "头发范围", curScope ? curScope.label : "", DB.categories.hair_scopes, state.scope)}
-      ${optAcc("occasion", "穿搭场合", curOcc ? curOcc.label : "", DB.categories.occasions, state.occasion)}
-      ${optAcc("tone", "衣服色系", curTone ? curTone.label : "", DB.categories.color_tones, state.tone)}
-    `;
-
-    body.querySelectorAll("[data-neck]").forEach(btn => {
+    // Hair group tabs
+    const gTabs = document.getElementById("group-tabs");
+    gTabs.innerHTML = DB.hair_groups.map(g => `
+      <button class="gtab ${state.group === g.id ? "active" : ""}" data-grp="${g.id}">${g.label}</button>
+    `).join("");
+    gTabs.querySelectorAll("[data-grp]").forEach(btn => {
       btn.onclick = () => {
-        playTouchChime(0);
-        state.neckline = btn.getAttribute("data-neck");
-        state.selectedId = null;
-        state.showSubPhoto = false;
-        pulseArmillary(0.5, undefined, 0.72);
-        renderMainStage();
-        renderOutfitDrawer();
+        chime(0);
+        state.group = btn.getAttribute("data-grp");
+        renderConsolePicker();
       };
     });
-    body.querySelectorAll("[data-toggle-oacc]").forEach(btn => {
-      btn.onclick = () => {
-        playTouchChime(1);
-        const k = btn.getAttribute("data-toggle-oacc");
-        state.outfitAccOpen = state.outfitAccOpen === k ? null : k;
-        renderOutfitDrawer();
-      };
-    });
-    body.querySelectorAll("[data-oval]").forEach(btn => {
-      btn.onclick = () => {
-        playTouchChime(2);
-        const k = btn.getAttribute("data-okey");
-        const v = btn.getAttribute("data-oval");
-        state[k] = v;
-        if (k !== "tone") { state.selectedId = null; state.showSubPhoto = false; }
-        pulseArmillary(0.32, undefined, 0.5);
-        renderMainStage();
-        renderOutfitDrawer();
-      };
-    });
-  }
 
-  function renderDetailsDrawer() {
-    const { pool, look } = getCurrentLookContext();
-    const toneObj = DB.categories.color_tones.find(t => t.id === state.tone) || DB.categories.color_tones[0];
-    document.getElementById("details-drawer-title").textContent = look.title;
+    // 12 unified studio portrait thumbnail tiles
+    const grid = document.getElementById("hair-grid");
+    const list = state.group === "all" ? DB.looks : DB.looks.filter(l => l.group === state.group);
+    const activeId = state.compareMode && state.activeSlot === "b" ? state.slotB : state.slotA;
 
-    const body = document.getElementById("details-drawer-body");
-    const tinyDots = look.swatches.map(sw => `<span class="acc-tiny-dot" style="background:${sw.hex};"></span>`).join("");
-
-    const chapter = (num, titleHtml, contentHtml) => {
-      const isOpen = state.detailsAccOpen === num;
+    grid.innerHTML = list.map((lk, idx) => {
+      const isRec = state.outfit !== "any" && lk.recommended_for.includes(state.outfit);
+      const isDim = state.outfit !== "any" && !isRec;
       return `
-        <div class="acc-item ${isOpen ? "open" : ""}">
-          <button class="acc-head" data-toggle-dacc="${num}">
-            <span class="acc-label"><span class="acc-num">${num}</span>${titleHtml}</span>
-            <span class="acc-sign">${isOpen ? "−" : "+"}</span>
+        <button class="hair-tile ${lk.id === activeId ? "active" : ""} ${isDim ? "dimmed" : ""}" data-look="${lk.id}">
+          ${isRec ? `<span class="tile-rec">荐</span>` : ""}
+          <img src="${imgSrc(lk.image)}" alt="${lk.name}">
+          <span class="tile-label">${lk.name}</span>
+        </button>
+      `;
+    }).join("");
+
+    grid.querySelectorAll("[data-look]").forEach(btn => {
+      btn.onclick = () => {
+        const lid = btn.getAttribute("data-look");
+        chime(Number(lid.slice(-2)) || 0);
+        if (state.compareMode && state.activeSlot === "b") state.slotB = lid;
+        else state.slotA = lid;
+        renderStage();
+        renderConsolePicker();
+      };
+    });
+  }
+
+  function renderDetails() {
+    const activeId = state.compareMode && state.activeSlot === "b" ? state.slotB : state.slotA;
+    const lk = findLook(activeId);
+    const toneObj = DB.color_tones.find(t => t.id === state.tone) || DB.color_tones[0];
+
+    document.getElementById("det-code").textContent = "STYLE " + lk.code;
+    document.getElementById("det-title").textContent = lk.name;
+    document.getElementById("det-sub").textContent = lk.structure_line;
+
+    const dots = lk.swatches.map(s => `<span class="sw-dot" style="width:9px;height:9px;background:${s.hex};"></span>`).join("");
+
+    const acc = (key, titleHtml, innerHtml) => {
+      const open = state.openAcc === key;
+      return `
+        <div class="acc-item ${open ? "open" : ""}">
+          <button class="acc-btn" data-acc="${key}">
+            <span class="acc-left"><span class="acc-idx">${key}</span>${titleHtml}</span>
+            <span class="acc-sign">${open ? "−" : "+"}</span>
           </button>
-          <div class="acc-panel">${contentHtml}</div>
+          <div class="acc-body">${innerHtml}</div>
         </div>
       `;
     };
 
-    body.innerHTML =
-      chapter(
-        "01",
-        "为什么配这件衣服 &amp; 打理手法",
-        `<p class="note-p">${look.why_clothes}</p>
-         <p class="note-p"><span class="note-tag">打理</span>${look.hair_howto}</p>`
-      ) +
-      chapter(
-        "02",
-        "显脸小轮廓秘诀",
-        `<p class="contour-rule">${look.contour_secret}</p>`
-      ) +
-      chapter(
-        "03",
-        `妆容色卡与步骤 <span class="acc-dots">${tinyDots}</span>`,
-        `<div style="font-family:var(--font-serif);font-size:20px;font-weight:300;color:var(--ivory);">${look.makeup_name}</div>
-         <div class="pigment-grid">
-           ${look.swatches.map(sw => `
-             <div class="pigment-item">
-               <span class="pigment-dot" style="background:${sw.hex};"></span>
-               <span>${sw.label}</span>
-             </div>
-           `).join("")}
+    const box = document.getElementById("det-accordions");
+    box.innerHTML =
+      acc("01", "发型结构与日常打理",
+        `<p class="acc-p">${lk.hair_detail}</p>
+         <p class="accent-line">${lk.contour_point}</p>`) +
+      acc("02", `配套妆容色卡与衣色微调 <span style="display:inline-flex;gap:4px;">${dots}</span>`,
+        `<div style="font-size:15px;color:#fff;margin-bottom:4px;">${lk.makeup_name}</div>
+         <div class="swatch-grid">
+           ${lk.swatches.map(s => `<div class="swatch-it"><span class="sw-dot" style="background:${s.hex};"></span><span>${s.label}</span></div>`).join("")}
          </div>
-         <div class="makeup-lines">
-           <div><span class="note-tag">底妆</span>${look.makeup_steps.base}</div>
-           <div><span class="note-tag">眼眉</span>${look.makeup_steps.eye}</div>
-           <div><span class="note-tag">颊彩</span>${look.makeup_steps.blush}</div>
-           <div><span class="note-tag">唇色</span>${look.makeup_steps.lip}</div>
+         <p class="acc-p"><strong>底妆：</strong>${lk.makeup_steps.base}</p>
+         <p class="acc-p"><strong>眼眉：</strong>${lk.makeup_steps.eye}</p>
+         <p class="acc-p"><strong>腮红：</strong>${lk.makeup_steps.blush}</p>
+         <p class="acc-p"><strong>唇妆：</strong>${lk.makeup_steps.lip}</p>
+         <div class="tone-switch">
+           ${DB.color_tones.map(t => `<button class="tone-pill ${state.tone === t.id ? "active" : ""}" data-tone="${t.id}">${t.label}</button>`).join("")}
          </div>
-         <div class="palette-line"><span class="note-tag" style="color:var(--vermilion);">衣色联动</span>${toneObj.rule_tip}</div>`
-      ) +
-      chapter(
-        "04",
-        "理发师口令 &amp; 同衣其他发型",
-        `<p class="note-p" style="font-size:12px;color:var(--ink-mid);margin-bottom:10px;">${look.tony_prompt}</p>
-         <button class="hairline-act" id="btn-copy-tony">复制口令 ↗</button>
-         <div class="drawer-kicker" style="margin-top:18px;">同衣候选 (${pool.length})</div>
-         <div class="cand-mini-row">
-           ${pool.map(r => `
-             <button class="cand-mini ${r.look.id === look.id ? "active" : ""}" data-cand-id="${r.look.id}" title="${r.look.title}">
-               <img class="true-plate" src="${imgSrc(r.look.image)}" alt="${r.look.title}">
-             </button>
-           `).join("")}
-         </div>`
-      );
+         <p class="accent-line">${toneObj.tip}</p>`) +
+      acc("03", "理发师修剪沟通参数",
+        `<p class="acc-p">${lk.salon_spec}</p>
+         <button class="copy-btn" id="btn-copy-spec">复制参数</button>`);
 
-    body.querySelectorAll("[data-toggle-dacc]").forEach(btn => {
+    box.querySelectorAll("[data-acc]").forEach(btn => {
       btn.onclick = () => {
-        playTouchChime(1);
-        const k = btn.getAttribute("data-toggle-dacc");
-        state.detailsAccOpen = state.detailsAccOpen === k ? null : k;
-        renderDetailsDrawer();
+        chime(1);
+        const k = btn.getAttribute("data-acc");
+        state.openAcc = state.openAcc === k ? null : k;
+        renderDetails();
       };
     });
-    const cpBtn = document.getElementById("btn-copy-tony");
-    if (cpBtn) cpBtn.onclick = () => copySpec(look.title + " — " + look.tony_prompt);
-    body.querySelectorAll("[data-cand-id]").forEach(btn => {
+    box.querySelectorAll("[data-tone]").forEach(btn => {
       btn.onclick = () => {
-        playTouchChime(0);
-        state.selectedId = btn.getAttribute("data-cand-id");
-        state.showSubPhoto = false;
-        pulseArmillary(0.35, undefined, 0.55);
-        renderMainStage();
-        renderDetailsDrawer();
+        chime(2);
+        state.tone = btn.getAttribute("data-tone");
+        renderDetails();
       };
     });
+    const cp = document.getElementById("btn-copy-spec");
+    if (cp) cp.onclick = () => {
+      const text = lk.name + " — " + lk.salon_spec;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("已复制修剪参数"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+        showToast("已复制修剪参数");
+      }
+    };
   }
 
-  /* ==================== OVERLAYS: WISHLIST / DIPTYCH / GALLERY ==================== */
-  function openOverlay(name) {
-    playTouchChime(1);
-    closeDrawers();
-    state.openOverlay = name;
-    document.querySelectorAll(".obs-nav .nav-link[data-ov]").forEach(b => {
-      b.classList.toggle("active", b.getAttribute("data-ov") === name);
-    });
-    document.getElementById("ov-wishlist").classList.toggle("open", name === "wishlist");
-    document.getElementById("ov-abpk").classList.toggle("open", name === "abpk");
-    document.getElementById("ov-gallery").classList.toggle("open", name === "gallery");
-    if (name === "wishlist") renderWishlist();
-    if (name === "abpk") renderAB();
-    if (name === "gallery") renderGallery();
+  function syncConsoleView() {
+    document.getElementById("view-picker").classList.toggle("hidden", state.showDetails);
+    document.getElementById("view-details").classList.toggle("hidden", !state.showDetails);
+    if (state.showDetails) renderDetails();
+    else renderConsolePicker();
   }
 
-  function closeOverlays() {
-    state.openOverlay = null;
-    document.querySelectorAll(".obs-nav .nav-link[data-ov]").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".overlay-page").forEach(el => el.classList.remove("open"));
-  }
-
-  function renderWishlist() {
-    const grid = document.getElementById("wish-grid");
-    grid.innerHTML = "";
-    DB.looks.filter(l => l.scopes.includes("wish_focus")).forEach((look, idx) => {
-      const refFile = look.ref_image || look.alt_image;
-      const refCap = look.ref_image ? "REFERENCE" : "SIDE VIEW";
-      const el = document.createElement("article");
-      el.className = "wish-item";
-      el.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:baseline;">
-          <span style="font-family:var(--font-serif);font-size:28px;color:var(--vermilion);">${pad2(idx + 1)}</span>
-          <span class="drawer-kicker">${look.source_badge}</span>
-        </div>
-        <div class="wish-plates">
-          <div class="plate-frame"><div class="plate-corners">
-            <img class="true-plate wish-main-img" src="${imgSrc(look.image)}" alt="${look.title}">
-          </div></div>
-          ${refFile ? `<div><img class="true-plate wish-ref-img" src="${imgSrc(refFile)}" alt="${refCap}"><div class="wish-ref-cap">${refCap}</div></div>` : ""}
-        </div>
-        <h3 class="wish-title">${look.title}</h3>
-        <details class="ov-details">
-          <summary>[展开显脸小与修剪口令 +]</summary>
-          <p class="contour-rule" style="font-size:12.5px;margin-bottom:10px;">${look.contour_secret}</p>
-          <p class="note-p" style="font-size:12px;color:var(--ink-mid);margin-bottom:8px;">${look.tony_prompt}</p>
-          <button class="hairline-act btn-cp">复制口令 ↗</button>
-        </details>
-        <div style="padding-top:4px;">
-          <button class="hairline-act btn-jump">切换到主舞台 →</button>
-        </div>
-      `;
-      el.querySelector(".wish-main-img").onclick = () => openLightbox(imgSrc(look.image));
-      const refIm = el.querySelector(".wish-ref-img");
-      if (refIm) refIm.onclick = () => openLightbox(imgSrc(refFile));
-      el.querySelector(".btn-cp").onclick = () => copySpec(look.title + " — " + look.tony_prompt);
-      el.querySelector(".btn-jump").onclick = () => {
-        state.scope = "all";
-        state.neckline = "any";
-        state.selectedId = look.id;
-        closeOverlays();
-        renderMainStage();
-      };
-      grid.appendChild(el);
-    });
-  }
-
-  function renderAB() {
-    const pBox = document.getElementById("ab-presets");
-    pBox.innerHTML = "";
-    DB.ab_battles.forEach((b, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "acc-opt" + (state.abPresetIdx === idx ? " active" : "");
-      btn.textContent = b.title.split("：")[0];
-      btn.onclick = () => {
-        playTouchChime(idx);
-        state.abPresetIdx = idx;
-        state.abLeftId = b.left_id;
-        state.abRightId = b.right_id;
-        renderAB();
-      };
-      pBox.appendChild(btn);
-    });
-
-    const selL = document.getElementById("ab-sel-left");
-    const selR = document.getElementById("ab-sel-right");
-    const optsHtml = DB.looks.map(l => `<option value="${l.id}">${l.code} · ${l.title}</option>`).join("");
-    selL.innerHTML = optsHtml;
-    selR.innerHTML = optsHtml;
-    selL.value = state.abLeftId;
-    selR.value = state.abRightId;
-    selL.onchange = () => { state.abPresetIdx = -1; state.abLeftId = selL.value; renderAB(); };
-    selR.onchange = () => { state.abPresetIdx = -1; state.abRightId = selR.value; renderAB(); };
-
-    const leftLook = DB.looks.find(l => l.id === state.abLeftId) || DB.looks[0];
-    const rightLook = DB.looks.find(l => l.id === state.abRightId) || DB.looks[1];
-    const battle = state.abPresetIdx >= 0 ? DB.ab_battles[state.abPresetIdx] : null;
-
-    const mkPlate = (lk, tag, verdict) => `
-      <div>
-        <div class="drawer-kicker" style="margin-bottom:8px;">${tag} · ${lk.code}</div>
-        <div class="plate-frame"><div class="plate-corners">
-          <img class="true-plate dip-img" src="${imgSrc(lk.image)}" alt="${lk.title}" data-zoom="${imgSrc(lk.image)}">
-        </div></div>
-        <h3 class="dip-title">${lk.title}</h3>
-        <details class="ov-details" style="margin-bottom:10px;">
-          <summary>[展开对比建议 +]</summary>
-          <p class="contour-rule" style="font-size:12.5px;">${verdict || lk.why_clothes}</p>
-        </details>
-        <button class="hairline-act" data-pick="${lk.id}">选这款 →</button>
-      </div>
-    `;
-    const arena = document.getElementById("ab-arena");
-    arena.innerHTML = mkPlate(leftLook, "PLATE A", battle ? battle.left_verdict : "") + `<div class="dip-axis"></div>` + mkPlate(rightLook, "PLATE B", battle ? battle.right_verdict : "");
-    arena.querySelectorAll("img[data-zoom]").forEach(im => { im.onclick = () => openLightbox(im.getAttribute("data-zoom")); });
-    arena.querySelectorAll("button[data-pick]").forEach(b => {
-      b.onclick = () => {
-        state.scope = "all";
-        state.neckline = "any";
-        state.selectedId = b.getAttribute("data-pick");
-        closeOverlays();
-        renderMainStage();
-      };
-    });
-  }
-
-  function renderGallery() {
-    const fBar = document.getElementById("gal-filter-bar");
-    const filters = [
-      { id: "all", label: `ALL ${pad2(DB.looks.length)}` },
-      { id: "fav", label: `SAVED ${pad2(favSet.size)}` },
-      { id: "wish_focus", label: "WISHLIST 04" },
-      { id: "short_ready", label: "SHORT" },
-      { id: "tied_up", label: "TIED" },
-      { id: "long_flowing", label: "LONG" },
-      { id: "real_only", label: "REAL ARCHIVE" }
-    ];
-    fBar.innerHTML = "";
-    filters.forEach(f => {
-      const b = document.createElement("button");
-      b.className = "acc-opt" + (state.galFilter === f.id ? " active" : "");
-      b.style.fontFamily = "var(--font-mono)";
-      b.style.fontSize = "10px";
-      b.style.letterSpacing = "0.14em";
-      b.textContent = f.label;
-      b.onclick = () => { state.galFilter = f.id; renderGallery(); };
-      fBar.appendChild(b);
-    });
-
-    const grid = document.getElementById("gallery-grid");
-    grid.innerHTML = "";
-    const list = DB.looks.filter(l => {
-      if (state.galFilter === "all") return true;
-      if (state.galFilter === "fav") return favSet.has(l.id);
-      if (state.galFilter === "real_only") return l.source_type.startsWith("real");
-      return l.scopes.includes(state.galFilter);
-    });
-    if (list.length === 0) {
-      grid.innerHTML = `<div style="grid-column:1/-1;padding:42px 0;font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;color:var(--ink-mute);">暂无收藏造型</div>`;
-      return;
-    }
-    list.forEach(l => {
-      const el = document.createElement("article");
-      el.className = "arch-item";
-      el.innerHTML = `
-        <img class="true-plate" src="${imgSrc(l.image)}" alt="${l.title}">
-        <div>
-          <div class="arch-code">${l.code} · ${l.source_badge}</div>
-          <div class="arch-title">${l.title}</div>
-        </div>
-      `;
-      el.onclick = () => {
-        playTouchChime(0);
-        state.scope = "all";
-        state.neckline = "any";
-        state.selectedId = l.id;
-        closeOverlays();
-        renderMainStage();
-      };
-      grid.appendChild(el);
-    });
-  }
-
-  /* ==================== STAGE INTERACTIONS ==================== */
-  document.getElementById("btn-open-outfit").onclick = () => openDrawer("outfit");
-  document.getElementById("btn-open-details").onclick = () => openDrawer("details");
-  document.getElementById("drawer-backdrop").onclick = closeDrawers;
-  document.querySelectorAll("[data-close-drawer]").forEach(b => b.addEventListener("click", closeDrawers));
-  document.querySelectorAll(".obs-nav .nav-link[data-ov]").forEach(b => {
-    b.addEventListener("click", () => openOverlay(b.getAttribute("data-ov")));
-  });
-  document.querySelectorAll("[data-close-ov]").forEach(b => b.addEventListener("click", closeOverlays));
-
-  document.getElementById("btn-prev").onclick = () => stepLook(-1);
-  document.getElementById("btn-next").onclick = () => stepLook(1);
-  document.getElementById("stage-prev").onclick = () => stepLook(-1);
-  document.getElementById("stage-next").onclick = () => stepLook(1);
-
-  // Portrait Drag/Swipe + Drag-to-Bend Audio Filter (bobosumi-style)
-  const plateCenter = document.getElementById("plate-center");
-  let pDownX = 0, pMoved = false;
-  plateCenter.addEventListener("pointerdown", e => {
-    armillary.dragging = true;
-    pDownX = e.clientX;
-    pMoved = false;
-    armillary.dragBaseYaw = armillary.targetYaw;
-  });
-  plateCenter.addEventListener("pointermove", e => {
-    if (!armillary.dragging) return;
-    const dx = e.clientX - pDownX;
-    if (Math.abs(dx) > 6) pMoved = true;
-    armillary.targetYaw = armillary.dragBaseYaw + dx * 0.006;
-    const bend = Math.min(1, Math.abs(dx) / 180);
-    setFilterCutoff(18000 - bend * 17050, 0.05);
-  });
-  const endDrag = (e) => {
-    if (!armillary.dragging) return;
-    armillary.dragging = false;
-    setFilterCutoff(18000, 0.16);
-    if (!e) return;
-    const dx = e.clientX - pDownX;
-    if (Math.abs(dx) > 60) {
-      stepLook(dx < 0 ? 1 : -1);
-    } else if (!pMoved) {
-      const { look } = getCurrentLookContext();
-      const subImg = look.alt_image || look.ref_image;
-      openLightbox((state.showSubPhoto && subImg) ? imgSrc(subImg) : imgSrc(look.image));
-    }
+  /* ==================== EVENTS ==================== */
+  document.getElementById("btn-compare").onclick = () => {
+    chime(2);
+    state.compareMode = !state.compareMode;
+    if (state.compareMode) state.activeSlot = "b";
+    else state.activeSlot = "a";
+    renderStage();
+    syncConsoleView();
   };
-  plateCenter.addEventListener("pointerup", endDrag);
-  plateCenter.addEventListener("pointercancel", () => endDrag(null));
+  document.getElementById("slot-a").onclick = () => {
+    if (state.compareMode) { state.activeSlot = "a"; renderStage(); syncConsoleView(); }
+    else openLightbox(imgSrc(findLook(state.slotA).image));
+  };
+  document.getElementById("slot-b").onclick = () => {
+    if (state.compareMode) { state.activeSlot = "b"; renderStage(); syncConsoleView(); }
+  };
+  document.getElementById("btn-open-details").onclick = () => {
+    chime(1);
+    state.showDetails = true;
+    state.openAcc = null;
+    syncConsoleView();
+  };
+  document.getElementById("btn-back-picker").onclick = () => {
+    chime(0);
+    state.showDetails = false;
+    syncConsoleView();
+  };
 
-  function hydrateApp() {
-    if (DB.owner_en) document.getElementById("hud-owner-en").textContent = DB.owner_en;
-    if (DB.owner_kicker) document.getElementById("hud-kicker").textContent = DB.owner_kicker;
-    document.getElementById("total-count").textContent = DB.looks.length;
-    renderMainStage();
-    updateBgmUi();
+  function hydrate() {
+    if (DB.owner_title) document.getElementById("brand-title").textContent = DB.owner_title;
+    if (DB.owner_kicker) document.getElementById("brand-tag").textContent = DB.owner_kicker;
+    renderStage();
+    syncConsoleView();
+    syncBgmUi();
   }
 
   /* ==================== BOOTSTRAP ==================== */
-  async function bootApp() {
-    startObservatoryCanvas();
-    updateBgmUi();
+  async function boot() {
+    startSilkCanvas();
+    syncBgmUi();
 
     if (MODE === "local" && window.__LOCAL_DB__) {
       DB = window.__LOCAL_DB__;
       document.getElementById("lock-screen").classList.add("hidden");
       document.getElementById("app-root").classList.remove("hidden");
       document.getElementById("btn-relock").style.display = "none";
-      hydrateApp();
-      ensureGestureBgmStart();
+      hydrate();
+      hookFirstGestureAudio();
       return;
     }
 
     const lockResp = await fetch("vault/lock.json?v=" + Date.now());
     const lockMeta = await lockResp.json();
 
-    const savedMck = localStorage.getItem(STORAGE_MCK);
-    if (savedMck) {
+    const saved = localStorage.getItem(STORAGE_MCK);
+    if (saved) {
       try {
-        document.getElementById("gate-msg").textContent = "VERIFYING STORED KEY...";
-        await unlockVaultWithRawMck(b64ToBytes(savedMck), lockMeta);
+        await unlockVault(b64ToBytes(saved), lockMeta);
         document.getElementById("lock-screen").classList.add("hidden");
         document.getElementById("app-root").classList.remove("hidden");
-        hydrateApp();
-        ensureGestureBgmStart();
+        hydrate();
+        hookFirstGestureAudio();
       } catch (_) {
         localStorage.removeItem(STORAGE_MCK);
-        document.getElementById("gate-msg").textContent = "AES-256 VAULT · REMEMBERED ONCE UNLOCKED";
       }
     }
 
@@ -2317,74 +1497,62 @@
     const slots = document.querySelectorAll("#pin-slots .pin-slot");
     const msgEl = document.getElementById("gate-msg");
 
-    function updateSlots() {
-      slots.forEach((s, i) => s.classList.toggle("filled", Boolean(pin[i])));
-    }
-
-    async function tryPin() {
+    function paintPin() { slots.forEach((s, i) => s.classList.toggle("filled", Boolean(pin[i]))); }
+    async function verifyPin() {
       if (pin.length < 4 || busy) return;
       busy = true;
-      msgEl.className = "gate-msg ok";
-      msgEl.textContent = "DECRYPTING ARCHIVE PLATES...";
-      pulseArmillary(0.8, 0.45, 0.9);
+      msgEl.className = "gate-msg";
+      msgEl.textContent = "正在解锁...";
       try {
-        const rawMck = await unwrapMasterKey(pin, lockMeta);
-        await unlockVaultWithRawMck(rawMck, lockMeta);
-        localStorage.setItem(STORAGE_MCK, bytesToB64(rawMck));
+        const raw = await unwrapMasterKey(pin, lockMeta);
+        await unlockVault(raw, lockMeta);
+        localStorage.setItem(STORAGE_MCK, bytesToB64(raw));
         document.getElementById("lock-screen").classList.add("hidden");
         document.getElementById("app-root").classList.remove("hidden");
-        hydrateApp();
+        hydrate();
       } catch (_) {
         msgEl.className = "gate-msg err";
-        msgEl.textContent = "INVALID KEY · PLEASE ENTER 4-DIGIT ANNIVERSARY";
+        msgEl.textContent = "口令不正确，请重试";
         pin = "";
-        updateSlots();
-      } finally {
-        busy = false;
-      }
+        paintPin();
+      } finally { busy = false; }
     }
 
-    function handleKey(k) {
+    function pressKey(k) {
       if (busy) return;
-      // Start atmospheric BGM fade-in on very first user PIN press!
-      if (!audioState.startedOnce && /^\d$/.test(k)) {
-        startTrack(audioState.trackIdx, true);
-      }
-      playTouchChime(Number(k) || 0);
-      pulseArmillary(0.18, undefined, 0.35);
-      if (k === "clear") { pin = ""; updateSlots(); return; }
-      if (k === "back") { pin = pin.slice(0, -1); updateSlots(); return; }
+      if (!audio.started && /^\d$/.test(k)) playTrack(audio.trackIdx, true);
+      chime(Number(k) || 0);
+      if (k === "clear") { pin = ""; paintPin(); return; }
+      if (k === "back") { pin = pin.slice(0, -1); paintPin(); return; }
       if (/^\d$/.test(k) && pin.length < 4) {
         pin += k;
-        updateSlots();
-        if (pin.length === 4) tryPin();
+        paintPin();
+        if (pin.length === 4) verifyPin();
       }
     }
 
-    document.querySelectorAll("#keypad .key-btn").forEach(btn => {
-      btn.addEventListener("click", () => handleKey(btn.getAttribute("data-k")));
+    document.querySelectorAll("#keypad .key-btn").forEach(b => {
+      b.addEventListener("click", () => pressKey(b.getAttribute("data-k")));
     });
     window.addEventListener("keydown", e => {
       if (document.getElementById("lock-screen").classList.contains("hidden")) return;
-      if (/^\d$/.test(e.key)) handleKey(e.key);
-      else if (e.key === "Backspace") handleKey("back");
-      else if (e.key === "Escape") handleKey("clear");
+      if (/^\d$/.test(e.key)) pressKey(e.key);
+      else if (e.key === "Backspace") pressKey("back");
+      else if (e.key === "Escape") pressKey("clear");
     });
 
     document.getElementById("btn-relock").onclick = () => {
-      closeDrawers();
-      closeOverlays();
       localStorage.removeItem(STORAGE_MCK);
       pin = "";
-      updateSlots();
+      paintPin();
       msgEl.className = "gate-msg";
-      msgEl.textContent = "VAULT LOCKED · ENTER ARCHIVE KEY";
+      msgEl.textContent = "已锁定，请输入口令";
       document.getElementById("app-root").classList.add("hidden");
       document.getElementById("lock-screen").classList.remove("hidden");
     };
   }
 
-  bootApp();
+  boot();
 })();
 </script>
 </body>
