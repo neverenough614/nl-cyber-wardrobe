@@ -4,24 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>N · L — Styling Atelier</title>
+<title>N · L — Cyber Styling Atelier</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Noto+Serif+SC:wght@200;300;400;500&family=Syne:wght@700;800&display=swap">
 <style>
   :root {
     --stage-bg: #07090f;
-    --panel-bg: rgba(12, 15, 24, 0.72);
-    --tile-bg: rgba(18, 22, 34, 0.86);
-    --champagne: #e8e4dc;
-    --ink-soft: rgba(232, 228, 220, 0.74);
-    --ink-dim: rgba(232, 228, 220, 0.44);
-    --ice: #7dd3fc;
-    --ice-soft: rgba(125, 211, 252, 0.14);
-    --hairline: rgba(232, 228, 220, 0.10);
-    --hairline-hi: rgba(232, 228, 220, 0.28);
-    --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    --void-deep: #05060c;
+    --panel-bg: rgba(8, 10, 18, 0.78);
+    --tile-bg: #0c0f1a;
+    --ivory: #f2ede4;
+    --ink-soft: rgba(242, 237, 228, 0.78);
+    --ink-dim: rgba(242, 237, 228, 0.44);
+    --ink-faint: rgba(242, 237, 228, 0.24);
+    --cyan: #00f0ff;
+    --cyan-soft: rgba(0, 240, 255, 0.12);
+    --cyan-edge: rgba(0, 240, 255, 0.48);
+    --violet: #7b42ff;
+    --crimson: #ff2a6d;
+    --crimson-soft: rgba(255, 42, 109, 0.12);
+    --hairline: rgba(242, 237, 228, 0.11);
+    --hairline-hi: rgba(242, 237, 228, 0.34);
+    --prism-grad: linear-gradient(135deg, #00f0ff 0%, #f2ede4 50%, #ff2a6d 100%);
+    --chamfer: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+    --chamfer-sm: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+    --font-display: "Cormorant Garamond", "Songti SC", "STSong", "NSimSun", "SimSun", Georgia, serif;
+    --font-cn-serif: "Noto Serif SC", "Songti SC", "STSong", "NSimSun", "SimSun", serif;
+    --font-mono: "DM Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+    --font-cyber: "Syne", "Cormorant Garamond", Georgia, serif;
+    --font-body: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Noto Serif SC", serif;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -31,9 +43,9 @@
     width: 100%;
     height: 100%;
     background: var(--stage-bg);
-    color: var(--champagne);
-    font-family: var(--font-sans);
-    font-weight: 400;
+    color: var(--ivory);
+    font-family: var(--font-cn-serif);
+    font-weight: 300;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
     overflow: hidden;
@@ -47,7 +59,7 @@
     cursor: pointer;
   }
 
-  /* ==================== SILK-LIGHT AMBIENT CANVAS ==================== */
+  /* ==================== ATMOSPHERIC CANVAS + FILM GRAIN ==================== */
   #atelier-canvas {
     position: fixed;
     inset: 0;
@@ -56,6 +68,37 @@
     z-index: 0;
     pointer-events: none;
   }
+  .film-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.036;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* ==================== CHAMFERED SHELL UTILITY ==================== */
+  .ch-shell {
+    position: relative;
+    padding: 1px;
+    background: var(--hairline);
+    clip-path: var(--chamfer-sm);
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+  .ch-shell > .ch-in {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: rgba(11, 14, 24, 0.88);
+    clip-path: var(--chamfer-sm);
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .ch-shell:hover { background: var(--hairline-hi); }
+  .ch-shell.active { background: linear-gradient(135deg, var(--cyan) 0%, var(--ivory) 55%, var(--crimson) 100%); }
+  .ch-shell.active > .ch-in { background: rgba(10, 22, 32, 0.94); color: #fff; }
 
   /* ==================== LOCK SCREEN ==================== */
   #lock-screen {
@@ -67,82 +110,151 @@
     align-items: center;
     justify-content: center;
     padding: 28px 24px;
-    background: radial-gradient(circle at 50% 42%, rgba(20, 26, 42, 0.55), rgba(7, 9, 15, 0.94) 68%);
+    background:
+      radial-gradient(ellipse 68% 58% at 50% 42%, rgba(20, 24, 42, 0.42), rgba(5, 6, 12, 0.94) 70%),
+      linear-gradient(132deg, rgba(0, 240, 255, 0.04) 0%, transparent 42%, rgba(255, 42, 109, 0.04) 100%);
     transition: opacity 0.5s ease, visibility 0.5s ease;
+    overflow: hidden;
   }
   #lock-screen.hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
   }
-  .gate-brand {
-    font-size: 26px;
-    font-weight: 300;
+  #lock-screen.instant-hide {
+    display: none !important;
+  }
+  .gate-ghost {
+    position: absolute;
+    top: 16%;
+    font-family: var(--font-cyber);
+    font-weight: 800;
+    font-size: clamp(120px, 28vw, 310px);
+    letter-spacing: 0.08em;
+    line-height: 0.86;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(242, 237, 228, 0.068);
+    user-select: none;
+    pointer-events: none;
+  }
+  .gate-rail {
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
     letter-spacing: 0.28em;
-    margin: 0 0 8px;
-    color: var(--champagne);
+    color: rgba(242, 237, 228, 0.24);
+    pointer-events: none;
+  }
+  .gate-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .gate-brand {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(46px, 7vw, 66px);
+    letter-spacing: 0.24em;
+    line-height: 1;
+    margin: 0 0 12px 0.24em;
+    color: var(--ivory);
+    text-shadow: 1.5px 0 rgba(0, 240, 255, 0.26), -1.5px 0 rgba(255, 42, 109, 0.26);
   }
   .gate-sub {
-    font-size: 11px;
-    letter-spacing: 0.24em;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 300;
+    letter-spacing: 0.30em;
     text-transform: uppercase;
     color: var(--ink-dim);
     margin-bottom: 34px;
   }
   .pin-row {
     display: flex;
-    gap: 16px;
-    margin-bottom: 16px;
+    gap: 14px;
+    margin-bottom: 18px;
   }
   .pin-slot {
-    width: 38px;
-    height: 38px;
-    border-bottom: 1.5px solid rgba(232, 228, 220, 0.24);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: border-color 0.2s ease;
+    width: 34px;
+    height: 6px;
+    background: rgba(242, 237, 228, 0.14);
+    transform: skewX(-24deg);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.18s ease, box-shadow 0.18s ease;
   }
-  .pin-slot.filled { border-bottom-color: var(--ice); }
-  .pin-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--ice);
-    opacity: 0;
-    transform: scale(0.4);
-    transition: opacity 0.16s ease, transform 0.16s ease;
+  .pin-slot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--cyan), var(--ivory));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .pin-slot.filled .pin-dot { opacity: 1; transform: scale(1); }
+  .pin-slot.filled::after { transform: scaleX(1); }
+  .pin-slot.filled { box-shadow: 0 0 12px rgba(0, 240, 255, 0.42); }
+  .pin-row.error .pin-slot {
+    background: rgba(255, 42, 109, 0.32);
+    box-shadow: 0 0 10px rgba(255, 42, 109, 0.35);
+  }
   .gate-msg {
     min-height: 20px;
-    font-size: 11.5px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 300;
     color: var(--ink-dim);
-    margin-bottom: 26px;
-    letter-spacing: 0.04em;
+    margin-bottom: 28px;
+    letter-spacing: 0.08em;
   }
-  .gate-msg.err { color: #fda4af; }
+  .gate-msg.err { color: var(--crimson); }
   .keypad {
     display: grid;
-    grid-template-columns: repeat(3, 72px);
-    gap: 8px 18px;
+    grid-template-columns: repeat(3, 74px);
+    gap: 10px 18px;
   }
   .key-btn {
     height: 52px;
-    border-radius: 10px;
-    font-size: 20px;
+    clip-path: var(--chamfer-sm);
+    font-family: var(--font-display);
+    font-size: 27px;
     font-weight: 300;
-    color: var(--champagne);
-    transition: background-color 0.14s ease, transform 0.1s ease;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--ivory);
+    border: 1px solid transparent;
+    transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
   }
-  .key-btn:hover { background: rgba(232, 228, 220, 0.06); }
-  .key-btn:active { background: rgba(125, 211, 252, 0.16); transform: scale(0.95); }
-  .key-btn.fn { font-size: 12px; color: var(--ink-dim); }
+  .key-btn:hover {
+    background: rgba(242, 237, 228, 0.06);
+    color: var(--cyan);
+  }
+  .key-btn:active {
+    background: rgba(0, 240, 255, 0.14);
+    transform: scale(0.95);
+  }
+  .key-btn.fn {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: var(--ink-dim);
+  }
+  @media (max-width: 640px) {
+    .gate-rail { display: none; }
+    .keypad { grid-template-columns: repeat(3, 68px); gap: 8px 14px; }
+  }
 
   /* ==================== MAIN ATELIER SHELL ==================== */
   #app-root {
     position: relative;
-    z-index: 1;
+    z-index: 3;
     width: 100%;
     height: 100vh;
     height: 100dvh;
@@ -152,15 +264,16 @@
   }
   #app-root.hidden { display: none; }
 
-  /* Minimal Top Bar */
+  /* Editorial Cyber Top Bar */
   .top-bar {
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 14px 28px;
-    border-bottom: 1px solid rgba(232, 228, 220, 0.06);
+    padding: 13px 26px;
+    border-bottom: 1px solid rgba(242, 237, 228, 0.07);
+    background: linear-gradient(180deg, rgba(5, 6, 12, 0.72), rgba(5, 6, 12, 0));
   }
   .brand-wrap {
     display: flex;
@@ -168,16 +281,29 @@
     gap: 10px;
     min-width: 0;
   }
-  .brand-title {
-    font-size: 16px;
-    font-weight: 500;
+  .brand-en {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1;
     letter-spacing: 0.04em;
-    color: var(--champagne);
+    color: var(--ivory);
+    white-space: nowrap;
+  }
+  .brand-title {
+    font-family: var(--font-cn-serif);
+    font-weight: 300;
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    color: var(--ivory);
     white-space: nowrap;
   }
   .brand-tag {
-    font-size: 11px;
-    letter-spacing: 0.16em;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 300;
+    letter-spacing: 0.22em;
     color: var(--ink-dim);
     text-transform: uppercase;
     white-space: nowrap;
@@ -185,42 +311,73 @@
   .top-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     flex-shrink: 0;
   }
-  .pill-btn {
-    padding: 6px 11px;
-    border-radius: 999px;
-    border: 1px solid var(--hairline);
-    background: rgba(16, 20, 32, 0.56);
-    font-size: 11.5px;
+  .ctrl-btn {
+    padding: 1px;
+    background: var(--hairline);
+    clip-path: var(--chamfer-sm);
+    transition: background 0.16s ease;
+  }
+  .ctrl-btn:hover { background: var(--hairline-hi); }
+  .ctrl-btn.active {
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--ivory) 55%, var(--crimson) 100%);
+  }
+  .ctrl-in {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    background: rgba(9, 12, 20, 0.86);
+    clip-path: var(--chamfer-sm);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
     color: var(--ink-soft);
     white-space: nowrap;
-    transition: all 0.15s ease;
+    transition: color 0.15s ease, background 0.15s ease;
   }
-  .pill-btn:hover { border-color: var(--hairline-hi); color: #fff; }
-  .pill-btn.active {
-    border-color: var(--ice);
-    background: var(--ice-soft);
-    color: #fff;
+  .ctrl-btn:hover .ctrl-in { color: #fff; }
+  .ctrl-btn.active .ctrl-in { background: rgba(9, 20, 30, 0.94); color: #fff; }
+  .ctrl-lbl-short { display: none; }
+
+  /* Animated 3-bar waveform equalizer inside BGM control */
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 9px;
+    width: 10px;
   }
-  .pill-btn.bgm-on::before {
-    content: "";
-    display: inline-block;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--ice);
-    margin-right: 6px;
-    vertical-align: middle;
+  .eq-bars i {
+    display: block;
+    width: 2px;
+    height: 3px;
+    background: var(--ink-dim);
+    transition: background 0.2s ease;
+  }
+  .ctrl-btn.bgm-on .eq-bars i {
+    background: var(--cyan);
+    animation: eqPulse 0.95s ease-in-out infinite alternate;
+  }
+  .ctrl-btn.bgm-on .eq-bars i:nth-child(2) { animation-delay: 0.25s; }
+  .ctrl-btn.bgm-on .eq-bars i:nth-child(3) { animation-delay: 0.52s; }
+  @keyframes eqPulse {
+    0% { height: 2px; }
+    100% { height: 9px; }
   }
 
   @media (max-width: 768px) {
-    .top-bar { padding: 10px 14px; gap: 6px; }
+    .top-bar { padding: 9px 12px; gap: 6px; }
+    .brand-en { font-size: 21px; }
+    .brand-title { font-size: 12.5px; letter-spacing: 0.08em; }
     .brand-tag { display: none; }
-    .brand-title { font-size: 14.5px; }
-    .top-actions { gap: 5px; }
-    .pill-btn { padding: 5px 8px; font-size: 10.5px; }
+    .top-actions { gap: 4px; }
+    .ctrl-in { padding: 4px 7px; font-size: 10px; letter-spacing: 0.03em; gap: 4px; }
+    .ctrl-lbl-full { display: none; }
+    .ctrl-lbl-short { display: inline; }
   }
 
   /* ==================== ASYMMETRIC OPEN STAGE + CONSOLE ==================== */
@@ -228,7 +385,7 @@
     flex: 1;
     min-height: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(380px, 470px);
+    grid-template-columns: minmax(0, 1.22fr) minmax(390px, 480px);
     overflow: hidden;
   }
 
@@ -240,10 +397,51 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 12px 28px 18px;
+    padding: 10px 30px 18px 42px;
     overflow: hidden;
   }
+
+  /* Peripheral Ghost Numeral & Telemetry Rail (NEVER behind face/head) */
+  .ghost-index {
+    position: absolute;
+    left: 20px;
+    top: 10px;
+    font-family: var(--font-cyber);
+    font-weight: 800;
+    font-size: clamp(90px, 10vw, 136px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(242, 237, 228, 0.14);
+    user-select: none;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .telemetry-rail {
+    position: absolute;
+    left: 14px;
+    bottom: 24px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.24em;
+    color: rgba(242, 237, 228, 0.26);
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .telemetry-rail b {
+    font-weight: 400;
+    color: rgba(0, 240, 255, 0.56);
+  }
+
   .portrait-stage {
+    position: relative;
+    z-index: 2;
     flex: 1;
     min-height: 0;
     width: 100%;
@@ -252,11 +450,38 @@
     justify-content: center;
     gap: 20px;
   }
+  /* One-shot laser scan sweep overlay on hairstyle change */
+  .scan-beam {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: -12%;
+    height: 18%;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 240, 255, 0) 0%,
+      rgba(0, 240, 255, 0.09) 48%,
+      rgba(242, 237, 228, 0.42) 50%,
+      rgba(255, 42, 109, 0.08) 54%,
+      rgba(0, 240, 255, 0) 100%
+    );
+  }
+  .scan-beam.run {
+    animation: laserSweep 280ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+  }
+  @keyframes laserSweep {
+    0% { opacity: 0.95; transform: translateY(0%); }
+    100% { opacity: 0; transform: translateY(620%); }
+  }
+
   .stage-slot {
     position: relative;
     height: 100%;
-    max-height: 68vh;
-    max-height: 68dvh;
+    max-height: 67vh;
+    max-height: 67dvh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -271,41 +496,39 @@
     object-position: center top;
     display: block;
     filter: none !important;
-    /* Seamless blend into #07090f with ZERO rectangular borders or corner hooks */
-    -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 47%, #000 62%, transparent 98%);
-    mask-image: radial-gradient(ellipse 84% 88% at 50% 47%, #000 62%, transparent 98%);
-    transition: opacity 0.22s ease;
+    -webkit-mask-image: radial-gradient(ellipse 72% 80% at 50% 49%, #000 50%, rgba(0, 0, 0, 0.42) 72%, transparent 95%);
+    mask-image: radial-gradient(ellipse 72% 80% at 50% 49%, #000 50%, rgba(0, 0, 0, 0.42) 72%, transparent 95%);
+    transition: opacity 0.2s ease;
   }
-  .stage-slot img.swapping { opacity: 0.2; }
+  .stage-slot img.swapping { opacity: 0.22; }
 
   /* Dual Mirror Compare Mode */
   .portrait-stage.compare-mode .stage-slot {
     max-width: 48%;
-    max-height: 58vh;
-    max-height: 58dvh;
-    border-radius: 10px;
-    transition: box-shadow 0.18s ease;
+    max-height: 57vh;
+    max-height: 57dvh;
   }
   .slot-badge {
     position: absolute;
-    top: 6px;
+    top: 8px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 4;
-    padding: 2px 9px;
-    border-radius: 999px;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    background: rgba(7, 9, 15, 0.80);
+    padding: 3px 10px;
+    clip-path: var(--chamfer-sm);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    background: rgba(5, 6, 12, 0.85);
     border: 1px solid var(--hairline);
     color: var(--ink-soft);
     pointer-events: none;
     white-space: nowrap;
   }
   .stage-slot.targeting .slot-badge {
-    border-color: var(--ice);
+    background: rgba(0, 240, 255, 0.16);
+    border-color: var(--cyan);
     color: #fff;
-    background: rgba(14, 30, 48, 0.85);
   }
   .slot-name-cap {
     position: absolute;
@@ -313,72 +536,131 @@
     left: 50%;
     transform: translateX(-50%);
     z-index: 4;
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--champagne);
-    text-shadow: 0 2px 10px rgba(7, 9, 15, 0.95);
+    font-family: var(--font-cn-serif);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--ivory);
+    text-shadow: 0 2px 12px rgba(5, 6, 12, 0.96);
     pointer-events: none;
     white-space: nowrap;
   }
 
-  /* Minimal Floating Caption Below Portrait */
+  /* Floating Stage Caption */
   .stage-caption {
+    position: relative;
+    z-index: 2;
     flex-shrink: 0;
     width: 100%;
-    max-width: 560px;
+    max-width: 600px;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 16px;
     padding-top: 8px;
   }
-  .cap-title-row {
+  .cap-meta-row {
     display: flex;
     align-items: center;
     gap: 12px;
+    margin-bottom: 4px;
   }
-  .cap-name {
-    font-size: 26px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    margin: 0;
-    color: var(--champagne);
-    line-height: 1.15;
+  .cap-arch {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    white-space: nowrap;
   }
   .cap-dots {
     display: inline-flex;
     align-items: center;
     gap: 5px;
   }
-  .cap-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+  /* Slanted prism pigment bars (true un-filtered hex) */
+  .cap-bar {
+    width: 18px;
+    height: 5px;
+    transform: skewX(-24deg);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    filter: none !important;
+  }
+  .cap-name {
+    font-family: var(--font-cn-serif);
+    font-size: clamp(28px, 3.2vw, 42px);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    margin: 0;
+    color: var(--ivory);
+    line-height: 1.1;
+  }
+  .cap-name.chromatic-in {
+    animation: chromaSettle 320ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+  }
+  @keyframes chromaSettle {
+    0% {
+      text-shadow: 3px 0 rgba(0, 240, 255, 0.85), -3px 0 rgba(255, 42, 109, 0.85);
+      opacity: 0.65;
+    }
+    55% {
+      text-shadow: 1.2px 0 rgba(0, 240, 255, 0.35), -1.2px 0 rgba(255, 42, 109, 0.35);
+      opacity: 1;
+    }
+    100% { text-shadow: 0 0 transparent, 0 0 transparent; opacity: 1; }
+  }
+  .cap-en-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 3px;
+  }
+  .cap-en {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 16.5px;
+    letter-spacing: 0.04em;
+    color: rgba(242, 237, 228, 0.68);
   }
   .cap-struct {
-    font-size: 12px;
+    font-family: var(--font-cn-serif);
+    font-size: 11px;
+    font-weight: 300;
     color: var(--ink-dim);
-    margin-top: 4px;
+    letter-spacing: 0.08em;
+  }
+  .detail-trigger-shell {
+    flex-shrink: 0;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--hairline-hi) 0%, rgba(0, 240, 255, 0.5) 100%);
+    clip-path: var(--chamfer);
+    transition: background 0.18s ease;
+  }
+  .detail-trigger-shell:hover {
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--ivory) 55%, var(--crimson) 100%);
   }
   .detail-trigger {
-    flex-shrink: 0;
-    padding: 9px 15px;
-    border-radius: 999px;
-    border: 1px solid var(--hairline-hi);
-    background: rgba(16, 20, 32, 0.65);
-    font-size: 12px;
-    color: var(--champagne);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: rgba(10, 14, 24, 0.90);
+    clip-path: var(--chamfer);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--ivory);
     white-space: nowrap;
-    transition: all 0.16s ease;
   }
-  .detail-trigger:hover {
-    border-color: var(--ice);
-    background: var(--ice-soft);
+  .detail-trigger-shell:hover .detail-trigger {
+    background: rgba(8, 22, 32, 0.95);
     color: #fff;
   }
 
-  /* ==================== RIGHT/BOTTOM GAME CONSOLE ==================== */
+  /* ==================== RIGHT / BOTTOM GAME CONSOLE ==================== */
   .console-pane {
     position: relative;
     min-height: 0;
@@ -387,8 +669,18 @@
     background: var(--panel-bg);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border-left: 1px solid var(--hairline);
+    border-left: 1px solid rgba(242, 237, 228, 0.08);
     overflow: hidden;
+  }
+  .console-pane::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12%;
+    bottom: 12%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.35), rgba(255, 42, 109, 0.25), transparent);
+    pointer-events: none;
   }
 
   .console-view {
@@ -409,19 +701,24 @@
     margin-bottom: 10px;
   }
   .sec-label {
-    font-size: 11px;
-    letter-spacing: 0.14em;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
     color: var(--ink-dim);
     text-transform: uppercase;
   }
+  .sec-label.hi { color: var(--cyan); font-weight: 400; letter-spacing: 0.12em; }
   .sec-tip {
+    font-family: var(--font-body);
+    font-weight: 300;
     font-size: 11px;
     color: var(--ink-soft);
     margin-bottom: 12px;
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
-  /* Row 1: Visual Collar Silhouette Cards */
+  /* Row 1: Chamfered Collar Silhouette Cards */
   .collar-row {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -431,12 +728,21 @@
     flex-shrink: 0;
   }
   .collar-row::-webkit-scrollbar { display: none; }
+  .collar-shell {
+    padding: 1px;
+    background: var(--hairline);
+    clip-path: var(--chamfer-sm);
+    transition: background 0.15s ease;
+  }
+  .collar-shell:hover { background: var(--hairline-hi); }
+  .collar-shell.active {
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--ivory) 55%, var(--crimson) 100%);
+  }
   .collar-card {
-    width: auto;
+    width: 100%;
     padding: 7px 2px 6px;
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--hairline);
+    background: rgba(14, 17, 28, 0.92);
+    clip-path: var(--chamfer-sm);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -444,49 +750,47 @@
     color: var(--ink-soft);
     transition: all 0.15s ease;
   }
-  .collar-card:hover {
-    border-color: var(--hairline-hi);
-    color: #fff;
-  }
-  .collar-card.active {
-    border-color: var(--ice);
-    background: var(--ice-soft);
+  .collar-shell.active .collar-card {
+    background: rgba(8, 22, 32, 0.96);
     color: #fff;
   }
   .collar-card svg {
-    width: 24px;
-    height: 24px;
+    width: 23px;
+    height: 23px;
     stroke: currentColor;
     fill: none;
-    stroke-width: 1.3;
+    stroke-width: 1.25;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
   .collar-card span {
+    font-family: var(--font-cn-serif);
     font-size: 9.5px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
     white-space: nowrap;
   }
   @media (max-width: 899px) {
     .collar-row {
       display: flex;
-      gap: 7px;
+      gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
     }
-    .collar-card {
+    .collar-shell {
       flex-shrink: 0;
       width: 56px;
-      padding: 6px 3px 5px;
     }
+    .collar-card { padding: 6px 2px 5px; }
   }
 
   /* Row 2: Hair Group Filter Bar */
   .group-tabs {
     display: flex;
-    gap: 14px;
+    gap: 16px;
     padding: 10px 0 9px;
-    border-top: 1px solid var(--hairline);
-    border-bottom: 1px solid var(--hairline);
+    border-top: 1px solid rgba(242, 237, 228, 0.09);
+    border-bottom: 1px solid rgba(242, 237, 228, 0.09);
     margin-bottom: 12px;
     overflow-x: auto;
     scrollbar-width: none;
@@ -495,43 +799,56 @@
   .group-tabs::-webkit-scrollbar { display: none; }
   .gtab {
     flex-shrink: 0;
+    font-family: var(--font-cn-serif);
     font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
     color: var(--ink-dim);
-    padding-bottom: 3px;
-    border-bottom: 1.5px solid transparent;
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
     white-space: nowrap;
     transition: all 0.14s ease;
   }
-  .gtab:hover { color: var(--champagne); }
-  .gtab.active { color: #fff; border-bottom-color: var(--champagne); }
+  .gtab:hover { color: var(--ivory); }
+  .gtab.active {
+    color: #fff;
+    border-bottom-color: var(--cyan);
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+  }
 
-  /* Row 3: Game Character-Creator Thumbnail Grid (4x3!) */
+  /* Row 3: Chamfered 4x3 Game Character-Creator Thumbnail Grid */
   .hair-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    padding-bottom: 6px;
+    gap: 9px;
+    padding-bottom: 8px;
   }
-  .hair-tile {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    border-radius: 9px;
-    overflow: hidden;
-    background: var(--tile-bg);
-    border: 1.5px solid rgba(232, 228, 220, 0.08);
-    transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  .hair-tile-shell {
+    padding: 1px;
+    background: rgba(242, 237, 228, 0.12);
+    clip-path: var(--chamfer);
+    transition: transform 0.15s ease, background 0.18s ease, opacity 0.18s ease;
   }
-  .hair-tile:hover {
-    border-color: rgba(232, 228, 220, 0.35);
+  .hair-tile-shell:hover {
+    background: rgba(242, 237, 228, 0.42);
     transform: translateY(-1px);
   }
-  .hair-tile.active {
-    border-color: rgba(232, 228, 220, 0.92);
-    box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.35), 0 8px 20px rgba(0, 0, 0, 0.45);
+  .hair-tile-shell.active {
+    background: var(--prism-grad);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
   }
-  .hair-tile.dimmed { opacity: 0.56; }
-  .hair-tile.dimmed:hover, .hair-tile.dimmed.active { opacity: 1; }
+  .hair-tile-shell.dimmed { opacity: 0.52; }
+  .hair-tile-shell.dimmed:hover, .hair-tile-shell.dimmed.active { opacity: 1; }
+
+  .hair-tile {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--tile-bg);
+    clip-path: var(--chamfer);
+    overflow: hidden;
+  }
   .hair-tile img {
     width: 100%;
     aspect-ratio: 3 / 4;
@@ -541,30 +858,52 @@
     filter: none !important;
     background: #07090f;
   }
+  .tile-idx {
+    position: absolute;
+    top: 4px;
+    left: 5px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: rgba(242, 237, 228, 0.85);
+    text-shadow: 0 1px 6px rgba(5, 6, 12, 0.95);
+    pointer-events: none;
+  }
+  .hair-tile-shell.active .tile-idx { color: var(--cyan); }
   .tile-rec {
     position: absolute;
     top: 4px;
     right: 4px;
-    font-size: 9.5px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
     line-height: 1;
-    padding: 3px 4px;
-    border-radius: 4px;
-    background: rgba(125, 211, 252, 0.92);
-    color: #071019;
-    font-weight: 600;
+    padding: 3px 5px;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 0 100%);
+    background: var(--cyan);
+    color: #051018;
   }
   .tile-label {
-    padding: 6px 4px;
+    padding: 6px 3px 7px;
+    font-family: var(--font-cn-serif);
     font-size: 11px;
+    font-weight: 300;
+    line-height: 1.25;
+    letter-spacing: 0.05em;
     text-align: center;
     color: var(--ink-soft);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .hair-tile.active .tile-label { color: #fff; font-weight: 500; }
+  .hair-tile-shell.active .tile-label {
+    color: #fff;
+    font-weight: 400;
+  }
 
-  /* Progressive Details View Inside Console */
+  /* Progressive Details View */
   .details-header {
     display: flex;
     align-items: center;
@@ -572,25 +911,49 @@
     padding-bottom: 14px;
     margin-bottom: 6px;
     border-bottom: 1px solid var(--hairline);
+    gap: 10px;
   }
+  .back-btn-shell {
+    padding: 1px;
+    background: var(--hairline-hi);
+    clip-path: var(--chamfer-sm);
+    flex-shrink: 0;
+  }
+  .back-btn-shell:hover { background: var(--cyan); }
   .back-btn {
-    font-size: 12px;
-    color: var(--ice);
+    padding: 5px 11px;
+    background: rgba(11, 14, 24, 0.92);
+    clip-path: var(--chamfer-sm);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
   }
   .back-btn:hover { color: #fff; }
   .det-title {
-    font-size: 19px;
-    font-weight: 500;
-    margin: 10px 0 4px;
-    color: var(--champagne);
+    font-family: var(--font-cn-serif);
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    margin: 10px 0 2px;
+    color: var(--ivory);
+  }
+  .det-en {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 16px;
+    color: rgba(242, 237, 228, 0.65);
+    margin-bottom: 4px;
   }
   .det-sub {
-    font-size: 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
     color: var(--ink-dim);
     margin-bottom: 14px;
+    letter-spacing: 0.04em;
   }
 
   .acc-item { border-top: 1px solid var(--hairline); }
@@ -608,83 +971,107 @@
     display: flex;
     align-items: center;
     gap: 9px;
+    font-family: var(--font-cn-serif);
     font-size: 13.5px;
-    color: var(--champagne);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--ivory);
     flex-wrap: wrap;
+    min-width: 0;
   }
   .acc-idx {
-    font-size: 11px;
-    color: var(--ice);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--cyan);
     font-variant-numeric: tabular-nums;
   }
   .acc-sign {
+    font-family: var(--font-mono);
     font-size: 15px;
     color: var(--ink-dim);
+    flex-shrink: 0;
   }
-  .acc-item.open .acc-sign { color: var(--ice); }
+  .acc-item.open .acc-sign { color: var(--cyan); }
   .acc-body {
     display: none;
     padding: 0 0 16px;
+    font-family: var(--font-body);
+    font-weight: 300;
     font-size: 12.5px;
-    line-height: 1.72;
+    line-height: 1.76;
     color: var(--ink-soft);
   }
   .acc-item.open .acc-body { display: block; }
   .acc-p { margin: 0 0 8px; }
   .acc-p:last-child { margin-bottom: 0; }
   .accent-line {
-    border-left: 2px solid var(--ice);
+    border-left: 2px solid var(--cyan);
     padding-left: 11px;
-    color: var(--champagne);
-    margin: 8px 0 0;
+    color: var(--ivory);
+    margin: 9px 0 0;
   }
   .tone-switch {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin: 10px 0 8px;
+    margin: 12px 0 9px;
   }
+  .tone-pill-shell {
+    padding: 1px;
+    background: var(--hairline);
+    clip-path: var(--chamfer-sm);
+  }
+  .tone-pill-shell.active { background: var(--cyan); }
   .tone-pill {
     padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--hairline);
+    background: rgba(12, 16, 26, 0.92);
+    clip-path: var(--chamfer-sm);
+    font-family: var(--font-cn-serif);
     font-size: 11px;
+    font-weight: 300;
     color: var(--ink-soft);
   }
-  .tone-pill.active {
-    border-color: var(--ice);
-    background: var(--ice-soft);
-    color: #fff;
-  }
+  .tone-pill-shell.active .tone-pill { background: rgba(8, 22, 32, 0.96); color: #fff; }
   .swatch-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px 12px;
+    gap: 9px 12px;
     margin: 10px 0 12px;
   }
   .swatch-it {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
+    font-family: var(--font-body);
+    font-weight: 300;
     font-size: 11.5px;
-    color: var(--champagne);
+    color: var(--ivory);
   }
-  .sw-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.45);
+  .sw-bar {
+    width: 18px;
+    height: 6px;
+    transform: skewX(-24deg);
+    border: 1px solid rgba(255, 255, 255, 0.4);
     flex-shrink: 0;
+    filter: none !important;
   }
-  .copy-btn {
+  .copy-shell {
+    display: inline-block;
     margin-top: 10px;
-    padding: 7px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--hairline-hi);
-    font-size: 12px;
-    color: var(--champagne);
+    padding: 1px;
+    background: var(--hairline-hi);
+    clip-path: var(--chamfer-sm);
   }
-  .copy-btn:hover { border-color: var(--ice); color: #fff; }
+  .copy-shell:hover { background: var(--cyan); }
+  .copy-btn {
+    padding: 7px 14px;
+    background: rgba(12, 16, 26, 0.92);
+    clip-path: var(--chamfer-sm);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ivory);
+  }
 
   /* ==================== MOBILE LAYOUT (100dvh GAME CREATOR) ==================== */
   @media (max-width: 899px) {
@@ -693,38 +1080,48 @@
       grid-template-rows: 45dvh minmax(0, 1fr);
     }
     .stage-area {
-      padding: 6px 14px 8px;
+      padding: 4px 12px 6px;
     }
-    .stage-slot {
-      max-height: 36dvh;
+    .ghost-index {
+      left: 10px;
+      top: 6px;
+      font-size: 54px;
+      -webkit-text-stroke: 1px rgba(242, 237, 228, 0.14);
     }
-    .portrait-stage.compare-mode .stage-slot {
-      max-height: 34dvh;
-    }
+    .telemetry-rail { display: none; }
+    .stage-slot { max-height: 35dvh; }
+    .portrait-stage.compare-mode .stage-slot { max-height: 32dvh; }
     .stage-caption {
-      padding-top: 4px;
+      padding-top: 2px;
       align-items: center;
+      gap: 10px;
     }
-    .cap-name { font-size: 19px; }
-    .cap-struct { display: none; }
-    .detail-trigger { padding: 6px 11px; font-size: 11px; }
+    .cap-meta-row { gap: 8px; margin-bottom: 2px; }
+    .cap-arch { font-size: 8.5px; letter-spacing: 0.12em; }
+    .cap-bar { width: 12px; height: 4px; }
+    .cap-name { font-size: 20px; letter-spacing: 0.05em; }
+    .cap-en-row { display: none; }
+    .detail-trigger { padding: 7px 10px; font-size: 9.5px; letter-spacing: 0.06em; }
 
     .console-pane {
       border-left: none;
-      border-top: 1px solid var(--hairline);
+      border-top: 1px solid rgba(242, 237, 228, 0.09);
     }
+    .console-pane::before { display: none; }
     .console-view {
-      padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+      padding: 9px 12px calc(10px + env(safe-area-inset-bottom, 0px));
     }
     .sec-head { margin-bottom: 6px; }
+    .sec-label { font-size: 9.5px; letter-spacing: 0.12em; }
     .sec-tip { display: none; }
-    .collar-card { width: 54px; padding: 6px 3px 5px; }
-    .collar-card svg { width: 22px; height: 22px; }
-    .collar-card span { font-size: 9.5px; }
-    .group-tabs { padding: 7px 0 6px; margin-bottom: 8px; gap: 12px; }
-    .gtab { font-size: 11.5px; }
+    .collar-shell { width: 55px; }
+    .collar-card svg { width: 21px; height: 21px; }
+    .group-tabs { padding: 7px 0 6px; margin-bottom: 8px; gap: 13px; }
+    .gtab { font-size: 11px; }
     .hair-grid { gap: 7px; }
-    .tile-label { font-size: 10px; padding: 4px 2px; }
+    .tile-idx { font-size: 8px; top: 3px; left: 4px; }
+    .tile-rec { font-size: 7px; padding: 2px 3.5px; top: 3px; right: 3px; }
+    .tile-label { font-size: 10px; padding: 5px 2px; line-height: 1.3; letter-spacing: 0.02em; }
   }
 
   /* Lightbox & Toast */
@@ -732,7 +1129,7 @@
     position: fixed;
     inset: 0;
     z-index: 200;
-    background: rgba(7, 9, 15, 0.96);
+    background: rgba(5, 6, 12, 0.96);
     display: none;
     align-items: center;
     justify-content: center;
@@ -740,19 +1137,21 @@
     cursor: zoom-out;
   }
   #lightbox.open { display: flex; }
-  #lightbox img { max-width: 94vw; max-height: 90vh; filter: none !important; border-radius: 6px; }
+  #lightbox img { max-width: 94vw; max-height: 90vh; filter: none !important; }
   #toast {
     position: fixed;
     top: 16px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 250;
-    background: rgba(14, 18, 30, 0.94);
-    border: 1px solid var(--hairline-hi);
-    color: #fff;
-    font-size: 11.5px;
-    padding: 8px 16px;
-    border-radius: 999px;
+    background: rgba(8, 12, 22, 0.96);
+    border: 1px solid var(--cyan-edge);
+    clip-path: var(--chamfer-sm);
+    color: var(--ivory);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    padding: 8px 18px;
     display: none;
     white-space: nowrap;
   }
@@ -761,31 +1160,36 @@
 <body>
 
 <canvas id="atelier-canvas" aria-hidden="true"></canvas>
+<div class="film-grain" aria-hidden="true"></div>
 
 <!-- ==================== LOCK SCREEN ==================== -->
 <div id="lock-screen">
-  <h1 class="gate-brand">N · L</h1>
-  <div class="gate-sub">STYLING ATELIER</div>
-  <div class="pin-row" id="pin-slots">
-    <div class="pin-slot"><span class="pin-dot"></span></div>
-    <div class="pin-slot"><span class="pin-dot"></span></div>
-    <div class="pin-slot"><span class="pin-dot"></span></div>
-    <div class="pin-slot"><span class="pin-dot"></span></div>
-  </div>
-  <div class="gate-msg" id="gate-msg">输入 4 位口令进入造型室</div>
-  <div class="keypad" id="keypad">
-    <button class="key-btn" data-k="1">1</button>
-    <button class="key-btn" data-k="2">2</button>
-    <button class="key-btn" data-k="3">3</button>
-    <button class="key-btn" data-k="4">4</button>
-    <button class="key-btn" data-k="5">5</button>
-    <button class="key-btn" data-k="6">6</button>
-    <button class="key-btn" data-k="7">7</button>
-    <button class="key-btn" data-k="8">8</button>
-    <button class="key-btn" data-k="9">9</button>
-    <button class="key-btn fn" data-k="clear">清空</button>
-    <button class="key-btn" data-k="0">0</button>
-    <button class="key-btn fn" data-k="back">退格</button>
+  <div class="gate-ghost" aria-hidden="true">N·L</div>
+  <div class="gate-rail" aria-hidden="true">SYS.ATELIER // ENCRYPTED VAULT</div>
+  <div class="gate-content">
+    <h1 class="gate-brand">N · L</h1>
+    <div class="gate-sub">CYBER · HAUTE STYLING ATELIER</div>
+    <div class="pin-row" id="pin-slots">
+      <div class="pin-slot"></div>
+      <div class="pin-slot"></div>
+      <div class="pin-slot"></div>
+      <div class="pin-slot"></div>
+    </div>
+    <div class="gate-msg" id="gate-msg">ENTER 4-DIGIT PASSCODE // 输入口令</div>
+    <div class="keypad" id="keypad">
+      <button class="key-btn" data-k="1">1</button>
+      <button class="key-btn" data-k="2">2</button>
+      <button class="key-btn" data-k="3">3</button>
+      <button class="key-btn" data-k="4">4</button>
+      <button class="key-btn" data-k="5">5</button>
+      <button class="key-btn" data-k="6">6</button>
+      <button class="key-btn" data-k="7">7</button>
+      <button class="key-btn" data-k="8">8</button>
+      <button class="key-btn" data-k="9">9</button>
+      <button class="key-btn fn" data-k="clear">CLR</button>
+      <button class="key-btn" data-k="0">0</button>
+      <button class="key-btn fn" data-k="back">DEL</button>
+    </div>
   </div>
 </div>
 
@@ -793,42 +1197,65 @@
 <div id="app-root" class="hidden">
   <header class="top-bar">
     <div class="brand-wrap">
-      <div class="brand-title" id="brand-title">N · L 造型室</div>
-      <div class="brand-tag" id="brand-tag">STYLING ATELIER</div>
+      <span class="brand-en" id="brand-en">N · L</span>
+      <span class="brand-title" id="brand-title">造型台</span>
+      <span class="brand-tag" id="brand-tag">// CYBER ATELIER</span>
     </div>
     <div class="top-actions">
-      <button class="pill-btn" id="btn-compare">双造型对比</button>
-      <button class="pill-btn" id="btn-bgm-track">BGM · 晨雾</button>
-      <button class="pill-btn" id="btn-bgm-vol">柔音</button>
-      <button class="pill-btn" id="btn-relock">锁定</button>
+      <div class="ctrl-btn" id="btn-compare-wrap">
+        <button class="ctrl-in" id="btn-compare"><span class="ctrl-lbl-full">DUAL · 双镜</span><span class="ctrl-lbl-short">双镜</span></button>
+      </div>
+      <div class="ctrl-btn" id="btn-bgm-wrap">
+        <button class="ctrl-in" id="btn-bgm-track">
+          <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="bgm-label-full" class="ctrl-lbl-full">BGM · 霓虹</span>
+          <span id="bgm-label-short" class="ctrl-lbl-short">霓虹</span>
+        </button>
+      </div>
+      <div class="ctrl-btn">
+        <button class="ctrl-in" id="btn-bgm-vol"><span class="ctrl-lbl-full" id="vol-label-full">VOL · 柔音</span><span class="ctrl-lbl-short" id="vol-label-short">柔音</span></button>
+      </div>
+      <div class="ctrl-btn" id="btn-relock-wrap">
+        <button class="ctrl-in" id="btn-relock"><span class="ctrl-lbl-full">LOCK</span><span class="ctrl-lbl-short">锁</span></button>
+      </div>
     </div>
   </header>
 
   <main class="workspace">
     <!-- Left / Top Seamless Portrait Stage -->
     <section class="stage-area">
+      <div class="ghost-index" id="ghost-index" aria-hidden="true">03</div>
+      <div class="telemetry-rail" aria-hidden="true">SYS.ATELIER <b>//</b> TRUE-TONE CALIBRATED</div>
+
       <div class="portrait-stage" id="portrait-stage">
+        <div class="scan-beam" id="scan-beam" aria-hidden="true"></div>
         <div class="stage-slot" id="slot-a">
-          <span class="slot-badge" id="badge-a" style="display:none;">造型 A</span>
+          <span class="slot-badge" id="badge-a" style="display:none;">LOOK A</span>
           <img id="img-a" src="" alt="">
           <span class="slot-name-cap" id="cap-a" style="display:none;"></span>
         </div>
         <div class="stage-slot" id="slot-b" style="display:none;">
-          <span class="slot-badge" id="badge-b">造型 B</span>
+          <span class="slot-badge" id="badge-b">LOOK B</span>
           <img id="img-b" src="" alt="">
           <span class="slot-name-cap" id="cap-b"></span>
         </div>
       </div>
 
       <div class="stage-caption">
-        <div>
-          <div class="cap-title-row">
-            <h1 class="cap-name" id="stage-name"></h1>
+        <div style="min-width:0;">
+          <div class="cap-meta-row">
+            <span class="cap-arch" id="stage-arch-tag">HUSH // CLAVICLE</span>
             <div class="cap-dots" id="stage-dots"></div>
           </div>
-          <div class="cap-struct" id="stage-struct"></div>
+          <h1 class="cap-name" id="stage-name"></h1>
+          <div class="cap-en-row">
+            <span class="cap-en" id="stage-en-name"></span>
+            <span class="cap-struct" id="stage-struct"></span>
+          </div>
         </div>
-        <button class="detail-trigger" id="btn-open-details">妆容与打理详情 →</button>
+        <div class="detail-trigger-shell">
+          <button class="detail-trigger" id="btn-open-details"><span class="ctrl-lbl-full">DETAIL · 妆造解析 ↗</span><span class="ctrl-lbl-short">详情 ↗</span></button>
+        </div>
       </div>
     </section>
 
@@ -837,8 +1264,8 @@
       <!-- Picker View -->
       <div class="console-view" id="view-picker">
         <div class="sec-head">
-          <span class="sec-label">选择衣领款式</span>
-          <span class="sec-label" id="active-outfit-label" style="color:var(--ice);">自由试发</span>
+          <span class="sec-label">01 // COLLAR SILHOUETTE</span>
+          <span class="sec-label hi" id="active-outfit-label">自由试发</span>
         </div>
         <div class="collar-row" id="collar-row"></div>
         <div class="sec-tip" id="outfit-tip"></div>
@@ -850,10 +1277,13 @@
       <!-- Progressive Details View -->
       <div class="console-view hidden" id="view-details">
         <div class="details-header">
-          <button class="back-btn" id="btn-back-picker">← 返回选发型</button>
-          <span class="sec-label" id="det-code"></span>
+          <div class="back-btn-shell">
+            <button class="back-btn" id="btn-back-picker">← BACK</button>
+          </div>
+          <span class="sec-label hi" id="det-code"></span>
         </div>
         <div class="det-title" id="det-title"></div>
+        <div class="det-en" id="det-en"></div>
         <div class="det-sub" id="det-sub"></div>
         <div id="det-accordions"></div>
       </div>
@@ -861,7 +1291,7 @@
   </main>
 </div>
 
-<div id="lightbox"><img id="lightbox-img" src="" alt="高清原图"></div>
+<div id="lightbox"><img id="lightbox-img" src="" alt="Portrait"></div>
 <div id="toast"></div>
 <audio id="fallback-audio" loop preload="none" style="display:none;"></audio>
 
@@ -870,10 +1300,12 @@
 (function() {
   const MODE = window.__WARDROBE_MODE__ || "encrypted";
   const IS_FILE = window.location.protocol === "file:";
-  const STORAGE_MCK = "nl_atelier_mck_v5";
+  const STORAGE_MCK = "nl_atelier_mck_v6";
 
   let DB = null;
   const IMG_URLS = {};
+  let lastDecodedLookId = null;
+  let scrambleTimer = null;
 
   const state = {
     outfit: "any",
@@ -884,12 +1316,12 @@
     compareMode: false,
     activeSlot: "a",
     showDetails: false,
-    openAcc: null  // null | "01" | "02" | "03"
+    openAcc: null
   };
 
   /* ==================== COLLAR LINE-ART SVG ICONS ==================== */
   const COLLAR_SVGS = {
-    any: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" opacity="0.75"/><circle cx="16" cy="16" r="2.2"/></svg>',
+    any: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" opacity="0.72"/><circle cx="16" cy="16" r="2.2"/></svg>',
     off_vneck: '<svg viewBox="0 0 32 32"><path d="M5 12l5-2 6 8 6-8 5 2v14H5z"/><path d="M6 12c4 3 16 3 20 0"/></svg>',
     crew_tee: '<svg viewBox="0 0 32 32"><path d="M6 10l5-3c1.5 3.5 8.5 3.5 10 0l5 3 2 6-4 1v9H8v-9l-4-1z"/></svg>',
     halter_strap: '<svg viewBox="0 0 32 32"><path d="M12 6l-2 9-2 11h16l-2-11-2-9"/><path d="M12 6h8"/><path d="M10 15h12"/></svg>',
@@ -898,8 +1330,9 @@
     gown_qipao: '<svg viewBox="0 0 32 32"><path d="M12 6h8v4l4 3 2 13H6l2-13 4-3z"/><path d="M16 10c2 2 5 3 8 3"/></svg>'
   };
 
-  /* ==================== AMBIENT BGM ENGINE ==================== */
+  /* ==================== AMBIENT BGM ENGINE (NEON DEFAULT) ==================== */
   const TRACKS = [
+    { key: "neon", label: "霓虹" },
     { key: "diurnal", label: "晨雾" },
     { key: "velvet", label: "夜色" }
   ];
@@ -927,11 +1360,12 @@
   function syncBgmUi() {
     const tr = TRACKS[audio.trackIdx];
     const vl = VOLS[audio.volIdx];
-    const tBtn = document.getElementById("btn-bgm-track");
-    const vBtn = document.getElementById("btn-bgm-vol");
-    tBtn.textContent = "BGM · " + tr.label;
-    tBtn.classList.toggle("bgm-on", audio.playing && vl.gain > 0);
-    vBtn.textContent = vl.label;
+    document.getElementById("bgm-label-full").textContent = "BGM · " + tr.label;
+    document.getElementById("bgm-label-short").textContent = tr.label;
+    document.getElementById("btn-bgm-wrap").classList.toggle("bgm-on", audio.playing && vl.gain > 0);
+    document.getElementById("btn-bgm-wrap").classList.toggle("active", audio.playing && vl.gain > 0);
+    document.getElementById("vol-label-full").textContent = "VOL · " + vl.label;
+    document.getElementById("vol-label-short").textContent = vl.label;
   }
 
   function ensureAudioCtx() {
@@ -970,19 +1404,19 @@
     if (VOLS[audio.volIdx].gain <= 0) return;
     const ctx = ensureAudioCtx();
     if (!ctx || !audio.analyser) return;
-    const f = [523.25, 587.33, 659.25, 783.99][step % 4];
+    const f = [440.0, 523.25, 659.25, 783.99][step % 4];
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
     osc.type = "sine";
     osc.frequency.setValueAtTime(f, now);
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(0.025, now + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+    g.gain.linearRampToValueAtTime(0.022, now + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
     osc.connect(g);
     g.connect(audio.analyser);
     osc.start(now);
-    osc.stop(now + 0.4);
+    osc.stop(now + 0.36);
   }
 
   async function playTrack(idx, fade) {
@@ -1043,7 +1477,7 @@
   document.getElementById("btn-bgm-track").onclick = () => {
     chime(1);
     playTrack(audio.trackIdx + 1, false);
-    showToast("已切换背景音乐：" + TRACKS[audio.trackIdx].label);
+    showToast("BGM // " + TRACKS[audio.trackIdx].label);
   };
   document.getElementById("btn-bgm-vol").onclick = () => {
     audio.volIdx = (audio.volIdx + 1) % VOLS.length;
@@ -1052,23 +1486,31 @@
     syncBgmUi();
   };
 
-  /* ==================== ORIGINAL AURORA-SILK CANVAS (ZERO PORTRAIT COLLISION) ==================== */
+  /* ==================== PRISM VOLUMETRIC CANVAS (SANCTUARY MASKED) ==================== */
   const silk = {
     curRgb: [156, 184, 206],
-    targetRgb: [156, 184, 206]
+    targetRgb: [156, 184, 206],
+    mx: 0,
+    my: 0
   };
 
-  function startSilkCanvas() {
+  function startPrismCanvas() {
     const canvas = document.getElementById("atelier-canvas");
     const ctx = canvas.getContext("2d");
     let w = 0, h = 0, dpr = 1;
-    const motes = Array.from({ length: 28 }, (_, i) => ({
+    const motes = Array.from({ length: 32 }, (_, i) => ({
       x: (i * 0.37) % 1,
       y: (i * 0.61) % 1,
-      r: 0.9 + (i % 4) * 0.45,
-      s: 0.00012 + (i % 5) * 0.00004,
-      p: i * 1.1
+      r: 0.75 + (i % 4) * 0.42,
+      s: 0.00014 + (i % 5) * 0.000045,
+      p: i * 1.15,
+      hue: i % 3
     }));
+
+    window.addEventListener("pointermove", e => {
+      silk.mx = ((e.clientX / (w || 1)) - 0.5) * 18;
+      silk.my = ((e.clientY / (h || 1)) - 0.5) * 12;
+    }, { passive: true });
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1100,53 +1542,88 @@
       }
       const [R, G, B] = silk.curRgb.map(v => Math.round(v));
 
-      t += 0.004 + audio.bass * 0.0025;
+      t += 0.0042 + audio.bass * 0.003;
       ctx.clearRect(0, 0, w, h);
 
-      // Draw 3 soft translucent silk light ribbons in lower/peripheral negative space
+      // 1) Volumetric diagonal cyber-prism light beams drifting in negative space
+      const beamDefs = [
+        { x: w * 0.12 + silk.mx * 0.4 + Math.sin(t * 0.5) * 24, angle: 0.42, width: w * 0.18, color: "0,240,255", alpha: 0.042 + audio.bass * 0.025 },
+        { x: w * 0.58 + silk.mx * 0.25 + Math.cos(t * 0.4) * 32, angle: 0.36, width: w * 0.22, color: "123,66,255", alpha: 0.036 + audio.bass * 0.02 },
+        { x: w * 0.86 - silk.mx * 0.3 + Math.sin(t * 0.6 + 1.4) * 18, angle: -0.34, width: w * 0.16, color: "255,42,109", alpha: 0.038 + audio.bass * 0.022 }
+      ];
+      beamDefs.forEach(b => {
+        ctx.save();
+        ctx.translate(b.x, -h * 0.15 + silk.my * 0.3);
+        ctx.rotate(b.angle);
+        const bg = ctx.createLinearGradient(0, 0, 0, h * 1.45);
+        bg.addColorStop(0, `rgba(${b.color},0)`);
+        bg.addColorStop(0.28, `rgba(${b.color},${b.alpha.toFixed(4)})`);
+        bg.addColorStop(0.75, `rgba(${b.color},${(b.alpha * 0.45).toFixed(4)})`);
+        bg.addColorStop(1, `rgba(${b.color},0)`);
+        ctx.fillStyle = bg;
+        ctx.fillRect(-b.width * 0.5, 0, b.width, h * 1.45);
+        ctx.restore();
+      });
+
+      // 2) Lower silk-light prism caustic ribbons
       for (let k = 0; k < 3; k++) {
         ctx.save();
         ctx.beginPath();
-        const baseY = h * (0.72 + k * 0.085);
-        const amp = 18 + k * 10 + audio.bass * 18;
+        const baseY = h * (0.76 + k * 0.075);
+        const amp = 14 + k * 8 + audio.bass * 16;
         ctx.moveTo(0, h);
         for (let x = 0; x <= w; x += Math.max(24, w / 26)) {
-          const y = baseY + Math.sin(x * 0.003 + t * (1.1 + k * 0.25) + k * 2.1) * amp;
+          const y = baseY + Math.sin(x * 0.0032 + t * (1.1 + k * 0.28) + k * 2.1) * amp;
           ctx.lineTo(x, y);
         }
         ctx.lineTo(w, h);
         ctx.closePath();
-        const grad = ctx.createLinearGradient(0, baseY - 40, 0, h);
-        grad.addColorStop(0, `rgba(${R},${G},${B},${(0.055 - k * 0.012).toFixed(3)})`);
-        grad.addColorStop(0.6, `rgba(${R},${G},${B},0.012)`);
+        const grad = ctx.createLinearGradient(0, baseY - 36, 0, h);
+        const cStr = k === 0 ? "0,240,255" : k === 1 ? `${R},${G},${B}` : "255,42,109";
+        grad.addColorStop(0, `rgba(${cStr},${(0.036 - k * 0.007).toFixed(3)})`);
+        grad.addColorStop(0.55, `rgba(${cStr},0.008)`);
         grad.addColorStop(1, "rgba(7,9,15,0)");
         ctx.fillStyle = grad;
         ctx.fill();
         ctx.restore();
       }
 
-      // Soft drifting micro-bokeh motes
+      // 3) Subtle perimeter measurement ticks (far edges only)
+      ctx.save();
+      ctx.strokeStyle = "rgba(242,237,228,0.09)";
+      ctx.lineWidth = 1;
+      for (let y = 76; y < h - 40; y += 36) {
+        const len = (y % 144 === 4) ? 10 : 5;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(len, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 4) Audio-reactive drifting dust motes
       motes.forEach(m => {
-        m.y -= m.s;
+        m.y -= m.s * (1 + audio.bass * 1.8);
         if (m.y < -0.02) m.y = 1.02;
-        const mx = (m.x + Math.sin(t * 0.8 + m.p) * 0.012) * w;
+        const mx = (m.x + Math.sin(t * 0.75 + m.p) * 0.014) * w;
         const my = m.y * h;
-        const alpha = 0.08 + 0.08 * Math.sin(t * 1.6 + m.p);
+        const alpha = 0.08 + 0.09 * Math.sin(t * 1.6 + m.p) + audio.bass * 0.14;
+        const rgb = m.hue === 0 ? "0,240,255" : m.hue === 1 ? `${R},${G},${B}` : "255,42,109";
         ctx.beginPath();
         ctx.arc(mx, my, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${R},${G},${B},${alpha.toFixed(3)})`;
+        ctx.fillStyle = `rgba(${rgb},${Math.min(0.45, alpha).toFixed(3)})`;
         ctx.fill();
       });
 
-      // Explicitly mask out the center of the character portrait so background graphics NEVER collide with her face/head!
-      const px = w >= 900 ? w * 0.28 : w * 0.50;
-      const py = w >= 900 ? h * 0.44 : h * 0.24;
-      const pr = Math.min(w, h) * (w >= 900 ? 0.34 : 0.30);
+      // 5) Sanctuary radial mask — guarantees ZERO light beams or dust collide behind her face/head!
+      const px = w >= 900 ? w * 0.30 : w * 0.50;
+      const py = w >= 900 ? h * 0.44 : h * 0.23;
+      const pr = Math.min(w, h) * (w >= 900 ? 0.40 : 0.34);
       ctx.save();
       ctx.globalCompositeOperation = "destination-out";
-      const hole = ctx.createRadialGradient(px, py, pr * 0.25, px, py, pr);
+      const hole = ctx.createRadialGradient(px, py, pr * 0.28, px, py, pr);
       hole.addColorStop(0, "rgba(0,0,0,1)");
-      hole.addColorStop(0.7, "rgba(0,0,0,0.85)");
+      hole.addColorStop(0.68, "rgba(0,0,0,0.88)");
       hole.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = hole;
       ctx.beginPath();
@@ -1155,6 +1632,37 @@
       ctx.restore();
     }
     requestAnimationFrame(tick);
+  }
+
+  /* ==================== KINETIC DECODE & SCAN EFFECTS ==================== */
+  const GLYPHS = "01/\\#X+—ABCDEF";
+  function runScramble(el, target) {
+    clearInterval(scrambleTimer);
+    if (!target) { el.textContent = ""; return; }
+    let frame = 0;
+    const total = 8;
+    scrambleTimer = setInterval(() => {
+      frame++;
+      const reveal = Math.floor((frame / total) * target.length);
+      let out = "";
+      for (let i = 0; i < target.length; i++) {
+        const ch = target[i];
+        if (ch === " " || i < reveal) out += ch;
+        else out += GLYPHS[(i * 7 + frame * 3) % GLYPHS.length];
+      }
+      el.textContent = out;
+      if (frame >= total) {
+        clearInterval(scrambleTimer);
+        el.textContent = target;
+      }
+    }, 28);
+  }
+
+  function triggerScanSweep() {
+    const beam = document.getElementById("scan-beam");
+    beam.classList.remove("run");
+    void beam.offsetWidth;
+    beam.classList.add("run");
   }
 
   /* ==================== HELPERS ==================== */
@@ -1261,14 +1769,38 @@
     swapImage(document.getElementById("img-a"), imgSrc(lookA.image), lookA.name);
     if (state.compareMode) swapImage(document.getElementById("img-b"), imgSrc(lookB.image), lookB.name);
 
-    document.getElementById("stage-name").textContent = activeLook.name;
+    const ghostEl = document.getElementById("ghost-index");
+    ghostEl.textContent = activeLook.code;
+
+    const archTag = activeLook.arch_tag || ("STYLE // " + activeLook.code);
+    const nameEl = document.getElementById("stage-name");
+    const archEl = document.getElementById("stage-arch-tag");
+
+    if (lastDecodedLookId !== activeLook.id) {
+      const isInitial = lastDecodedLookId === null;
+      lastDecodedLookId = activeLook.id;
+      nameEl.textContent = activeLook.name;
+      if (!isInitial) {
+        triggerScanSweep();
+        runScramble(archEl, archTag);
+        nameEl.classList.remove("chromatic-in");
+        void nameEl.offsetWidth;
+        nameEl.classList.add("chromatic-in");
+      } else {
+        archEl.textContent = archTag;
+      }
+    }
+
+    document.getElementById("stage-en-name").textContent = activeLook.en_name || "";
     document.getElementById("stage-struct").textContent = activeLook.structure_line;
     document.getElementById("stage-dots").innerHTML = activeLook.swatches.map(sw =>
-      `<span class="cap-dot" style="background:${sw.hex};" title="${sw.label}"></span>`
+      `<span class="cap-bar" style="background:${sw.hex};" title="${sw.label}"></span>`
     ).join("");
 
-    document.getElementById("btn-compare").classList.toggle("active", state.compareMode);
-    document.getElementById("btn-compare").textContent = state.compareMode ? "退出对比" : "双造型对比";
+    document.getElementById("btn-compare-wrap").classList.toggle("active", state.compareMode);
+    document.getElementById("btn-compare").innerHTML = state.compareMode
+      ? '<span class="ctrl-lbl-full">EXIT · 单镜</span><span class="ctrl-lbl-short">单镜</span>'
+      : '<span class="ctrl-lbl-full">DUAL · 双镜</span><span class="ctrl-lbl-short">双镜</span>';
   }
 
   function renderConsolePicker() {
@@ -1276,13 +1808,15 @@
     document.getElementById("active-outfit-label").textContent = curOutfit.label;
     document.getElementById("outfit-tip").textContent = curOutfit.tip;
 
-    // Collar SVG cards
+    // Collar SVG cards (chamfered)
     const colRow = document.getElementById("collar-row");
     colRow.innerHTML = DB.outfits.map(o => `
-      <button class="collar-card ${state.outfit === o.id ? "active" : ""}" data-outfit="${o.id}">
-        ${COLLAR_SVGS[o.svg_id] || COLLAR_SVGS.any}
-        <span>${o.label}</span>
-      </button>
+      <div class="collar-shell ${state.outfit === o.id ? "active" : ""}">
+        <button class="collar-card" data-outfit="${o.id}">
+          ${COLLAR_SVGS[o.svg_id] || COLLAR_SVGS.any}
+          <span>${o.label}</span>
+        </button>
+      </div>
     `).join("");
     colRow.querySelectorAll("[data-outfit]").forEach(btn => {
       btn.onclick = () => {
@@ -1315,20 +1849,23 @@
       };
     });
 
-    // 12 unified studio portrait thumbnail tiles
+    // 12 unified studio portrait thumbnail tiles (chamfered prism border)
     const grid = document.getElementById("hair-grid");
     const list = state.group === "all" ? DB.looks : DB.looks.filter(l => l.group === state.group);
     const activeId = state.compareMode && state.activeSlot === "b" ? state.slotB : state.slotA;
 
-    grid.innerHTML = list.map((lk, idx) => {
+    grid.innerHTML = list.map(lk => {
       const isRec = state.outfit !== "any" && lk.recommended_for.includes(state.outfit);
       const isDim = state.outfit !== "any" && !isRec;
       return `
-        <button class="hair-tile ${lk.id === activeId ? "active" : ""} ${isDim ? "dimmed" : ""}" data-look="${lk.id}">
-          ${isRec ? `<span class="tile-rec">荐</span>` : ""}
-          <img src="${imgSrc(lk.image)}" alt="${lk.name}">
-          <span class="tile-label">${lk.name}</span>
-        </button>
+        <div class="hair-tile-shell ${lk.id === activeId ? "active" : ""} ${isDim ? "dimmed" : ""}">
+          <button class="hair-tile" data-look="${lk.id}">
+            <span class="tile-idx">${lk.code}</span>
+            ${isRec ? `<span class="tile-rec">MATCH</span>` : ""}
+            <img src="${imgSrc(lk.image)}" alt="${lk.name}">
+            <span class="tile-label">${lk.name}</span>
+          </button>
+        </div>
       `;
     }).join("");
 
@@ -1349,18 +1886,19 @@
     const lk = findLook(activeId);
     const toneObj = DB.color_tones.find(t => t.id === state.tone) || DB.color_tones[0];
 
-    document.getElementById("det-code").textContent = "STYLE " + lk.code;
+    document.getElementById("det-code").textContent = "STYLE // " + lk.code;
     document.getElementById("det-title").textContent = lk.name;
+    document.getElementById("det-en").textContent = lk.en_name || "";
     document.getElementById("det-sub").textContent = lk.structure_line;
 
-    const dots = lk.swatches.map(s => `<span class="sw-dot" style="width:9px;height:9px;background:${s.hex};"></span>`).join("");
+    const bars = lk.swatches.map(s => `<span class="sw-bar" style="width:12px;height:4px;background:${s.hex};"></span>`).join("");
 
     const acc = (key, titleHtml, innerHtml) => {
       const open = state.openAcc === key;
       return `
         <div class="acc-item ${open ? "open" : ""}">
           <button class="acc-btn" data-acc="${key}">
-            <span class="acc-left"><span class="acc-idx">${key}</span>${titleHtml}</span>
+            <span class="acc-left"><span class="acc-idx">${key} //</span>${titleHtml}</span>
             <span class="acc-sign">${open ? "−" : "+"}</span>
           </button>
           <div class="acc-body">${innerHtml}</div>
@@ -1373,22 +1911,22 @@
       acc("01", "发型结构与日常打理",
         `<p class="acc-p">${lk.hair_detail}</p>
          <p class="accent-line">${lk.contour_point}</p>`) +
-      acc("02", `配套妆容色卡与衣色微调 <span style="display:inline-flex;gap:4px;">${dots}</span>`,
-        `<div style="font-size:15px;color:#fff;margin-bottom:4px;">${lk.makeup_name}</div>
+      acc("02", `配套妆容色卡与衣色微调 <span style="display:inline-flex;gap:4px;align-items:center;">${bars}</span>`,
+        `<div style="font-family:var(--font-cn-serif);font-size:15px;color:#fff;margin-bottom:4px;letter-spacing:0.06em;">${lk.makeup_name}</div>
          <div class="swatch-grid">
-           ${lk.swatches.map(s => `<div class="swatch-it"><span class="sw-dot" style="background:${s.hex};"></span><span>${s.label}</span></div>`).join("")}
+           ${lk.swatches.map(s => `<div class="swatch-it"><span class="sw-bar" style="background:${s.hex};"></span><span>${s.label}</span></div>`).join("")}
          </div>
          <p class="acc-p"><strong>底妆：</strong>${lk.makeup_steps.base}</p>
          <p class="acc-p"><strong>眼眉：</strong>${lk.makeup_steps.eye}</p>
          <p class="acc-p"><strong>腮红：</strong>${lk.makeup_steps.blush}</p>
          <p class="acc-p"><strong>唇妆：</strong>${lk.makeup_steps.lip}</p>
          <div class="tone-switch">
-           ${DB.color_tones.map(t => `<button class="tone-pill ${state.tone === t.id ? "active" : ""}" data-tone="${t.id}">${t.label}</button>`).join("")}
+           ${DB.color_tones.map(t => `<div class="tone-pill-shell ${state.tone === t.id ? "active" : ""}"><button class="tone-pill" data-tone="${t.id}">${t.label}</button></div>`).join("")}
          </div>
          <p class="accent-line">${toneObj.tip}</p>`) +
       acc("03", "理发师修剪沟通参数",
         `<p class="acc-p">${lk.salon_spec}</p>
-         <button class="copy-btn" id="btn-copy-spec">复制参数</button>`);
+         <div class="copy-shell"><button class="copy-btn" id="btn-copy-spec">COPY SPEC // 复制参数</button></div>`);
 
     box.querySelectorAll("[data-acc]").forEach(btn => {
       btn.onclick = () => {
@@ -1407,13 +1945,13 @@
     });
     const cp = document.getElementById("btn-copy-spec");
     if (cp) cp.onclick = () => {
-      const text = lk.name + " — " + lk.salon_spec;
+      const text = lk.name + " (" + (lk.en_name || lk.code) + ") — " + lk.salon_spec;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("已复制修剪参数"));
+        navigator.clipboard.writeText(text).then(() => showToast("COPIED // 已复制修剪参数"));
       } else {
         const ta = document.createElement("textarea");
         ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
-        showToast("已复制修剪参数");
+        showToast("COPIED // 已复制修剪参数");
       }
     };
   }
@@ -1454,8 +1992,12 @@
   };
 
   function hydrate() {
-    if (DB.owner_title) document.getElementById("brand-title").textContent = DB.owner_title;
-    if (DB.owner_kicker) document.getElementById("brand-tag").textContent = DB.owner_kicker;
+    if (DB.owner_en) document.getElementById("brand-en").textContent = DB.owner_en;
+    if (DB.owner_title) {
+      document.title = DB.owner_title + " — Cyber Atelier";
+      document.getElementById("brand-title").textContent = DB.owner_title.replace("造型台", " · 造型台");
+    }
+    document.getElementById("brand-tag").textContent = "// CYBER ATELIER";
     renderStage();
     syncConsoleView();
     syncBgmUi();
@@ -1463,14 +2005,14 @@
 
   /* ==================== BOOTSTRAP ==================== */
   async function boot() {
-    startSilkCanvas();
+    startPrismCanvas();
     syncBgmUi();
 
     if (MODE === "local" && window.__LOCAL_DB__) {
       DB = window.__LOCAL_DB__;
-      document.getElementById("lock-screen").classList.add("hidden");
+      document.getElementById("lock-screen").classList.add("instant-hide");
       document.getElementById("app-root").classList.remove("hidden");
-      document.getElementById("btn-relock").style.display = "none";
+      document.getElementById("btn-relock-wrap").style.display = "none";
       hydrate();
       hookFirstGestureAudio();
       return;
@@ -1494,15 +2036,19 @@
 
     let pin = "";
     let busy = false;
+    const pinRow = document.getElementById("pin-slots");
     const slots = document.querySelectorAll("#pin-slots .pin-slot");
     const msgEl = document.getElementById("gate-msg");
 
-    function paintPin() { slots.forEach((s, i) => s.classList.toggle("filled", Boolean(pin[i]))); }
+    function paintPin() {
+      pinRow.classList.remove("error");
+      slots.forEach((s, i) => s.classList.toggle("filled", Boolean(pin[i])));
+    }
     async function verifyPin() {
       if (pin.length < 4 || busy) return;
       busy = true;
       msgEl.className = "gate-msg";
-      msgEl.textContent = "正在解锁...";
+      msgEl.textContent = "DECRYPTING VAULT // 解锁中";
       try {
         const raw = await unwrapMasterKey(pin, lockMeta);
         await unlockVault(raw, lockMeta);
@@ -1512,9 +2058,10 @@
         hydrate();
       } catch (_) {
         msgEl.className = "gate-msg err";
-        msgEl.textContent = "口令不正确，请重试";
+        msgEl.textContent = "ACCESS DENIED // 口令不正确";
+        pinRow.classList.add("error");
         pin = "";
-        paintPin();
+        setTimeout(() => paintPin(), 420);
       } finally { busy = false; }
     }
 
@@ -1546,7 +2093,7 @@
       pin = "";
       paintPin();
       msgEl.className = "gate-msg";
-      msgEl.textContent = "已锁定，请输入口令";
+      msgEl.textContent = "LOCKED // 请输入口令";
       document.getElementById("app-root").classList.add("hidden");
       document.getElementById("lock-screen").classList.remove("hidden");
     };
